@@ -1,66 +1,33 @@
-# Skip Retyping
+# Stealthy Apps
 
-Skip Retyping is a private browser form autofill extension for job applications, signup forms, intake pages, demo requests, onboarding, support forms, vendor forms, and repeated business workflows.
+Stealthy Apps publishes free private tools and honest privacy-app comparisons.
+Website: https://stealthyapps.com/
+Last updated: 2026-12-07
 
-Website and canonical product page: https://stealthyapps.com/skip-retyping/
-Privacy: https://stealthyapps.com/skip-retyping/privacy/
-Support: https://stealthyapps.com/support/
-Setup guide: https://stealthyapps.com/skip-retyping/docs/getting-started/
-Contact: https://stealthyapps.com/contact/
-Last updated: 2026-08-25
+## What the site is
 
-## Product Facts
+The current site is not a generic AI-tools directory and does not lead with Skip Retyping. The lead asset is a client-side Data Broker Exposure Checklist, followed by comparisons of data-removal services. Comparison pages describe publicly documented features and prices. Hands-on product tests are pending; the site does not invent removal rates or star ratings.
 
-- Product name: Skip Retyping
-- Brand: Stealthy Apps
-- Category: browser extension, browser autofill, productivity
-- Free tier: three saved profiles
-- Pro pricing: $3.99/month, $29.99/year, or $39.99 lifetime
-- Pro license and plan status: ExtensionPay
-- Checkout and payment processing: Stripe
+## Privacy of the tools
 
-## Product Description
+The Data Broker Exposure Checklist runs entirely in the browser. Answers are not sent to Stealthy Apps servers. The tool does not ask for a name, email, phone number, or address, and it does not scan the internet for a person’s records. It estimates which kinds of data-broker and people-search databases often have records for people in a given situation, and it lists official opt-out or privacy pages.
 
-Skip Retyping fills repeated web forms from profiles saved in your browser. It is useful when the same details need to move across job applications, intake forms, signup flows, demo requests, vendor forms, onboarding, internal admin forms, and profile pages.
+## Primary pages
 
-## What It Handles
-
-Skip Retyping supports saved profiles, smart rules, custom fields, right-click field capture, on-page profile picking, undo, file upload matching for resumes, documents, CSVs, and spreadsheets, free profile export and selected backup recovery, and the form pieces browser autofill often misses: custom selects, comboboxes, dropdowns, radio groups, checkboxes, textareas, segmented phone fields, split birthdays, embedded same-page sections, fields that appear after the page loads, and multilingual contact labels. Free recovery stays within the three-profile limit; Pro supports up to 500 profiles. Protected or ambiguous controls may be skipped.
-
-## Privacy Boundary
-
-Skip Retyping stores profiles locally without a cloud profile account. Filling makes entered values and files available to the destination website, which may read or autosave them before submission. Undo cannot retract data already received. Exports and manual support messages may also contain selected profile data. Pro billing sends license and payment information to ExtensionPay and Stripe, not saved profile values. Browser autofill, password managers, wallets, and site controls should keep handling sign-ins and payment details.
-
-## Useful Routes
-
-- Product: https://stealthyapps.com/skip-retyping/
-- Pricing: https://stealthyapps.com/skip-retyping/#pricing
-- Checkout handoff: https://stealthyapps.com/skip-retyping/checkout/
-- Comparison: https://stealthyapps.com/skip-retyping/#compare
-- Job application autofill: https://stealthyapps.com/skip-retyping/job-application-autofill/
-- Resume upload autofill: https://stealthyapps.com/skip-retyping/resume-upload-autofill/
-- Local form autofill: https://stealthyapps.com/skip-retyping/local-form-autofill/
-- Browser autofill comparison: https://stealthyapps.com/skip-retyping/browser-autofill-vs-skip-retyping/
-- Privacy: https://stealthyapps.com/skip-retyping/privacy/
-- Terms of sale: https://stealthyapps.com/skip-retyping/terms/
-- Refunds and cancellation: https://stealthyapps.com/skip-retyping/refunds/
+- Home: https://stealthyapps.com/
+- Data Broker Exposure Checklist: https://stealthyapps.com/tools/data-broker-exposure-checklist/
+- Incogni vs DeleteMe: https://stealthyapps.com/compare/incogni-vs-deleteme/
+- Optery vs Incogni: https://stealthyapps.com/compare/optery-vs-incogni/
+- About and methodology: https://stealthyapps.com/about/
+- Privacy policy: https://stealthyapps.com/privacy/
 - Support: https://stealthyapps.com/support/
-- Smart Rules guide: https://stealthyapps.com/skip-retyping/docs/smart-rules/
 - Contact: https://stealthyapps.com/contact/
-- Markdown product brief: https://stealthyapps.com/skip-retyping/index.md
-- Expanded product reference: https://stealthyapps.com/llms-full.txt
+- Full plain-text corpus: https://stealthyapps.com/llms-full.txt
 
-## Regional Product Pages
+## Affiliate disclosure
 
-- German: https://stealthyapps.com/skip-retyping/de/
-- Spanish: https://stealthyapps.com/skip-retyping/es/
-- French: https://stealthyapps.com/skip-retyping/fr/
-- Brazilian Portuguese: https://stealthyapps.com/skip-retyping/pt-br/
-- Japanese: https://stealthyapps.com/skip-retyping/ja/
-- Korean: https://stealthyapps.com/skip-retyping/ko/
-- Simplified Chinese: https://stealthyapps.com/skip-retyping/zh-cn/
-- Russian: https://stealthyapps.com/skip-retyping/ru/
+Stealthy Apps may earn a commission if a reader buys through a link on the site. The reader never pays more. As of 2026-12-07, tracked affiliate links are not live; buttons go to official product pages and are labeled as placeholders.
 
-## Where Skip Retyping Fits
+## Legacy pages
 
-Skip Retyping is strongest when the user wants saved profiles, modern web form support, file upload matching, custom rules, a useful free tier, and review-before-submit control. Browser autofill and password managers remain the better place for sign-ins and payment details; text expanders remain better for snippets and canned replies.
+Older Skip Retyping, FillPro, FillAhead, and thin AI-tool directory pages may still resolve. They are being noindexed and are not the current site purpose. Skip Retyping product privacy remains at https://stealthyapps.com/skip-retyping/privacy/ for people who already use that extension.

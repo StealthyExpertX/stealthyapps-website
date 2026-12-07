@@ -1,9 +1,5 @@
-# Stealthy Apps
+# stealthyapps-website
 
-Static directory site for AI tools and privacy apps.
+Public site for [Stealthy Apps](https://stealthyapps.com/): free private tools and honest privacy-app comparisons, hosted on GitHub Pages.
 
-Monetization: Affiliate links (primary) + AdSense (secondary).
-
-Replace placeholder affiliate URLs with your tracking links.
-
-Hosted on GitHub Pages. Custom domain: stealthyapps.com
+The Data Broker Exposure Checklist is client-side only. Do not add server calls to that tool. Do not invent affiliate tracking links or test results. See `AGENTS.md`.

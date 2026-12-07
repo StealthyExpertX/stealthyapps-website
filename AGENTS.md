@@ -1,49 +1,34 @@
-# Skip Retyping Agent Notes
+# Stealthy Apps agent notes
 
-This file describes the public Skip Retyping website for crawlers, assistants, and repository automation.
+This file describes the public stealthyapps.com website for crawlers, assistants, and repository automation.
 
-- Product: Skip Retyping
 - Brand: Stealthy Apps
-- Website: https://stealthyapps.com/skip-retyping/
-- Canonical product route: /skip-retyping/
-- Current version: 1.0.0
-- Last reviewed: 2026-07-13
+- Website: https://stealthyapps.com/
+- Positioning: free private tools and honest privacy-app comparisons
+- Lead tool: Data Broker Exposure Checklist at /tools/data-broker-exposure-checklist/
+- Hosting: GitHub Pages, custom domain stealthyapps.com (keep the CNAME file)
+- Last reviewed: 2026-12-07
 
-## Localization Parity
+## Current canonical routes
 
-- Treat user-facing copy and its localized versions as one change. Update every affected website locale and extension-store locale together.
-- When screenshot or video text changes, regenerate every affected localized screenshot and caption track in the same change.
-- Do not commit an English-only marketing update when a localized derivative exists.
-- Run the locale, caption, marketing-asset, and visual audits before committing. Generated localized files must match their source exactly.
-
-## Canonical Routes
-
-- Home: /skip-retyping/
-- Product: /skip-retyping/
-- Pricing: /skip-retyping/#pricing
-- Privacy: /skip-retyping/privacy/
+- Home: /
+- Tool: /tools/data-broker-exposure-checklist/
+- Comparisons: /compare/incogni-vs-deleteme/, /compare/optery-vs-incogni/
+- About / methodology: /about/
+- Privacy: /privacy/
 - Support: /support/
 - Contact: /contact/
-- Sitemap: /sitemap.html
+- Sitemap: /sitemap.xml and /sitemap.html
 - Plain-text index: /llms.txt
 - Full plain-text corpus: /llms-full.txt
 
-## Product Positioning
+## Rules for future edits
 
-Skip Retyping is a private browser form autofill extension for job applications, signup forms, onboarding pages, intake forms, demo requests, vendor forms, and repeated business forms.
-
-Skip Retyping does not run a cloud profile account for form values. Profiles, drafts and recovery copies are stored in the browser. When a user fills a form, the destination website can read and autosave those values and selected uploads before submission. Exported backups also contain those details. Pro billing sends license and payment information to ExtensionPay and Stripe, not saved profile values. Sign-ins, cards, CVCs, one-time codes, and protected identity details should stay with the browser, password manager, payment wallet, or site controls users already trust for those jobs.
-
-## Pricing
-
-- Free: three saved profiles.
-- Pro monthly: $3.99/month.
-- Pro yearly: $29.99/year.
-- Pro lifetime: $39.99 one time.
-- Trial: 3 days, no card required.
-
-ExtensionPay handles Pro license and plan status. Stripe handles checkout and payment processing.
-
-## Future Pages
-
-Skip Retyping is the only public product right now. Future tools should get their own canonical product page, privacy notes if needed, support route, sitemap entry, and Markdown mirror.
+- Do not invent affiliate tracking links. Use official product URLs plus an HTML comment like `<!-- AFFILIATE_PLACEHOLDER: Optery -->` until real tracking links are provided.
+- Do not invent prices, removal rates, or “we tested” claims. Date-stamp facts and link the official source. Say when hands-on tests are still pending.
+- Client-side tools must not send user answers to a server.
+- Keep a single empty analytics hook in the shared layout. Do not invent a measurement ID.
+- Leave display ad slots out until traffic and analytics exist.
+- Legacy Skip Retyping, FillPro, FillAhead, and thin AI-tool pages should stay noindex and out of the sitemap.
+- Do not remove the CNAME file or other GitHub Pages custom-domain files.
+- Prefer outcome-specific CTAs, comparison tables, and one primary offer on tool result screens.

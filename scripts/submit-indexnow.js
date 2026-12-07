@@ -15,7 +15,6 @@ function sitemapUrls(file) {
 const urlList = [...new Set([
   'https://stealthyapps.com/',
   ...sitemapUrls('sitemap.xml'),
-  ...sitemapUrls('sitemap-locales.xml'),
 ])].filter((url) => new URL(url).hostname === HOST);
 
 if (!urlList.length) throw new Error('No canonical URLs found for IndexNow submission.');

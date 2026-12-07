@@ -1,189 +1,131 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Skip Retyping Support - Setup, Smart Rules, Billing</title>
-  <meta name="description" content="Get help with Skip Retyping setup, missed fields, Smart Rules, uploads, billing, and purchase recovery.">
-  <meta name="author" content="Stealthy Apps">
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-  <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'sha256-V5dcQRBz84ZDoty3qWHxmMeQ6wpezWN6G97Aj2nDMXo='; style-src 'self'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; form-action 'self'; upgrade-insecure-requests">
-  <meta name="theme-color" content="#0f766e">
-  <link rel="canonical" href="https://stealthyapps.com/support/">
-  <link rel="icon" href="/assets/skip-retyping-logo.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="/assets/skip-retyping-logo.png">
-  <link rel="manifest" href="/manifest.webmanifest">
-  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#0b1210">
+  <link rel="icon" href="/assets/stealthyapps-mark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/stealthyapps-mark.svg">
   <link rel="preload" href="/assets/fonts/AtkinsonHyperlegibleNext[wght].woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css">
-
-  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="/css/site.css">
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+  <link rel="alternate" type="text/plain" title="Plain-text index for language models" href="/llms.txt">
   <meta property="og:site_name" content="Stealthy Apps">
-  <meta property="og:title" content="Skip Retyping Support">
-  <meta property="og:description" content="Setup help, form support, billing help, and privacy notes.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <!--
+    Analytics hook — empty on purpose. Do not invent a measurement ID.
+    After Karl connects Google Analytics 4 or Plausible, place the official
+    vendor snippet here on every public layout page.
+  -->
+  <title>Support — Stealthy Apps</title>
+  <meta name="description" content="Get help with the Data Broker Exposure Checklist, comparison pages, or the older Skip Retyping extension.">
+  <link rel="canonical" href="https://stealthyapps.com/support/">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:title" content="Support — Stealthy Apps">
+  <meta property="og:description" content="Get help with the Data Broker Exposure Checklist, comparison pages, or the older Skip Retyping extension.">
   <meta property="og:url" content="https://stealthyapps.com/support/">
-  <meta property="og:image" content="https://stealthyapps.com/assets/skip-retyping-og.png">
-  <meta property="article:modified_time" content="2026-08-24T00:00:00Z">
+  <meta name="twitter:title" content="Support — Stealthy Apps">
+  <meta name="twitter:description" content="Get help with the Data Broker Exposure Checklist, comparison pages, or the older Skip Retyping extension.">
 
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "Why did Skip Retyping miss a field?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "The field may be hidden, loaded after the page opens, or labeled in an unusual way. Open the form section, try again, then add a narrow Smart Rule if the label still needs help."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Where do I manage or restore Pro?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Open Skip Retyping and find the plan card below your profiles. Use Manage billing for an active subscription, Update billing after a failed renewal, or Try again if the billing check was interrupted. Restore purchase is available inside the Pro window."
-        }
-      }
-    ]
-  }
-  </script>
 </head>
-<body class="trust-page">
+<body>
   <a class="skip-link" href="#content">Skip to content</a>
-
   <header class="site-header">
-    <nav class="nav" aria-label="Primary navigation">
-      <a class="brand" href="/skip-retyping/" aria-label="Skip Retyping by Stealthy Apps">
-        <img class="brand-logo" src="/assets/skip-retyping-logo.svg" alt="" width="42" height="42" decoding="async">
-        <span class="brand-lockup">
-          <span class="brand-title">Skip Retyping</span>
-          <span class="brand-subtitle">by Stealthy Apps</span>
-        </span>
-      </a>
-      <div class="nav-links">
-        <a href="/skip-retyping/">Product</a>
-        <a href="/skip-retyping/download/">Download</a>
-        <a href="/skip-retyping/#pricing">Pricing</a>
-        <a href="/skip-retyping/privacy/">Privacy</a>
-        <a href="/support/" aria-current="page">Support</a>
-        <a href="/contact/">Contact</a>
-      </div>
-    </nav>
-  </header>
-
-  <main id="content" tabindex="-1" class="page">
-    <section class="section two-col">
-      <div class="page-intro">
-        <p class="eyebrow">Support</p>
-        <h1>Need a hand with Skip Retyping?</h1>
-        <p class="lead">Start with the quick checks below. If one field still misses, send the page, its label, and what you expected. You do not need to send the value itself.</p>
-        <div class="actions">
-          <a class="button primary" href="/skip-retyping/docs/getting-started/">Setup guide</a>
-          <a class="button" href="/contact/?topic=product&amp;reason=bug&amp;product=Skip%20Retyping">Report a page</a>
+    <div class="wrap">
+      <nav class="nav" aria-label="Primary">
+        <a class="brand" href="/">
+          <img src="/assets/stealthyapps-mark.svg" alt="" width="32" height="32">
+          <span>Stealthy Apps<small>Private tools, honest comparisons</small></span>
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+        <div class="nav-links" id="nav-links">
+        <a href="/">Home</a>
+        <a href="/tools/data-broker-exposure-checklist/">Exposure checklist</a>
+        <a href="/compare/incogni-vs-deleteme/">Incogni vs DeleteMe</a>
+        <a href="/compare/optery-vs-incogni/">Optery vs Incogni</a>
+        <a href="/about/">About</a>
+        <a href="/contact/" aria-current="page">Contact</a>
         </div>
-      </div>
-      <div class="card callout">
-        <h2>Send the details we can check.</h2>
-        <p>Send the page URL, browser, field label, what happened, and what should have happened. Leave passwords, cards, and saved profile values out.</p>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="section-heading">
-        <p class="eyebrow">Quick checks</p>
-        <h2>Try these five quick checks.</h2>
-      </div>
-      <ol class="step-list">
-        <li>Open the page you want to fill, then open Skip Retyping from the extension icon or side panel.</li>
-        <li>Pick the correct profile before filling, especially if you use work, personal, and applicant profiles.</li>
-        <li>If the site has tabs, accordions, or a multi-step form, open the section before filling it.</li>
-        <li>If a dropdown is searchable, open it once and try Skip Retyping again.</li>
-        <li>If the page changes after login or after a first step, refresh the page and run Skip Retyping again.</li>
-      </ol>
-    </section>
-
-    <section class="section">
-      <div class="section-heading">
-        <p class="eyebrow">Form support</p>
-        <h2>Help for the parts you use most.</h2>
-      </div>
-      <div class="support-grid">
-        <article class="support-card">
-          <h3>Missed or wrong fields</h3>
-          <p>Multi-step pages, searchable dropdowns, popups, late-loading fields, and labels that need a Smart Rule.</p>
-        </article>
-        <article class="support-card">
-          <h3>Profiles and shortcuts</h3>
-          <p>Work, personal, and applicant profiles; default-profile fills; the side panel; site pauses; and the optional in-page button.</p>
-        </article>
-        <article class="support-card">
-          <h3>Uploads and backups</h3>
-          <p>Resume and cover-letter uploads, CSVs, spreadsheets, file matching, import, export, and undo for the last fill.</p>
-        </article>
-      </div>
-      <p class="support-release-note">New to Skip Retyping? <a href="/skip-retyping/docs/getting-started/">Follow the setup guide.</a> Need unusual field matching? <a href="/skip-retyping/docs/smart-rules/">Read the Smart Rules guide.</a></p>
-    </section>
-
-    <section class="section">
-      <div class="section-heading">
-        <p class="eyebrow">Common questions</p>
-        <h2>Short answers before you contact support.</h2>
-      </div>
-      <div class="support-faq-list">
-        <details>
-          <summary>Why did Skip Retyping miss a field?</summary>
-          <p>The field may be hidden, loaded after the page opens, or labeled in an unusual way. Open the form section, try again, then add a narrow <a href="/skip-retyping/docs/smart-rules/">Smart Rule</a> if the label still needs help.</p>
-        </details>
-        <details>
-          <summary>Where do I manage or restore Pro?</summary>
-          <p>Open Skip Retyping and find the plan card below your profiles. Use <strong>Manage billing</strong> for an active subscription, <strong>Update billing</strong> after a failed renewal, or <strong>Try again</strong> if the billing check was interrupted. To recover Pro on another browser or profile, open the Pro window and choose <strong>Restore purchase</strong>.</p>
-        </details>
-      </div>
-      <p class="support-release-note">Looking for release notes? <a href="/skip-retyping/changelog/">Read the Skip Retyping changelog.</a></p>
-    </section>
-
-    <section class="section two-col">
-      <div class="card">
-        <p class="eyebrow">Billing</p>
-        <h2>Manage Pro or get access back.</h2>
-        <p>Start with the plan card inside Skip Retyping. If it cannot restore access, send the purchase email and plan name. Never send card details.</p>
-        <div class="actions">
-          <a class="button" href="/contact/?topic=billing&amp;reason=pricing&amp;product=Skip%20Retyping">Ask about billing</a>
-          <a class="button" href="/skip-retyping/refunds/">Refunds and cancellation</a>
-        </div>
-      </div>
-      <div class="card">
-        <p class="eyebrow">Privacy</p>
-        <h2>Keep private values out of support mail.</h2>
-        <p>A page URL and field label are normally enough. Remove profiles inside Skip Retyping when you no longer need them.</p>
-        <div class="actions">
-          <a class="button" href="/skip-retyping/privacy/">Read the privacy page</a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="footer-inner">
-      <div class="footer-copy">
-        <strong>Skip Retyping by Stealthy Apps</strong>
-        <span>Support page updated <time datetime="2026-08-24">August 24, 2026</time>.</span>
-      </div>
-      <nav class="footer-links" aria-label="Footer navigation">
-        <a href="/skip-retyping/">Product</a>
-        <a href="/skip-retyping/download/">Download</a>
-        <a href="/skip-retyping/#pricing">Pricing</a>
-        <a href="/skip-retyping/privacy/">Privacy</a>
-        <a href="/skip-retyping/terms/">Terms</a>
-        <a href="/skip-retyping/refunds/">Refunds</a>
-        <a href="/support/" aria-current="page">Support</a>
-        <a href="/contact/">Contact</a>
       </nav>
     </div>
+  </header>
+  <div class="disclosure">
+    <div class="wrap">
+      <p>We may earn a commission if you buy through these links. You never pay more. Tracked affiliate links are not live yet; buttons go to official sites until those links are added.</p>
+    </div>
+  </div>
+
+  <main id="content" tabindex="-1">
+    <section class="hero">
+      <div class="wrap prose">
+        <p class="eyebrow">Support</p>
+        <h1>Support for Stealthy Apps tools</h1>
+        <p class="lead">Most checklist issues can be fixed in the browser. If something still looks wrong, send a short note — without any personal records you were checking.</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap prose faq">
+        <h2>Data Broker Exposure Checklist</h2>
+        <details open>
+          <summary>The result screen did not appear</summary>
+          <p>Every question needs an answer. If a field is missed, the browser should highlight it. JavaScript has to be enabled; the tool is otherwise self-contained and does not call a server.</p>
+        </details>
+        <details>
+          <summary>I want to clear what I entered</summary>
+          <p>Use Clear answers, refresh the page, or close the tab. Answers are only in that browser tab.</p>
+        </details>
+        <details>
+          <summary>An official opt-out link is wrong or moved</summary>
+          <p>Companies move those forms often. Use the company’s current privacy or help page if a link fails, and <a href="/contact/">tell us</a> so we can fix the list.</p>
+        </details>
+        <h2>Comparison pages</h2>
+        <p>If a published price or country list has changed, <a href="/contact/">send the correction</a> with a link to the official page. We date-stamp facts when we check them.</p>
+        <p class="actions"><a class="btn primary" href="/contact/">Contact support</a> <a class="btn secondary" href="/tools/data-broker-exposure-checklist/">Open the checklist</a></p>
+        <h2>Skip Retyping (legacy)</h2>
+        <p>Skip Retyping is no longer the front door of this site, but the old product, privacy, and setup pages are still available if you already use the extension:</p>
+        <ul>
+          <li><a href="/skip-retyping/docs/getting-started/">Getting started</a></li>
+          <li><a href="/skip-retyping/docs/smart-rules/">Smart Rules</a></li>
+          <li><a href="/skip-retyping/privacy/">Skip Retyping privacy policy</a></li>
+          <li><a href="/skip-retyping/changelog/">Changelog</a></li>
+        </ul>
+        <p>For billing on an existing Skip Retyping Pro plan, start in the extension’s plan card, and never send card details in email. You can still choose “Skip Retyping” as the topic on the contact form.</p>
+      </div>
+    </section>
+
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <strong>Stealthy Apps</strong>
+        <p>Free private tools and honest privacy-app comparisons. Tools in this rebuild run in your browser. Answers are not sent to our servers.</p>
+        <p>&copy; <span data-year>2026</span> Stealthy Apps.</p>
+      </div>
+      <div>
+        <strong>Explore</strong>
+        <ul>
+          <li><a href="/tools/data-broker-exposure-checklist/">Data Broker Exposure Checklist</a></li>
+          <li><a href="/compare/incogni-vs-deleteme/">Incogni vs DeleteMe</a></li>
+          <li><a href="/compare/optery-vs-incogni/">Optery vs Incogni</a></li>
+          <li><a href="/sitemap.html">Page directory</a></li>
+        </ul>
+      </div>
+      <div>
+        <strong>Trust</strong>
+        <ul>
+          <li><a href="/about/">About and methodology</a></li>
+          <li><a href="/privacy/">Privacy policy</a></li>
+          <li><a href="/support/">Support</a></li>
+          <li><a href="/contact/">Contact</a></li>
+        </ul>
+      </div>
+    </div>
   </footer>
-  <script src="/site.js" async></script>
+  <script src="/js/site.js" defer></script>
+
+
 </body>
 </html>

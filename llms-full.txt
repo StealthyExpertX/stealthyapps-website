@@ -1,123 +1,60 @@
-# Skip Retyping Product Reference
+# Stealthy Apps
 
-A consolidated plain-text reference for the current Skip Retyping product, pricing, privacy boundaries, support routes, and regional pages.
+Stealthy Apps publishes free private tools and honest privacy-app comparisons.
+Website: https://stealthyapps.com/
+Last updated: 2026-12-07
 
-Last updated: 2026-08-25
+## What the site is
 
-## Product Summary
+The current site is not a generic AI-tools directory and does not lead with Skip Retyping. The lead asset is a client-side Data Broker Exposure Checklist, followed by comparisons of data-removal services. Comparison pages describe publicly documented features and prices. Hands-on product tests are pending; the site does not invent removal rates or star ratings.
 
-Skip Retyping is a private browser form autofill extension from Stealthy Apps. It saves reusable profiles in your browser and fills repeated job applications, signup forms, intake pages, demo requests, onboarding forms, support forms, vendor forms, internal admin forms, and business workflows.
+## Privacy of the tools
 
-Canonical product page: https://stealthyapps.com/skip-retyping/
+The Data Broker Exposure Checklist runs entirely in the browser. Answers are not sent to Stealthy Apps servers. The tool does not ask for a name, email, phone number, or address, and it does not scan the internet for a person’s records. It estimates which kinds of data-broker and people-search databases often have records for people in a given situation, and it lists official opt-out or privacy pages.
 
-## Core Features
+## Primary pages
 
-- Profiles saved in your browser.
-- Three saved profiles on the free plan.
-- On-page profile picker.
-- Fill Page action.
-- Smart rules and custom fields.
-- Right-click field capture.
-- File upload matching for resumes, CVs, cover letters, portfolios, business documents, CSV files, and spreadsheets.
-- Undo last fill.
-- Export and selected backup recovery are free within the three-profile limit. Pro raises the limit to 500 and adds profile duplication.
-- Field-learning suggestions.
-- Support for the form pieces browser autofill often misses: dropdowns, custom selects, comboboxes, radio groups, checkboxes, textareas, upload fields, segmented phone fields, split birthdays, country/state/month aliases, middle names, pronouns, multilingual contact labels, embedded same-page sections, and fields that appear after the page loads.
-
-## Best Fit
-
-- Job applications and applicant profiles.
-- Customer intake and onboarding forms.
-- Demo requests and vendor signups.
-- Support forms and profile pages.
-- Internal admin forms and QA test profiles.
-- Repeated business forms that ask for the same details again and again.
-
-## Where Skip Retyping Fits
-
-Skip Retyping is designed for structured profile data across many unrelated web forms.
-
-- Browser autofill and password managers are usually strongest for saved addresses, sign-ins, and payment flows.
-- Text expanders are usually strongest for snippets, notes, outreach, and canned replies.
-- Macro and record-mode tools are usually strongest for selector scripts, repeated clicks, and browser automation.
-- Record-mode form fillers are usually strongest when one exact form repeats the same way every time.
-- Skip Retyping is strongest for repeated profile fields, custom labels, dropdowns, checkboxes, textareas, upload matching, smart rules, and review-before-submit filling.
-
-## Pricing
-
-- Free: three saved profiles, in-browser filling, on-page picker, smart rules, custom fields, upload matching, right-click capture, and undo.
-- Pro monthly: $3.99/month.
-- Pro yearly: $29.99/year.
-- Pro lifetime: $39.99 once.
-
-- Pro license and plan status: ExtensionPay.
-- Checkout and payment processing: Stripe.
-
-## Privacy
-
-Skip Retyping stores profiles locally without a cloud profile account. Filling makes entered values and files available to the destination website, which may read or autosave them before submission. Undo cannot retract data already received. Exports and manual support messages may also contain selected profile data.
-
-Pro license and plan status is checked through ExtensionPay. Stripe handles checkout and payment details. Neither service receives saved profile values from Skip Retyping. Support messages live in email systems and can be deleted on request.
-
-Skip Retyping is built for repeated profile-style form fields around sign-in, checkout, account, and intake flows. Password managers, browser autofill, payment wallets, and site controls should keep handling the sensitive parts they are built for.
-
-## Support
-
-Smart Rules guide: https://stealthyapps.com/skip-retyping/docs/smart-rules/
-
-Skip Retyping support covers setup, form filling issues, billing, privacy, and safe site reports.
-The getting started guide is https://stealthyapps.com/skip-retyping/docs/getting-started/.
-
-Best report:
-
-- Page type or website.
-- Field label or field type.
-- What Skip Retyping did.
-- What should have happened.
-- Browser and Skip Retyping version if known.
-
-Leave passwords, payment cards, CVCs, government IDs, tax IDs, one-time codes, customer records, and saved profile values out of support messages.
-
-## Canonical Routes
-
-- Product: https://stealthyapps.com/skip-retyping/
-- Pricing: https://stealthyapps.com/skip-retyping/#pricing
-- Checkout handoff: https://stealthyapps.com/skip-retyping/checkout/
-- Comparison: https://stealthyapps.com/skip-retyping/#compare
-- Job application autofill: https://stealthyapps.com/skip-retyping/job-application-autofill/
-- Resume upload autofill: https://stealthyapps.com/skip-retyping/resume-upload-autofill/
-- Local form autofill: https://stealthyapps.com/skip-retyping/local-form-autofill/
-- Browser autofill vs Skip Retyping: https://stealthyapps.com/skip-retyping/browser-autofill-vs-skip-retyping/
-- Privacy: https://stealthyapps.com/skip-retyping/privacy/
-- Terms of sale: https://stealthyapps.com/skip-retyping/terms/
-- Refunds and cancellation: https://stealthyapps.com/skip-retyping/refunds/
+- Home: https://stealthyapps.com/
+- Data Broker Exposure Checklist: https://stealthyapps.com/tools/data-broker-exposure-checklist/
+- Incogni vs DeleteMe: https://stealthyapps.com/compare/incogni-vs-deleteme/
+- Optery vs Incogni: https://stealthyapps.com/compare/optery-vs-incogni/
+- About and methodology: https://stealthyapps.com/about/
+- Privacy policy: https://stealthyapps.com/privacy/
 - Support: https://stealthyapps.com/support/
 - Contact: https://stealthyapps.com/contact/
-- Markdown product brief: https://stealthyapps.com/skip-retyping/index.md
+- Full plain-text corpus: https://stealthyapps.com/llms-full.txt
 
-## Regional Product Pages
+## Affiliate disclosure
 
-The regional pages describe the same Skip Retyping product and point back to the same software entity with reciprocal language alternates.
+Stealthy Apps may earn a commission if a reader buys through a link on the site. The reader never pays more. As of 2026-12-07, tracked affiliate links are not live; buttons go to official product pages and are labeled as placeholders.
 
-- German: https://stealthyapps.com/skip-retyping/de/
-- Spanish: https://stealthyapps.com/skip-retyping/es/
-- French: https://stealthyapps.com/skip-retyping/fr/
-- Brazilian Portuguese: https://stealthyapps.com/skip-retyping/pt-br/
-- Japanese: https://stealthyapps.com/skip-retyping/ja/
-- Korean: https://stealthyapps.com/skip-retyping/ko/
-- Simplified Chinese: https://stealthyapps.com/skip-retyping/zh-cn/
-- Russian: https://stealthyapps.com/skip-retyping/ru/
+## Legacy pages
 
-## Focused Search Pages
+Older Skip Retyping, FillPro, FillAhead, and thin AI-tool directory pages may still resolve. They are being noindexed and are not the current site purpose. Skip Retyping product privacy remains at https://stealthyapps.com/skip-retyping/privacy/ for people who already use that extension.
 
-Job application autofill:
-Skip Retyping helps with repeated job application fields such as contact details, work links, resume files, portfolio links, cover letters, availability, and profile answers. It fills from a saved profile and leaves the final submit to the user.
 
-Resume upload autofill:
-Skip Retyping stores upload references inside saved profiles and can match resumes, CVs, cover letters, portfolio files, documents, CSV files, and spreadsheets to reachable upload fields.
+## Comparison research notes (not test results)
 
-Local form autofill:
-Skip Retyping keeps profiles in its browser storage. The normal Fill Page action works on the page the user chooses, while the optional floating button asks for current-site access only.
+Facts last checked December 7, 2026, America/New_York, from official pages.
 
-Browser autofill vs Skip Retyping:
-Browser autofill is strongest for saved addresses and browser-managed payment flows. Skip Retyping is strongest for repeated profile data, custom fields, smart rules, upload matching, and long review-before-submit forms.
+Incogni (https://incogni.com/pricing):
+- Standard: $7.99/month billed annually ($95.88/year); month-to-month Standard $15.98/month.
+- Unlimited $14.99/month ($179.88/year); Family (up to 5) $15.99/month ($191.88/year); Family Unlimited $22.99/month ($275.88/year); Protect $20.74/month ($248.88/year), US only.
+- 420+ data broker sites on every plan; 30-day money-back guarantee; 24/7 live chat; phone support on Unlimited plans.
+- Published countries: US, UK, EU, Canada, Isle of Man, Switzerland, Norway, Iceland, Liechtenstein.
+
+DeleteMe (https://joindeleteme.com/privacy-protection-plans/ and DeleteMe blog updated September 14, 2026):
+- Blog says standard coverage starts at $129/year.
+- Plans page lists 1-person, 2-person, and 4-person yearly plans and two-year options. US plans are described as U.S. residents only.
+- Personal expert and quarterly reports are listed on all plans. 100% satisfaction guarantee is claimed; read current terms.
+- Checkout prices for household plans were not reliably readable as static text; confirm on the live page.
+
+Optery (https://www.optery.com/pricing/ and https://www.optery.com/affiliate-program/):
+- Free Basic with self-service tools and exposure reports.
+- Core $3.99/month, or $3.25/month ($39 billed yearly), 375+ sites with Expanded Reach (150+ without), one name and city/state limit.
+- Extended $14.99/month or $12.42/month billed yearly, 550+ (or 325+), human Privacy Agent.
+- Ultimate $24.99/month or $20.70/month billed yearly, 615+ (or 390+), custom requests for 930+ after 30 days.
+- Affiliate FAQ describes current customer availability as USA only.
+
+Aura (https://www.aura.com/pricing and https://www.aura.com/data-removal-service):
+- Identity-protection bundle. Individual $12/month, Couple $22/month, Family $32/month, with a 14-day trial. Data removal from 525+ brokers is listed as included.

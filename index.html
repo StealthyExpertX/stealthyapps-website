@@ -1,61 +1,165 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Stealthy Apps — Best AI Tools & Privacy Apps 2026</title>
-  <meta name="description" content="Clean directory of the best AI writing tools, image generators, and privacy-focused apps. Honest comparisons with affiliate recommendations.">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#0b1210">
+  <link rel="icon" href="/assets/stealthyapps-mark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/stealthyapps-mark.svg">
+  <link rel="preload" href="/assets/fonts/AtkinsonHyperlegibleNext[wght].woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/site.css">
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+  <link rel="alternate" type="text/plain" title="Plain-text index for language models" href="/llms.txt">
+  <meta property="og:site_name" content="Stealthy Apps">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <!--
+    Analytics hook — empty on purpose. Do not invent a measurement ID.
+    After Karl connects Google Analytics 4 or Plausible, place the official
+    vendor snippet here on every public layout page.
+  -->
+  <title>Stealthy Apps — Free private tools and honest privacy-app comparisons</title>
+  <meta name="description" content="Run a client-side data-broker exposure checklist and compare privacy apps using each company’s published terms. Your answers stay in the browser.">
   <link rel="canonical" href="https://stealthyapps.com/">
-  <style>
-    :root { --bg: #0f172a; --card: #1e293b; --text: #e2e8f0; --accent: #38bdf8; --muted: #94a3b8; }
-    body { margin: 0; font-family: system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
-    header { padding: 2rem 1rem; text-align: center; border-bottom: 1px solid #334155; }
-    h1 { margin: 0; font-size: 2.2rem; }
-    .subtitle { color: var(--muted); margin: 0.5rem 0 1rem; }
-    nav a { color: var(--accent); margin: 0 1rem; text-decoration: none; }
-    .container { max-width: 1000px; margin: 2rem auto; padding: 0 1rem; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
-    .card { background: var(--card); border-radius: 12px; padding: 1.5rem; border: 1px solid #334155; }
-    .card h3 { margin-top: 0; }
-    .btn { display: inline-block; background: var(--accent); color: #0f172a; padding: 0.6rem 1.2rem; border-radius: 8px; text-decoration: none; font-weight: 600; margin-top: 1rem; }
-    .affiliate { font-size: 0.8rem; color: var(--muted); }
-    footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.9rem; }
-  </style>
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:title" content="Stealthy Apps — Free private tools and honest privacy-app comparisons">
+  <meta property="og:description" content="Run a client-side data-broker exposure checklist and compare privacy apps using each company’s published terms. Your answers stay in the browser.">
+  <meta property="og:url" content="https://stealthyapps.com/">
+  <meta name="twitter:title" content="Stealthy Apps — Free private tools and honest privacy-app comparisons">
+  <meta name="twitter:description" content="Run a client-side data-broker exposure checklist and compare privacy apps using each company’s published terms. Your answers stay in the browser.">
+
+    <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://stealthyapps.com/#org",
+        "name": "Stealthy Apps",
+        "url": "https://stealthyapps.com/",
+        "logo": "https://stealthyapps.com/assets/stealthyapps-mark.svg"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://stealthyapps.com/#website",
+        "url": "https://stealthyapps.com/",
+        "name": "Stealthy Apps",
+        "publisher": {"@id": "https://stealthyapps.com/#org"}
+      },
+      {
+        "@type": "WebPage",
+        "name": "Free private tools and honest privacy-app comparisons",
+        "url": "https://stealthyapps.com/",
+        "isPartOf": {"@id": "https://stealthyapps.com/#website"},
+        "description": "Client-side privacy tools and documented comparisons of data-removal apps. No data from the tools is sent to our servers."
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
-  <header>
-    <h1>Stealthy Apps</h1>
-    <p class="subtitle">Clean picks of the best AI tools and privacy apps. Nothing bloated. Nothing shady.</p>
-    <nav>
-      <a href="/">Home</a>
-      <a href="/best-ai-writing-tools/">AI Writing</a>
-      <a href="/best-privacy-tools/">Privacy Tools</a>
-      <a href="/best-ai-image-tools/">AI Images</a>
-    </nav>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <nav class="nav" aria-label="Primary">
+        <a class="brand" href="/">
+          <img src="/assets/stealthyapps-mark.svg" alt="" width="32" height="32">
+          <span>Stealthy Apps<small>Private tools, honest comparisons</small></span>
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+        <div class="nav-links" id="nav-links">
+        <a href="/" aria-current="page">Home</a>
+        <a href="/tools/data-broker-exposure-checklist/">Exposure checklist</a>
+        <a href="/compare/incogni-vs-deleteme/">Incogni vs DeleteMe</a>
+        <a href="/compare/optery-vs-incogni/">Optery vs Incogni</a>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+        </div>
+      </nav>
+    </div>
   </header>
-  <div class="container">
-    <h2>Featured Categories</h2>
-    <div class="grid">
-      <div class="card">
-        <h3>Best AI Writing Tools</h3>
-        <p>Claude, ChatGPT, Jasper, and more for content that actually ranks.</p>
-        <a href="/best-ai-writing-tools/" class="btn">See the list</a>
+  <div class="disclosure">
+    <div class="wrap">
+      <p>We may earn a commission if you buy through these links. You never pay more. Tracked affiliate links are not live yet; buttons go to official sites until those links are added.</p>
+    </div>
+  </div>
+
+  <main id="content" tabindex="-1">
+    <section class="hero">
+      <div class="wrap">
+        <p class="eyebrow">Stealthy Apps</p>
+        <h1>Free private tools and honest privacy-app comparisons.</h1>
+        <p class="lead">Check which kinds of data-broker sites often have records for people in your situation — entirely in this browser — then compare removal services using each company’s published terms, not invented test scores.</p>
+        <div class="actions">
+          <a class="btn primary" href="/tools/data-broker-exposure-checklist/">Run the exposure checklist</a>
+          <a class="btn secondary" href="/compare/incogni-vs-deleteme/">Compare Incogni and DeleteMe</a>
+        </div>
+        <div class="privacy-callout">
+          <p><strong>Nothing in the checklist is sent to a server.</strong> Your answers stay in this browser. Close the tab or reset the form to clear them. We do not scan the internet for your name.</p>
+        </div>
       </div>
-      <div class="card">
-        <h3>Best Privacy Tools</h3>
-        <p>Local-first, no-upload utilities and privacy apps that keep your data on your device.</p>
-        <a href="/best-privacy-tools/" class="btn">See the list</a>
+    </section>
+    <section class="section">
+      <div class="wrap">
+        <h2>Start here</h2>
+        <div class="grid grid-3">
+          <article class="card">
+            <h3>Data Broker Exposure Checklist</h3>
+            <p>A client-side checklist that estimates which categories of brokers often list people like you, plus official opt-out links you can use yourself.</p>
+            <p class="actions"><a class="btn primary" href="/tools/data-broker-exposure-checklist/">Open the tool</a></p>
+          </article>
+          <article class="card">
+            <h3>Incogni vs DeleteMe</h3>
+            <p>Side-by-side published pricing, coverage claims, countries, and support. Hands-on removal tests are pending, and this page says so.</p>
+            <p class="actions"><a class="btn secondary" href="/compare/incogni-vs-deleteme/">Read the comparison</a></p>
+          </article>
+          <article class="card">
+            <h3>Optery vs Incogni</h3>
+            <p>How the published plans differ, including Optery’s free Basic tier and Incogni’s broader country list.</p>
+            <p class="actions"><a class="btn secondary" href="/compare/optery-vs-incogni/">Read the comparison</a></p>
+          </article>
+        </div>
       </div>
-      <div class="card">
-        <h3>Best AI Image Tools</h3>
-        <p>Generators and editors that produce usable results without the bloat.</p>
-        <a href="/best-ai-image-tools/" class="btn">See the list</a>
+    </section>
+    <section class="section">
+      <div class="wrap prose">
+        <h2>How we make money, and how we don’t</h2>
+        <p>If you buy a data-removal service through a tracked link on this site, we may earn a commission. You never pay more. Until those tracked links are in place, buttons go to the company’s official site and are labeled as placeholders.</p>
+        <p>We will not invent removal rates, star ratings, or “we tested this” claims. When a hands-on test is finished, the comparison will be dated and describe what was actually measured. <a href="/about/">Read the methodology</a>.</p>
+      </div>
+    </section>
+
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <strong>Stealthy Apps</strong>
+        <p>Free private tools and honest privacy-app comparisons. Tools in this rebuild run in your browser. Answers are not sent to our servers.</p>
+        <p>&copy; <span data-year>2026</span> Stealthy Apps.</p>
+      </div>
+      <div>
+        <strong>Explore</strong>
+        <ul>
+          <li><a href="/tools/data-broker-exposure-checklist/">Data Broker Exposure Checklist</a></li>
+          <li><a href="/compare/incogni-vs-deleteme/">Incogni vs DeleteMe</a></li>
+          <li><a href="/compare/optery-vs-incogni/">Optery vs Incogni</a></li>
+          <li><a href="/sitemap.html">Page directory</a></li>
+        </ul>
+      </div>
+      <div>
+        <strong>Trust</strong>
+        <ul>
+          <li><a href="/about/">About and methodology</a></li>
+          <li><a href="/privacy/">Privacy policy</a></li>
+          <li><a href="/support/">Support</a></li>
+          <li><a href="/contact/">Contact</a></li>
+        </ul>
       </div>
     </div>
-    <p style="margin-top: 2rem; text-align: center; color: var(--muted);">Affiliate links help keep the site free. We only recommend tools we’d use.</p>
-  </div>
-  <footer>
-    <p>&copy; 2026 Stealthy Apps. <a href="/privacy.html" style="color: var(--accent);">Privacy</a></p>
   </footer>
+  <script src="/js/site.js" defer></script>
+
 </body>
 </html>
