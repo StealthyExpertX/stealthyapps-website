@@ -19,11 +19,11 @@ def home():
 <tr><th scope="row"><span class="svc">DeleteMe</span><span class="bestfor">Closer fit: a named human expert</span></th><td data-label="Lowest published price" class="num">$129/yr<br>(1 person)</td><td data-label="Free option">Not listed on the plans page we read</td><td data-label="Where it works">US plans are for US residents</td><td class="go">{offer_link("deleteme", "home-glance", "See plans", "btn btn-primary btn-sm")}</td></tr>
 <tr><th scope="row"><span class="svc">Aura</span><span class="bestfor">Closer fit: identity-theft bundle</span></th><td data-label="Lowest published price" class="num">$12/mo<br>Individual</td><td data-label="Free option">14-day trial</td><td data-label="Where it works">See Aura’s pricing page</td><td class="go">{offer_link("aura", "home-glance", "See plans", "btn btn-line btn-sm")}</td></tr>
 </tbody></table></div>
-<p class="table-foot">Prices and terms come from each company’s own pages, read {CHECKED}. They change; the button shows the current price. “Closer fit” follows from published features, not from a hands-on test.</p>'''
+<p class="table-foot">Prices and terms come from each company’s own pages, read {PRICES}. They change; the button shows the current price. “Closer fit” follows from published features, not from a hands-on test.</p>'''
     main = f'''
 <section class="hero"><div class="wrap hero-grid">
 <div>
-<p class="meta">Updated {CHECKED} &middot; No sign-up</p>
+<p class="meta">Free &middot; No sign-up &middot; Prices read {PRICES}</p>
 <h1>Get your address off people-search sites.</h1>
 <p class="dek">A two-minute checklist shows which kinds of brokers likely list you and links their official opt-out pages. Your answers never leave this browser.</p>
 <div class="hero-actions">
@@ -54,12 +54,18 @@ def home():
 <div class="section-head"><h2 id="cmp-h">The comparisons</h2><p>Each one starts with a quick answer, then shows every published fact with a date and a source.</p></div>
 <div class="stories">
 <article class="story"><a class="story-link" href="/compare/incogni-vs-deleteme/">{pic("compare-incogni-deleteme", "Illustration: a balance scale holding two equal stacks of envelopes.", "(min-width: 56rem) 45vw, 100vw")}
-<span class="meta">Comparison &middot; checked {CHECKED}</span><h3>Incogni vs DeleteMe</h3>
+<span class="meta">Comparison &middot; prices read {PRICES}</span><h3>Incogni vs DeleteMe</h3>
 <p>Incogni is cheaper to start and works in more countries. DeleteMe assigns a named privacy expert to every plan. What else separates them.</p></a></article>
 <article class="story"><a class="story-link" href="/compare/optery-vs-incogni/">{pic("compare-optery-incogni", "Illustration: envelopes streaming into two different mailboxes.", "(min-width: 56rem) 45vw, 100vw")}
-<span class="meta">Comparison &middot; checked {CHECKED}</span><h3>Optery vs Incogni</h3>
+<span class="meta">Comparison &middot; prices read {PRICES}</span><h3>Optery vs Incogni</h3>
 <p>Optery has a free tier and the lowest paid entry price we found, but only for US customers. Incogni covers the UK, EU and Canada.</p></a></article>
 </div>
+<ul class="guide-cards mt-6">
+<li><a href="/best-data-removal-services/"><strong>All four, by situation</strong><span>Free start, lowest price, outside the US, a human, households, identity bundle</span></a></li>
+<li><a href="/opt-out/"><strong>Do it yourself: opt-out guides</strong><span>Spokeo, Whitepages, Intelius and more, free</span></a></li>
+<li><a href="/compare/deleteme-vs-optery/"><strong>DeleteMe vs Optery</strong><span>A human expert vs a free start</span></a></li>
+<li><a href="/compare/aura-vs-incogni/"><strong>Aura vs Incogni</strong><span>Identity-protection bundle vs removal only</span></a></li>
+</ul>
 </div></section>
 
 <section class="section ruled-top"><div class="wrap split">

@@ -526,3 +526,5 @@ ol.howto li::before { content: counter(h); position: absolute; left: 0; top: .05
   .layout-article { display: block; }
   img, picture { max-width: 50% !important; }
 }
+.band-actions { display: flex; flex-wrap: wrap; gap: var(--s3) var(--s5); align-items: center; }
+@media (min-width: 48rem) { .glance td { max-width: 34ch; } }

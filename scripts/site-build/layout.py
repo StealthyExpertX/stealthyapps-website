@@ -59,10 +59,12 @@ OFFERS = {
 
 def offer_link(key, placement, text, cls="btn btn-primary", arrow=True):
     name, url = OFFERS[key]
+    if text == "See plans":  # same visible label in a table: give each link a unique accessible name
+        text = f'See plans<span class="visually-hidden"> for {name}</span>'
     a = ' <span class="arrow" aria-hidden="true">&rarr;</span>' if arrow and "btn" in cls else ""
     return (f'<!-- AFFILIATE_PLACEHOLDER: {name} -->'
             f'<a class="{cls}" href="{url}" target="_blank" rel="nofollow noopener noreferrer" '
-            f'data-offer="{key}" data-placement="{placement}" data-affiliate-placeholder="{name}">{text}{a}</a>')
+            f'data-offer="{key}" data-placement="{placement}" data-affiliate-placeholder="{name}">{text}{a}<span class="visually-hidden"> (opens {name}’s site in a new tab)</span></a>')
 
 NAV = [("/tools/data-broker-exposure-checklist/", "Checklist"),
        ("/data-removal/", "Removal services"),
@@ -75,6 +77,10 @@ NAV_SECTIONS = {"/data-removal/": ("/services/", "/data-removal/"), "/best-data-
 def nav_current(h, path):
     if h == path: return ' aria-current="page"'
     return ' aria-current="true"' if any(path.startswith(p) for p in NAV_SECTIONS.get(h, ())) else ""
+
+NEXT_BAND = ('''<section class="band"><div class="wrap"><div><h2>Where to next</h2><p>Check where you are likely listed, then opt out for free or compare services.</p></div>'''
+             '''<div class="band-actions"><a class="btn btn-primary" href="/tools/data-broker-exposure-checklist/">Run the checklist <span class="arrow" aria-hidden="true">&rarr;</span></a>'''
+             '''<a class="textlink" href="/opt-out/">Opt-out guides</a><a class="textlink" href="/best-data-removal-services/">Compare services</a></div></div></section>''')
 
 def tested_box(have, havent, id_="tested"):
     """One place for the testing disclosure, instead of repeating it in every block."""
