@@ -5,7 +5,7 @@
   <link href="https://stealthyapps.com/feed.xml" rel="self"/>
   <link href="https://stealthyapps.com/"/>
   <id>https://stealthyapps.com/feed.xml</id>
-  <updated>2026-12-08T03:15:00-05:00</updated>
+  <updated>2026-12-08T04:00:00-05:00</updated>
   <author><name>Stealthy Apps</name></author>
   <entry>
     <title>Site relaunched</title>
@@ -41,5 +41,12 @@
     <id>tag:stealthyapps.com,2026-12-08:4</id>
     <updated>2026-12-08T03:15:00-05:00</updated>
     <summary>New guides: BeenVerified, Radaris, FamilyTreeNow, TruePeopleSearch, PeopleFinders, ZoomInfo, RocketReach. Each says which steps we saw. Corrected links: Radaris, Nuwber, Addresses.com, 411.com, ZoomInfo, RocketReach.</summary>
+  </entry>
+  <entry>
+    <title>Guides for CyberBackgroundChecks, That’s Them and Nuwber</title>
+    <link href="https://stealthyapps.com/opt-out/"/>
+    <id>tag:stealthyapps.com,2026-12-08:5</id>
+    <updated>2026-12-08T04:00:00-05:00</updated>
+    <summary>CyberBackgroundChecks and That’s Them from their live pages; Nuwber from an archived copy dated March 9, 2026, because the live page blocks our readers. ClustrMaps still has only its link and a note.</summary>
   </entry>
 </feed>
