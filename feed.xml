@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Stealthy Apps updates</title>
+  <subtitle>Corrections, price changes and new opt-out guides.</subtitle>
+  <link href="https://stealthyapps.com/feed.xml" rel="self"/>
+  <link href="https://stealthyapps.com/"/>
+  <id>https://stealthyapps.com/feed.xml</id>
+  <updated>2026-12-08T03:15:00-05:00</updated>
+  <author><name>Stealthy Apps</name></author>
+  <entry>
+    <title>Site relaunched</title>
+    <link href="https://stealthyapps.com/"/>
+    <id>tag:stealthyapps.com,2026-12-07:0</id>
+    <updated>2026-12-07T12:00:00-05:00</updated>
+    <summary>The exposure checklist and two comparisons, built from each company’s published terms.</summary>
+  </entry>
+  <entry>
+    <title>Service pages, two comparisons, a round-up and opt-out guides</title>
+    <link href="https://stealthyapps.com/data-removal/"/>
+    <id>tag:stealthyapps.com,2026-12-08:1</id>
+    <updated>2026-12-08T02:30:00-05:00</updated>
+    <summary>Pages for Optery, Incogni, DeleteMe and Aura; DeleteMe vs Optery; Aura vs Incogni; picks by situation; guides for Spokeo, Whitepages, PeopleConnect sites and FastPeopleSearch.</summary>
+  </entry>
+  <entry>
+    <title>DeleteMe prices now cited from its plans page</title>
+    <link href="https://stealthyapps.com/services/deleteme/"/>
+    <id>tag:stealthyapps.com,2026-12-08:2</id>
+    <updated>2026-12-08T02:30:00-05:00</updated>
+    <summary>$129 a year for one person, $229 for two, $329 for four; two-year plans from $209. The one-person price did not change.</summary>
+  </entry>
+  <entry>
+    <title>Opt-out tracker</title>
+    <link href="https://stealthyapps.com/opt-out/"/>
+    <id>tag:stealthyapps.com,2026-12-08:3</id>
+    <updated>2026-12-08T02:45:00-05:00</updated>
+    <summary>Tick sites as you finish them; ticks stay in your browser only.</summary>
+  </entry>
+  <entry>
+    <title>Seven new opt-out guides and six corrected opt-out links</title>
+    <link href="https://stealthyapps.com/opt-out/"/>
+    <id>tag:stealthyapps.com,2026-12-08:4</id>
+    <updated>2026-12-08T03:15:00-05:00</updated>
+    <summary>New guides: BeenVerified, Radaris, FamilyTreeNow, TruePeopleSearch, PeopleFinders, ZoomInfo, RocketReach. Each says which steps we saw. Corrected links: Radaris, Nuwber, Addresses.com, 411.com, ZoomInfo, RocketReach.</summary>
+  </entry>
+</feed>
