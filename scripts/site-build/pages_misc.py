@@ -28,7 +28,9 @@ def about():
 <p>We plan to join the affiliate programs of some services we cover. If you buy through one of those links, we may earn a commission; you never pay more. Those tracked links are not live yet, so every button currently goes to the company’s official page. When they go live, the service a page recommends will still be decided by your situation and published terms, and we will keep covering services that don’t pay us.</p>
 <p>There are no display ads on the site.</p>
 <h2 id="changes">Change log</h2>
+<p>Follow changes with the <a href="/feed.xml">Atom feed</a> in any feed reader; it lists corrections and new guides, and needs no sign-up.</p>
 <ul>
+<li><strong>December 8, 2026 (later).</strong> Six official opt-out links in our list had moved or broken; they now point to the current pages: Radaris (control-privacy), Nuwber (removal/link), Addresses.com (Intelius’s Data Privacy Center, which its footer names), 411.com (Your Privacy Choices), ZoomInfo (Trust Center) and RocketReach (remove-profile). Added seven opt-out guides, each marking which steps we saw ourselves.</li>
 <li><strong>December 8, 2026.</strong> DeleteMe prices now come from its plans page ($129 a year for one person, $229 for two, $329 for four; two-year plans from $209), not from its blog. The one-person price did not change. Optery vs Incogni: we had listed a 30-day money-back guarantee only for Incogni; Optery’s pricing page lists one for its paid plans too, so the “choose Incogni if” reason was replaced. Optery’s Free Basic description was updated to match its pricing page. Added service pages, two comparisons, a round-up and opt-out guides.</li>
 <li><strong>December 7, 2026.</strong> Site relaunched around the exposure checklist and two comparisons. Facts read from each company’s pages that day.</li>
 </ul>

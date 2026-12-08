@@ -50,8 +50,8 @@ PAGES = [  # path, label, kind, priority, image, lastmod
  ("/best-data-removal-services/", "Data removal services compared", "Picks by situation", "0.9", "roundup-shelf-1280.webp", MODIFIED),
  ("/compare/incogni-vs-deleteme/", "Incogni vs DeleteMe", "Comparison", "0.85", "compare-incogni-deleteme-1280.webp", MODIFIED),
  ("/compare/optery-vs-incogni/", "Optery vs Incogni", "Comparison", "0.85", "compare-optery-incogni-1280.webp", MODIFIED),
- ("/compare/deleteme-vs-optery/", "DeleteMe vs Optery", "Comparison", "0.8", "compare-optery-incogni-1280.webp", MODIFIED),
- ("/compare/aura-vs-incogni/", "Aura vs Incogni", "Comparison", "0.8", "compare-incogni-deleteme-1280.webp", MODIFIED),
+ ("/compare/deleteme-vs-optery/", "DeleteMe vs Optery", "Comparison", "0.8", "compare-deleteme-optery-1280.webp", MODIFIED),
+ ("/compare/aura-vs-incogni/", "Aura vs Incogni", "Comparison", "0.8", "compare-aura-incogni-1280.webp", MODIFIED),
 ] + [(f"/services/{k}/", f"{v3.S[k]['name']}: plans, prices and fine print", "Service page", "0.8", v3.S[k]['img'] + "-1280.webp", MODIFIED) for k in v3.ORDER] + [
  ("/opt-out/", "Opt-out guides", "Guides and 20 official links", "0.85", "optout-guide-1280.webp", MODIFIED),
 ] + [(f"/opt-out/{g}/", f"How to opt out of {v3.GUIDES[g]['name']}", "Opt-out guide", "0.7", None, MODIFIED) for g in v3.GUIDES] + [
@@ -77,6 +77,23 @@ w("sitemap.html", page("/sitemap.html", "All pages | Stealthy Apps", "Every curr
 <section class="section-tight ruled-top"><div class="wrap"><ol class="principles measure">{items}
 <li><div><strong><a href="/llms.txt">llms.txt</a></strong><span>Plain-text index for language models</span></div></li>
 </ol></div></section>''', ld=[ORG]))
+
+FEED = [  # (date, title, path, summary) — newest first; mirrors the About change log
+ ("2026-12-08T03:15:00-05:00", "Seven new opt-out guides and six corrected opt-out links", "/opt-out/",
+  "New guides: BeenVerified, Radaris, FamilyTreeNow, TruePeopleSearch, PeopleFinders, ZoomInfo, RocketReach. Each says which steps we saw. Corrected links: Radaris, Nuwber, Addresses.com, 411.com, ZoomInfo, RocketReach."),
+ ("2026-12-08T02:45:00-05:00", "Opt-out tracker", "/opt-out/", "Tick sites as you finish them; ticks stay in your browser only."),
+ ("2026-12-08T02:30:00-05:00", "DeleteMe prices now cited from its plans page", "/services/deleteme/",
+  "$129 a year for one person, $229 for two, $329 for four; two-year plans from $209. The one-person price did not change."),
+ ("2026-12-08T02:30:00-05:00", "Service pages, two comparisons, a round-up and opt-out guides", "/data-removal/",
+  "Pages for Optery, Incogni, DeleteMe and Aura; DeleteMe vs Optery; Aura vs Incogni; picks by situation; guides for Spokeo, Whitepages, PeopleConnect sites and FastPeopleSearch."),
+ ("2026-12-07T12:00:00-05:00", "Site relaunched", "/", "The exposure checklist and two comparisons, built from each company’s published terms."),
+]
+def esc(t): return t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+w("feed.xml", '<?xml version="1.0" encoding="utf-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom">\n'
+  f'  <title>Stealthy Apps updates</title>\n  <subtitle>Corrections, price changes and new opt-out guides.</subtitle>\n  <link href="{SITE}/feed.xml" rel="self"/>\n  <link href="{SITE}/"/>\n'
+  f'  <id>{SITE}/feed.xml</id>\n  <updated>{FEED[0][0]}</updated>\n  <author><name>Stealthy Apps</name></author>\n'
+  + "".join(f'  <entry>\n    <title>{esc(t)}</title>\n    <link href="{SITE}{p}"/>\n    <id>tag:stealthyapps.com,{d[:10]}:{i}</id>\n    <updated>{d}</updated>\n    <summary>{esc(sm)}</summary>\n  </entry>\n' for i, (d, t, p, sm) in enumerate(reversed(FEED)))
+  + '</feed>\n')
 
 def xml_url(p, pr, img, lm):
     im = f"\n    <image:image>\n      <image:loc>{SITE}/assets/img/{img}</image:loc>\n    </image:image>" if img else ""

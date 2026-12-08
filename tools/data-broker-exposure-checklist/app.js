@@ -16,21 +16,21 @@
     { name: "BeenVerified", url: "https://www.beenverified.com/app/optout/search", kind: "People-search" },
     { name: "PeopleFinders", url: "https://www.peoplefinders.com/opt-out", kind: "People-search" },
     { name: "Intelius", url: "https://www.intelius.com/opt-out", kind: "People-search" },
-    { name: "Radaris", url: "https://radaris.com/page/how-to-remove", kind: "People-search" },
+    { name: "Radaris", url: "https://radaris.com/control-privacy", kind: "People-search" },
     { name: "FastPeopleSearch", url: "https://www.fastpeoplesearch.com/removal", kind: "People-search" },
     { name: "TruePeopleSearch", url: "https://www.truepeoplesearch.com/removal", kind: "People-search" },
     { name: "Instant Checkmate", url: "https://www.instantcheckmate.com/opt-out/", kind: "People-search" },
     { name: "TruthFinder", url: "https://www.truthfinder.com/opt-out/", kind: "People-search" },
-    { name: "Nuwber", url: "https://nuwber.com/removal", kind: "People-search" },
+    { name: "Nuwber", url: "https://nuwber.com/removal/link", kind: "People-search" },
     { name: "ClustrMaps", url: "https://clustrmaps.com/bl/opt-out", kind: "People-search" },
     { name: "FamilyTreeNow", url: "https://www.familytreenow.com/optout", kind: "People-search" },
     { name: "That's Them", url: "https://thatsthem.com/optout", kind: "People-search" },
     { name: "CyberBackgroundChecks", url: "https://www.cyberbackgroundchecks.com/removal", kind: "People-search" },
-    { name: "Addresses.com", url: "https://www.addresses.com/optout", kind: "People-search" },
-    { name: "411.com", url: "https://www.411.com/optout", kind: "Directory" },
+    { name: "Addresses.com", url: "https://www.intelius.com/privacy-center/", kind: "People-search" },
+    { name: "411.com", url: "https://www.411.com/your-privacy-choices", kind: "Directory" },
     { name: "US Search", url: "https://www.ussearch.com/privacy/opt-out/", kind: "People-search" },
-    { name: "ZoomInfo", url: "https://www.zoominfo.com/about/privacy", kind: "Professional directory" },
-    { name: "RocketReach", url: "https://rocketreach.co/privacy", kind: "Professional directory" }
+    { name: "ZoomInfo", url: "https://www.zoominfo.com/trust-center/your-privacy", kind: "Professional directory" },
+    { name: "RocketReach", url: "https://rocketreach.co/remove-profile", kind: "Professional directory" }
   ];
 
   var QUESTIONS = ["region","property","voter","phone","social","records","marketing","already","family","professional"];
@@ -139,7 +139,9 @@
   }
 
   var GUIDES = { "Spokeo": "spokeo", "Whitepages": "whitepages", "Intelius": "peopleconnect", "Instant Checkmate": "peopleconnect",
-    "TruthFinder": "peopleconnect", "US Search": "peopleconnect", "FastPeopleSearch": "fastpeoplesearch" };
+    "TruthFinder": "peopleconnect", "US Search": "peopleconnect", "FastPeopleSearch": "fastpeoplesearch",
+    "BeenVerified": "beenverified", "Radaris": "radaris", "FamilyTreeNow": "familytreenow", "TruePeopleSearch": "truepeoplesearch",
+    "PeopleFinders": "peoplefinders", "ZoomInfo": "zoominfo", "RocketReach": "rocketreach" };
 
   function renderBrokers() {
     var list = document.getElementById("broker-list");

@@ -24,7 +24,7 @@ def home():
 <section class="hero"><div class="wrap hero-grid">
 <div>
 <p class="meta">Free &middot; No sign-up &middot; Prices read {PRICES}</p>
-<h1>Get your address off people-search sites.</h1>
+<h1>Get your address off <span class="nw">people-search</span> sites.</h1>
 <p class="dek">A two-minute checklist shows which kinds of brokers likely list you and links their official opt-out pages. Your answers never leave this browser.</p>
 <div class="hero-actions">
 <a class="btn btn-primary" href="/tools/data-broker-exposure-checklist/">Start the free checklist <span class="arrow" aria-hidden="true">&rarr;</span></a>
