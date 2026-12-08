@@ -79,6 +79,8 @@ w("sitemap.html", page("/sitemap.html", "All pages | Stealthy Apps", "Every curr
 </ol></div></section>''', ld=[ORG]))
 
 FEED = [  # (date, title, path, summary) — newest first; mirrors the About change log
+ ("2026-12-08T04:00:00-05:00", "Guides for CyberBackgroundChecks, That’s Them and Nuwber", "/opt-out/",
+  "CyberBackgroundChecks and That’s Them from their live pages; Nuwber from an archived copy dated March 9, 2026, because the live page blocks our readers. ClustrMaps still has only its link and a note."),
  ("2026-12-08T03:15:00-05:00", "Seven new opt-out guides and six corrected opt-out links", "/opt-out/",
   "New guides: BeenVerified, Radaris, FamilyTreeNow, TruePeopleSearch, PeopleFinders, ZoomInfo, RocketReach. Each says which steps we saw. Corrected links: Radaris, Nuwber, Addresses.com, 411.com, ZoomInfo, RocketReach."),
  ("2026-12-08T02:45:00-05:00", "Opt-out tracker", "/opt-out/", "Tick sites as you finish them; ticks stay in your browser only."),

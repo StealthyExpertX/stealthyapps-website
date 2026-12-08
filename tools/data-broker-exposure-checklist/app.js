@@ -141,7 +141,7 @@
   var GUIDES = { "Spokeo": "spokeo", "Whitepages": "whitepages", "Intelius": "peopleconnect", "Instant Checkmate": "peopleconnect",
     "TruthFinder": "peopleconnect", "US Search": "peopleconnect", "FastPeopleSearch": "fastpeoplesearch",
     "BeenVerified": "beenverified", "Radaris": "radaris", "FamilyTreeNow": "familytreenow", "TruePeopleSearch": "truepeoplesearch",
-    "PeopleFinders": "peoplefinders", "ZoomInfo": "zoominfo", "RocketReach": "rocketreach" };
+    "PeopleFinders": "peoplefinders", "ZoomInfo": "zoominfo", "RocketReach": "rocketreach", "CyberBackgroundChecks": "cyberbackgroundchecks", "That's Them": "thatsthem", "Nuwber": "nuwber" };
 
   function renderBrokers() {
     var list = document.getElementById("broker-list");
