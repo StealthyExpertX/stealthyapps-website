@@ -26,8 +26,8 @@ def art_ld(path, headline, desc, img, about=None):
 
 # ---------------------------------------------------------------- service facts
 S = {
- "optery": dict(name="Optery", url="https://www.optery.com/pricing/", img="compare-optery-incogni",
-   alt="Illustration: a stream of envelopes splitting into two mailboxes.",
+ "optery": dict(name="Optery", url="https://www.optery.com/pricing/", img="svc-optery",
+   alt="Illustration: a magnifying glass over a map while tweezers lift one pin off it.",
    one="A US-only removal service with a free plan and the lowest published paid price of the four we cover.",
    entry="Free Basic; Core $3.99/mo or $39/yr", entry_short="Free, or $39/yr", countries="USA only (per Optery’s affiliate FAQ)",
    coverage="375+ sites on Core (150+ without “Expanded Reach”); up to 615+ on Ultimate", human="Privacy Agent on Extended and Ultimate; Core is fully automated",
@@ -41,8 +41,8 @@ S = {
    who="Optery says it is headquartered in the San Francisco Bay Area and operates as a fully remote team. Its pricing page lists a 30-day money-back guarantee on paid plans.",
    sources=[("Optery pricing", "https://www.optery.com/pricing/", f", read {PRICES}."), ("Optery affiliate program FAQ (customer countries)", "https://www.optery.com/affiliate-program/", f", read {PRICES}."), ("Optery About Us", "https://www.optery.com/about-us/", f", read {PRICES}.")],
    compares=[("Optery vs Incogni", "/compare/optery-vs-incogni/"), ("DeleteMe vs Optery", "/compare/deleteme-vs-optery/")]),
- "incogni": dict(name="Incogni", url="https://incogni.com/pricing", img="compare-incogni-deleteme",
-   alt="Illustration: a balance scale holding two stacks of envelopes.",
+ "incogni": dict(name="Incogni", url="https://incogni.com/pricing", img="svc-incogni",
+   alt="Illustration: sealed envelopes flying outward from a desk globe.",
    one="An automated removal service that sells in the US, UK, EU, Canada and several other countries, with one broker list on every plan.",
    entry="Standard $7.99/mo billed yearly ($95.88)", entry_short="$95.88/yr", countries="US, UK, EU, Canada, Isle of Man, Switzerland, Norway, Iceland, Liechtenstein",
    coverage="420+ data broker sites on every plan", human="24/7 live chat on all plans; live phone support on Unlimited plans",
@@ -57,8 +57,8 @@ S = {
    who="Incogni’s About page says it is owned by Surfshark, the VPN company. Its site footer names Incogni Inc. of Mission Viejo, California. It says it is SOC 2 Type 2 compliant; that is its claim, which we have not audited.",
    sources=[("Incogni pricing", "https://incogni.com/pricing", f", prices read {PRICES}; countries, support and Protect read {CHECKED}."), ("Incogni About Us", "https://incogni.com/about-us", f", read {PRICES}.")],
    compares=[("Incogni vs DeleteMe", "/compare/incogni-vs-deleteme/"), ("Optery vs Incogni", "/compare/optery-vs-incogni/"), ("Aura vs Incogni", "/compare/aura-vs-incogni/")]),
- "deleteme": dict(name="DeleteMe", url="https://joindeleteme.com/privacy-protection-plans/", img="hub-removal",
-   alt="Illustration: papers flying out of an open filing-cabinet drawer.",
+ "deleteme": dict(name="DeleteMe", url="https://joindeleteme.com/privacy-protection-plans/", img="svc-deleteme",
+   alt="Illustration: a hand signing letters under a desk lamp beside a sealed envelope.",
    one="An annual US service that assigns a personal privacy expert to every plan and sends quarterly reports.",
    entry="$129/yr for 1 person", entry_short="$129/yr", countries="US plans are for U.S. residents only",
    coverage="“All major data broker websites” (no single number on the plans page)", human="A personal DeleteMe expert on every plan",
@@ -71,8 +71,8 @@ S = {
    who="DeleteMe’s plans page says the service is built and run by Abine, Inc., has operated since 2010, and offers a “100% Satisfaction Guarantee”.",
    sources=[("DeleteMe privacy protection plans", "https://joindeleteme.com/privacy-protection-plans/", f", prices read {PRICES} on the 1-year and 2-year toggles.")],
    compares=[("Incogni vs DeleteMe", "/compare/incogni-vs-deleteme/"), ("DeleteMe vs Optery", "/compare/deleteme-vs-optery/")]),
- "aura": dict(name="Aura", url="https://www.aura.com/pricing", img="roundup-shelf",
-   alt="Illustration: a locked mailbox, a shredder, a shield, a magnifier and an eraser on a shelf.",
+ "aura": dict(name="Aura", url="https://www.aura.com/pricing", img="svc-aura",
+   alt="Illustration: an umbrella sheltering a house, a card, a padlock and an envelope from rain.",
    one="An identity-theft protection bundle (credit monitoring, insurance, VPN, antivirus) that now includes data removal from 525+ sites.",
    entry="Individual $12/mo", entry_short="$12/mo", countries="Not stated on the pricing page we read",
    coverage="525+ data brokers, people-search sites and junk-mailers, plus Google search results", human="Support details not compared yet",
@@ -102,7 +102,7 @@ def service(k):
     good = "".join(f"<li>{x}</li>" for x in s['good']); watch = "".join(f"<li>{x}</li>" for x in s['watch'])
     comps = "".join(f'<li><a href="{u}">{t}</a></li>' for t, u in s['compares'])
     others = "".join(f'<li><a href="/services/{o}/">{S[o]["name"]}</a></li>' for o in ORDER if o != k)
-    faqs = [(f"Is {n} legit?", f"{s['who']} We have not tested {n}’s removal results ourselves; this page sticks to what the company publishes, with sources."),
+    faqs = [(f"Is {n} legit?", f"{s['who']} We haven’t tested its removal results."),
             (f"How much does {n} cost?", f"{s['entry']}, per its pricing page read {PRICES}. Every plan and price is in the table above."),
             (f"Does {n} have a free plan?", s['free'] + "."),
             (f"Where does {n} work?", s['countries'] + "."),
@@ -160,6 +160,7 @@ def hub():
 <div><h2>Opt-out guides</h2><ul class="guide-list">{guides}</ul><p class="small"><a href="/opt-out/">All 20 official opt-out links &rarr;</a></p></div></div>
 </div></section>
 <section class="section-tight"><div class="wrap measure-wide">{tested_box(TESTED_STD_HAVE, TESTED_STD_NOT)}</div></section>
+<section class="section-tight ruled-top"><div class="wrap">{FLOW}{CYCLE}</div></section>
 <section class="section-tight"><div class="wrap prose">
 <h2>Why listings come back</h2>
 <p>People-search sites build profiles from public records (property, voter and court files), marketing lists and other brokers. Opting out hides one profile on one site. When a new record arrives, the site can build a new profile. Spokeo’s own opt-out page says your information “may reappear” and asks you to check regularly. That repeat work is what removal services charge for.</p>
@@ -184,8 +185,8 @@ PICKS = [
 def roundup():
     picks = "".join(f'''<article class="pickcard" id="{pid}"><p class="pick">{label}</p><h3><a href="/services/{k}/">{title}</a></h3><p>{why}</p><p class="price">{price}</p>{offer_link(k, "roundup-" + pid, f"See {S[k]['name']} plans", "btn btn-primary btn-block")}</article>''' for pid, label, k, title, why, price in PICKS)
     toc = "".join(f'<li><a href="#{pid}">{label}: <b>{title}</b></a></li>' for pid, label, k, title, why, price in PICKS)
-    faqs = [("What is the best data removal service?", "It depends on where you live and what you want. By published terms: Optery if you are in the US and want to start free or pay least; Incogni outside the US; DeleteMe if you want a named person; Aura if you also want identity-theft insurance. We have not ranked removal results because we have not tested them yet."),
-            ("Are data removal services worth it?", "They save repeat work. You can opt out of each site yourself for free, but many sites re-list people later. A service sends requests on a schedule. Try the free opt-out guides first if you are unsure."),
+    faqs = [("What is the best data removal service?", "By published terms: Optery to start free or pay least (US only), Incogni outside the US, DeleteMe for a named person, Aura if you also want identity-theft insurance. We haven’t ranked removal results; we haven’t tested them."),
+            ("Are data removal services worth it?", "They save repeat work. Opting out yourself is free, but sites re-list people, so it has to be repeated. Try the free opt-out guides first."),
             ("Why no star ratings?", "Stars would imply we measured something. We haven’t yet, so we compare what each company publishes and say so."),
             ("How often are prices checked?", f"Prices on this page were read on {PRICES}. Every service page links the pricing page it came from.")]
     main = f'''
@@ -197,8 +198,8 @@ def roundup():
 <section class="section-tight" aria-labelledby="all-h"><div class="section-head"><h2 id="all-h">All four side by side</h2><p>Click a name for every plan and the fine print.</p></div>{svc_table("roundup-table")}<p class="table-foot">Prices read {PRICES}. Counts are each company’s own figures.</p></section>
 <div class="layout-article"><div class="prose">
 <h2 id="how">How we picked</h2>
-<p>Each pick follows from one published fact that matters for that situation: a free plan, the lowest paid price, the country list, a named human, household pricing, or bundled identity protection. We read every pricing page on {PRICES} and link it. We did not use affiliate commissions to choose; tracked links are not live yet, and when they are, the picks will still follow these rules.</p>
-<p>What would change a pick: a hands-on test showing one service removes noticeably more listings, a price change, or a company expanding to new countries.</p>
+<p>Each pick rests on one published fact: a free plan, the lowest price, the country list, a named human, household pricing or bundled identity protection. Pricing pages were read {PRICES} and are linked. Commissions play no part; tracked links aren’t live, and won’t change these rules when they are.</p>
+<p>A pick changes if a hands-on test, a price change or a new country list says it should.</p>
 <h2>Head-to-head comparisons</h2><ul class="related"><li><a href="/compare/incogni-vs-deleteme/">Incogni vs DeleteMe</a></li><li><a href="/compare/optery-vs-incogni/">Optery vs Incogni</a></li><li><a href="/compare/deleteme-vs-optery/">DeleteMe vs Optery</a></li><li><a href="/compare/aura-vs-incogni/">Aura vs Incogni</a></li></ul>
 <h2 id="faq">Questions</h2>{faq_html(faqs)}
 <h2 id="sources">Sources</h2>{src_list([x for k in ORDER for x in S[k]['sources'][:1]])}
@@ -223,8 +224,8 @@ DM2 = dict(DELETEME, price_short="$129/yr for 1 person", price_long="<b>$129/yr<
   summary="A personal DeleteMe expert on every plan and quarterly privacy reports. Household plans for 2 and 4 people.",
   pros=["Personal expert on every plan", "Quarterly privacy reports", "2- and 4-person plans", "Since 2010, per its plans page"],
   cons=["US residents only", "Annual or 2-year billing only", "No published broker count"])
-DVO = dict(path="/compare/deleteme-vs-optery/", og="deleteme-vs-optery", img="compare-optery-incogni", published=MODIFIED,
-  img_alt="Illustration: a stream of envelopes splitting into two different mailboxes.",
+DVO = dict(path="/compare/deleteme-vs-optery/", og="deleteme-vs-optery", img="compare-deleteme-optery", published=MODIFIED,
+  img_alt="Illustration: a hand posting one letter beside a conveyor belt of envelopes.",
   h1="DeleteMe vs Optery", title="DeleteMe vs Optery (2026): a human expert vs a free start, compared",
   desc=f"DeleteMe vs Optery from published terms: prices, human help, coverage, limits and refund terms. Quick answer first. Prices read {PRICES}. No hands-on test yet.",
   dek="Both are US services. DeleteMe puts a personal expert on every plan from $129 a year. Optery starts free and automates removals from $39 a year, with a human from its Extended tier.",
@@ -257,8 +258,8 @@ INC2 = dict(INCOGNI, price_short="Standard $7.99/mo billed yearly ($95.88)", pri
   summary="Data removal only: 420+ brokers on every plan, recurring requests, and a broad country list.",
   pros=["420+ brokers on every plan", "Sells in the US, UK, EU, Canada and more", "Month-to-month option", "24/7 live chat"],
   cons=["No free plan or trial", "Custom requests need Unlimited", "Identity features (Protect) US only"])
-AVI = dict(path="/compare/aura-vs-incogni/", og="aura-vs-incogni", img="compare-incogni-deleteme", published=MODIFIED,
-  img_alt="Illustration: a balance scale holding two stacks of envelopes.",
+AVI = dict(path="/compare/aura-vs-incogni/", og="aura-vs-incogni", img="compare-aura-incogni", published=MODIFIED,
+  img_alt="Illustration: a single eraser beside an open toolbox holding a shield, padlock, key and eraser.",
   h1="Aura vs Incogni", title="Aura vs Incogni (2026): identity-protection bundle vs removal-only, compared",
   desc=f"Aura vs Incogni from published terms: what each includes, prices, coverage, trials and refunds. Quick answer first. Prices read {PRICES}. No hands-on test yet.",
   dek="Incogni does one job, data removal, from $95.88 a year and sells outside the US. Aura is an identity-theft protection suite that includes removal from 525+ sites, from $12 a month.",
@@ -302,21 +303,71 @@ GUIDES = {
    says=["“Please allow 3 days for your record to be fully removed.”", "Leaving out or giving inaccurate information “will only hinder the opt-out process.”"]),
 }
 
+GUIDES.update({
+ "beenverified": dict(name="BeenVerified", short="Search your record, then confirm by email", url="https://www.beenverified.com/app/optout/search",
+   needs=["Your first and last name, and your state (optional)", "An email address for the verification link"],
+   steps=["Open the opt-out search page. It may show a short security check first.", "Enter your first name, last name and state, then press Search.", "Find your record in the results and press “Proceed to Opt Out”.", "Enter your email address. BeenVerified sends a verification email.", "Click the link in that email. BeenVerified says a confirmation email follows once the record is opted out."],
+   unseen="We saw steps 1 to 3. Steps 4 and 5 are from BeenVerified’s own description; we did not enter an email, so we have not seen those screens.",
+   says=["No membership and no payment are needed.", "Changes show “the next time our server refreshes. In most cases, this will take 24 hours.”", "Only one record can be removed through the online form; for more, email privacy@beenverified.com.", "Your name may still appear in BeenVerified’s property and contact searches, which have their own links.", "A record can reappear if a data partner sends a new record that doesn’t match the one you removed."],
+   alts=["Email privacy@beenverified.com (more than one record, or protected persons such as judges under Daniel’s Law)."]),
+ "radaris": dict(name="Radaris", short="Find your page, then confirm by email", url="https://radaris.com/control-privacy",
+   needs=["Your name and city/state, or the URL of your Radaris page", "An email address for the verification link"],
+   steps=["Open Radaris’s “Information Control & Removal” page and press Next.", "Tick “I confirm the information I would like to remove is my personal information.”", "Find your page by name and city/state, or paste your page’s URL (Radaris’s example looks like newyorkmaps.radaris.com/person/~Tom-Lee/1591681303).", "Select the record, enter your email, and click the verification link Radaris sends. A confirmation email follows."],
+   unseen="We saw steps 1 to 3. Step 4 comes from Radaris’s Data Privacy Center FAQ: its search returned a bot check for our automated browser, so we did not see the result or email screens.",
+   says=["“Federal law does not require data brokers to delete publicly available information”; Radaris says it removes it “as a courtesy”.", "No account and no payment. If it can’t verify you on the site, it may ask for your name, email and phone number.", "“In most cases, this will take 24 hours” after the confirmation email.", "Only one record can be removed online; for more, email customer-service@radaris.com.", "The removal applies to Radaris only, and new records can bring a listing back.", "Note: radaris.com/radar is Radaris’s “Privacy Monitor” scan product, not the opt-out."],
+   alts=["Email removals@radaris.com (authorized agents, Daniel’s Law, state appeals).", "Phone (855) 723-2747, Mon–Fri 9–5 and Sat 10–4 ET, per Radaris."]),
+ "familytreenow": dict(name="FamilyTreeNow", short="Privacy request form, residents of privacy-law states", url="https://www.familytreenow.com/optout",
+   needs=["Your first and last name (middle name optional)", "An email address", "Your current state of residence"],
+   steps=["Open the “Privacy Request” page and choose whether you are the person, or an authorized agent.", "Enter your first name, last name, email and current state, then press Next.", "Complete the next screen. We did not go past Next, so we can’t describe it."],
+   unseen="We saw the first screen only. What happens after Next (more questions, or an email) is not described here because we did not see it.",
+   says=["The form is an opt-out of the sale and sharing of personal information, for residents of states with privacy laws (such as California, Oregon and Texas).", "Its privacy notice says its data comes from public records, which those laws don’t cover, so it applies opt-outs “as a courtesy”.", "It does not remove the data from the original sources, and new public records can make a listing reappear; it recommends refreshing your request periodically.", "Its privacy notice says opt-out requests do not require verification. No processing time is stated."],
+   alts=["Phone (877) 838-4889, per its privacy page.", "Global Privacy Control or its cookie settings, for sharing through cookies."]),
+ "truepeoplesearch": dict(name="TruePeopleSearch", short="Email link, then a form that matches your record", url="https://www.truepeoplesearch.com/removal",
+   needs=["Your first and last name (middle name optional)", "An email address", "The details on the record you want removed, for the second form"],
+   steps=["Open the removal page, choose whether you are the subject or an authorized agent, enter your name and email, tick the certification box and complete the captcha. Press Send Request.", "Click the link TruePeopleSearch emails you. If you wait more than 24 hours, you need to request a new one.", "Fill in the opt-out form so it matches the record you want removed.", "You get a confirmation page and a confirmation email."],
+   unseen="We saw the first form. Steps 2 to 4 are quoted from the same page; we did not send a request.",
+   says=["“Please allow 3 days for your record to be fully removed from our site.”", "Leaving out or giving inaccurate information “will only hinder the opt-out process.”", "Its privacy notice says opt-outs of public-records data are applied “as a courtesy”, don’t remove the original source, and may need refreshing if records reappear."],
+   alts=["Phone 888-838-4803, per its privacy page.", "support@truepeoplesearch.com."]),
+ "peoplefinders": dict(name="PeopleFinders", short="Free “Do Not Sell” opt-out, online or by phone", url="https://www.peoplefinders.com/opt-out",
+   needs=["Whatever the opt-out form asks for (we did not open it past the first screen)"],
+   steps=["Open PeopleFinders’ opt-out page, titled “Do Not Sell My Personal Information”.", "Press Next to start the opt-out form. The page says it is free, with no trial or payment.", "Complete the form. We did not go past Next, so the fields are not described here.", "Also turn on Global Privacy Control or adjust cookie settings; PeopleFinders says this is needed to stop sharing through its tracking technologies."],
+   unseen="We saw the start page and the “Do Not Sell” notice, not the form after Next.",
+   says=["Its notice says its data is publicly available information that state privacy laws don’t cover; it applies opt-outs to that data “as a courtesy”.", "Opting out does not remove the data from its original source.", "It regularly receives new public records, so your information may appear again; it recommends refreshing your opt-out periodically."],
+   alts=["Phone (877) 551-9688, per its “Do Not Sell” notice."]),
+ "zoominfo": dict(name="ZoomInfo", short="Work-profile removal from its Trust Center", url="https://www.zoominfo.com/trust-center/your-privacy",
+   needs=["Details that identify your work profile. The removal form was behind a human check, so we can’t list its fields."],
+   steps=["Open ZoomInfo’s Trust Center page “Manage Your Personal Privacy”.", "Under “Request Removal/Deletion from ZoomInfo”, press Request Removal.", "Follow the removal form. It opened with a “press and hold” human check for our automated browser, so we did not see its fields."],
+   unseen="We saw the Trust Center page only; the form behind “Request Removal” was behind a human check.",
+   says=["Once processed, “your profile will no longer be available in our products.”", "ZoomInfo may keep limited information to honor the request and to help prevent your information from being re-added.", "Where the law applies, removal also counts as an opt-out of sale or sharing.", "Removing your profile does not remove company information, and cookie preferences are managed separately.", "Covered persons under New Jersey’s Daniel’s Law and similar laws can email stateremoval@zoominfo.com."],
+   alts=["“Request Access” on the same page shows what ZoomInfo holds about you."]),
+ "rocketreach": dict(name="RocketReach", short="Enter your email, confirm the link", url="https://rocketreach.co/remove-profile",
+   needs=["An email address. RocketReach uses it to locate your information and sends a verification link to it."],
+   steps=["Open RocketReach’s “Opt-Out of RocketReach” page.", "Under “Remove Your Profile”, enter your email address and press Submit Request.", "Follow the verification link RocketReach emails you. We did not submit, so the screens after that are not described here."],
+   unseen="We saw the form only; the next steps arrive by email.",
+   says=["“You are not creating an account.” The data you enter is used only to confirm you own the profile.", "Depending on where you live, the same form works as an opt-out of the “sale” of your data.", "Sharing for targeted ads is handled separately, through Global Privacy Control or cookie preferences."],
+   alts=["Email privacy@rocketreach.co, listed in its privacy policy."]),
+})
+
 def optout_index():
     import re
     js = open(os.path.join(os.path.dirname(__file__), "..", "..", "tools", "data-broker-exposure-checklist", "app.js")).read()
     brokers = re.findall(r'\{ name: "([^"]+)", url: "([^"]+)", kind: "([^"]+)"', js)
-    gmap = {"Spokeo": "spokeo", "Whitepages": "whitepages", "Intelius": "peopleconnect", "Instant Checkmate": "peopleconnect", "TruthFinder": "peopleconnect", "US Search": "peopleconnect", "FastPeopleSearch": "fastpeoplesearch"}
-    rows = "".join(f'<li data-broker="{n}"><label class="done-box"><input type="checkbox"><span class="visually-hidden">Mark {n} done</span></label><span class="bname"><strong>{n}</strong><span class="kind">{k}</span><span class="when" aria-live="off"></span></span><span class="links">{f"<a href=\"/opt-out/{gmap[n]}/\">Guide</a>" if n in gmap else ""}<a href="{u}" rel="noopener noreferrer" target="_blank">Official page<span class="visually-hidden"> for {n} (opens in a new tab)</span></a></span></li>' for n, u, k in brokers)
+    gmap = {"Spokeo": "spokeo", "Whitepages": "whitepages", "Intelius": "peopleconnect", "Instant Checkmate": "peopleconnect", "TruthFinder": "peopleconnect", "US Search": "peopleconnect", "FastPeopleSearch": "fastpeoplesearch",
+            "BeenVerified": "beenverified", "Radaris": "radaris", "FamilyTreeNow": "familytreenow", "TruePeopleSearch": "truepeoplesearch", "PeopleFinders": "peoplefinders", "ZoomInfo": "zoominfo", "RocketReach": "rocketreach"}
+    notes = {"Nuwber": "Its site blocked our reader on Dec 8, so we have no verified steps yet.", "ClustrMaps": "Its site refused our connection on Dec 8; no verified steps yet.",
+             "That's Them": "Its site blocked our reader on Dec 8; no verified steps yet.", "CyberBackgroundChecks": "A bot check stopped our reader on Dec 8; no verified steps yet.",
+             "Addresses.com": "Its footer sends privacy requests to Intelius’s Data Privacy Center.", "411.com": "Run by Whitepages; personal-information requests go through Whitepages."}
+    rows = "".join(f'<li data-broker="{n}"><label class="done-box"><input type="checkbox"><span class="visually-hidden">Mark {n} done</span></label><span class="bname"><strong>{n}</strong><span class="kind">{k}</span>{f'<span class="bnote">{notes[n]}</span>' if n in notes else ''}<span class="when"></span></span><span class="links">{f"<a href=\"/opt-out/{gmap[n]}/\">Guide<span class=\"visually-hidden\"> to opting out of {n}</span></a>" if n in gmap else ""}<a href="{u}" rel="noopener noreferrer" target="_blank">Official page<span class="visually-hidden"> for {n} (opens in a new tab)</span></a></span></li>' for n, u, k in brokers)
     cards = "".join(f'<li><a href="/opt-out/{g}/"><strong>{GUIDES[g]["name"]}</strong><span>{GUIDES[g]["short"]}</span></a></li>' for g in GUIDES)
     main = f'''
-{head([("Home", "/"), ("Opt-out guides", None)], "Opt-out guides for people-search sites", "Step-by-step guides for the biggest sites, built from each site’s own opt-out page, and official opt-out links for 20 sites. Free, nothing to sign up for.", "optout-guide", "Illustration: a form card with a ticked box, scissors and an envelope flying away.", [f"Pages read {PRICES}", "We read each page; we did not submit requests"])}
+{head([("Home", "/"), ("Opt-out guides", None)], "Opt-out guides for <span class=\"nw\">people-search</span> sites", "Step-by-step guides for the biggest sites, built from each site’s own opt-out page, and official opt-out links for 20 sites. Free, nothing to sign up for.", "optout-guide", "Illustration: a form card with a ticked box, scissors and an envelope flying away.", [f"Pages read {PRICES}", "We read each page; we did not submit requests"])}
 <section class="section-tight"><div class="wrap"><h2>Step-by-step guides</h2><ul class="guide-cards">{cards}</ul></div></section>
+<section class="section-tight"><div class="wrap">{CYCLE}</div></section>
 <section class="section-tight ruled-top"><div class="wrap"><div class="section-head"><h2>All official opt-out links</h2><p>These go to each company’s own page and can move. A link here doesn’t mean the site has a record about you.</p></div><div class="tracker-bar"><p id="tracker-status" tabindex="-1" role="status">Tick each site as you finish it. Your ticks stay in this browser only.</p><button type="button" class="textlink" id="tracker-clear" hidden>Clear all ticks</button></div>
 <ul class="broker-list tracker" data-tracker>{rows}</ul></div></section>
 <section class="section-tight"><div class="wrap prose"><h2>Before you start</h2>
 <ul><li>Use an email address you don’t mind sharing; most forms send a confirmation link.</li><li>Opt out of one profile at a time. Sites often hold several profiles for the same person.</li><li>Tick each site above as you finish; the date is saved in this browser only, so you can come back and see what is left. The <a href="/tools/data-broker-exposure-checklist/">checklist</a> can also set a calendar reminder to re-check in three months.</li><li>If you would rather not repeat this, <a href="/best-data-removal-services/">removal services</a> send requests for you.</li></ul></div></section>'''
-    desc = "Free opt-out guides for Spokeo, Whitepages, Intelius, TruthFinder, Instant Checkmate, US Search and FastPeopleSearch, from each site’s own page, plus 20 official opt-out links."
+    desc = "Free opt-out guides for Spokeo, Whitepages, BeenVerified, Radaris, TruePeopleSearch, FastPeopleSearch, PeopleConnect sites and more, from each site’s own page, plus 20 official opt-out links."
     ld = [ORG, {"@type": "CollectionPage", "name": "Opt-out guides for people-search sites", "url": SITE + "/opt-out/", "description": desc, "dateModified": MODIFIED},
           crumbs_ld([("Home", "/"), ("Opt-out guides", "/opt-out/")])]
     return page("/opt-out/", "Opt-out guides: remove yourself from people-search sites (2026) | Stealthy Apps", desc, main, og="optout", ld=ld, scripts=("/js/optout-tracker.js?v=" + CSS_V,),
@@ -328,19 +379,19 @@ def guide(g):
     others = "".join(f'<li><a href="/opt-out/{o}/">{GUIDES[o]["name"]}</a></li>' for o in GUIDES if o != g)
     title_name = d['name'] if g != "peopleconnect" else "Intelius, TruthFinder and Instant Checkmate"
     main = f'''<article>
-{head([("Home", "/"), ("Opt-out guides", "/opt-out/"), (d['name'] if g != "peopleconnect" else "PeopleConnect sites", None)], d.get('h1', f"How to opt out of {d['name']}"), d.get('dek', f"Steps from {d['name']}’s own opt-out page, what you need, and how long it says removal takes."), None, "", [f"Page read {PRICES}", "We read the page; we did not submit a request"])}
+{head([("Home", "/"), ("Opt-out guides", "/opt-out/"), (d['name'] if g != "peopleconnect" else "PeopleConnect sites", None)], d.get('h1', f"How to opt out of {d['name']}"), d.get('dek', f"Steps from {d['name']}’s own opt-out page, what you need, and what it says about removal."), None, "", [f"Page read {PRICES}", "We read the page; we did not submit a request"])}
 <div class="wrap"><div class="layout-article"><div class="prose">
-<div class="howto-start"><p class="pick">Official page</p><p><a class="btn btn-primary" href="{d['url']}" target="_blank" rel="noopener noreferrer">Open the {d['name'] if g != 'peopleconnect' else 'Suppression Center'} opt-out page <span class="arrow" aria-hidden="true">&rarr;</span></a></p><p class="fine">Opens {d['url'].split('/')[2]} in a new tab. Free.</p></div>
+<div class="howto-start"><p class="pick">Official page</p><p><a class="btn btn-primary" href="{d['url']}" target="_blank" rel="noopener noreferrer">Open the {d['name'] if g != 'peopleconnect' else 'Suppression Center'} opt-out page <span class="arrow" aria-hidden="true">&rarr;</span><span class="visually-hidden"> (opens in a new tab)</span></a></p><p class="fine">Opens {d['url'].split('/')[2]} in a new tab. Free.</p></div>
 <h2>What you need</h2><ul class="tick">{needs}</ul>
-<h2>Steps</h2><ol class="howto">{steps}</ol>
-<h2>What the page itself says</h2><ul>{says}</ul>
+<h2>Steps</h2><ol class="howto">{steps}</ol>{f'<p class="unseen"><strong>What we saw:</strong> {d["unseen"]}</p>' if d.get("unseen") else ""}
+<h2>What the page itself says</h2><ul>{says}</ul>{('<h2>Other ways to ask</h2><ul>' + "".join(f"<li>{x}</li>" for x in d["alts"]) + '</ul>') if d.get("alts") else ""}
 <h2>After you submit</h2><p>Search your name again after the stated wait. Listings can come back when the site receives new records, so check every few months. The <a href="/tools/data-broker-exposure-checklist/">checklist</a> can add a re-check reminder to your calendar without sending us anything.</p>
 <p>If you don’t want to repeat this for every site, <a href="/best-data-removal-services/">removal services</a> do it on a schedule; we compare their published prices and coverage.</p>
 </div>
 <aside><div class="aside-sticky"><div class="note"><strong>More guides</strong><ul class="related">{others}<li><a href="/opt-out/">All 20 opt-out links</a></li></ul></div></div></aside>
 </div></div></article><div class="section-tight"></div>'''
     path = f"/opt-out/{g}/"
-    desc = f"How to opt out of {title_name}: what you need, the steps on the official page, and what it says about timing and re-listing. Page read {PRICES}."
+    desc = f"How to opt out of {title_name}: what you need, the steps on the official page, and what it says about removal and re-listing. Page read {PRICES}."
     ld = [ORG, {"@type": "HowTo", "name": f"How to opt out of {d['name']}", "url": SITE + path, "description": desc, "dateModified": MODIFIED,
                 "supply": [{"@type": "HowToSupply", "name": x} for x in d['needs']], "estimatedCost": {"@type": "MonetaryAmount", "currency": "USD", "value": "0"},
                 "step": [{"@type": "HowToStep", "position": i + 1, "text": x} for i, x in enumerate(d['steps'])]},

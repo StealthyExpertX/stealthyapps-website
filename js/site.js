@@ -17,25 +17,28 @@
   });
 
   /* Sticky CTA: show once the reader has scrolled past the verdict or offer,
-     hide again near the footer. */
+     hide again near the footer. IntersectionObserver avoids forcing layout on load
+     (the old getBoundingClientRect() call cost ~0.5 s of style/layout on slow phones). */
   var sticky = document.getElementById("sticky-cta");
+  var trig = document.querySelector("[data-sticky-trigger]");
   var footer = document.querySelector(".site-footer");
-  if (sticky) {
-    var ticking = false;
-    var update = function () {
-      ticking = false;
-      var trig = document.querySelector("[data-sticky-trigger]");
-      if (!trig || trig.offsetParent === null) { sticky.classList.remove("is-on"); return; }
-      var past = trig.getBoundingClientRect().bottom < 0;
-      var nearFooter = footer && footer.getBoundingClientRect().top < window.innerHeight;
+  if (sticky && trig && "IntersectionObserver" in window) {
+    var past = false, nearFooter = false, links = sticky.querySelectorAll("a");
+    var set = function () {
       var on = past && !nearFooter;
       sticky.classList.toggle("is-on", on);
       sticky.setAttribute("aria-hidden", on ? "false" : "true");
-      sticky.querySelectorAll("a").forEach(function (a) { a.tabIndex = on ? 0 : -1; });
+      for (var i = 0; i < links.length; i++) links[i].tabIndex = on ? 0 : -1;
     };
-    window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
-    window.addEventListener("resize", update);
-    document.addEventListener("stealthy:results", update);
-    update();
+    set();
+    new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.target === trig) past = !e.isIntersecting && e.boundingClientRect.top < 0;
+        else nearFooter = e.isIntersecting;
+      });
+      set();
+    }).observe(trig);
+    var io2 = new IntersectionObserver(function (es) { nearFooter = es[0].isIntersecting; set(); });
+    if (footer) io2.observe(footer);
   }
 })();
