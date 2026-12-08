@@ -5,7 +5,7 @@ offer links, analytics hook stays empty, tools never send answers to a server.""
 import json, html, os, re
 
 SITE = "https://stealthyapps.com"
-CSS_V = "20261208a"
+CSS_V = "20261208b"
 CHECKED = "December 7, 2026"
 
 IMG = {  # name: (intrinsic w, h, widths)
