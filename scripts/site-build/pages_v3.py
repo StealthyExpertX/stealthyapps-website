@@ -312,7 +312,7 @@ GUIDES.update({
    alts=["Email privacy@beenverified.com (more than one record, or protected persons such as judges under Daniel’s Law)."]),
  "radaris": dict(name="Radaris", short="Find your page, then confirm by email", url="https://radaris.com/control-privacy",
    needs=["Your name and city/state, or the URL of your Radaris page", "An email address for the verification link"],
-   steps=["Open Radaris’s “Information Control & Removal” page and press Next.", "Tick “I confirm the information I would like to remove is my personal information.”", "Find your page by name and city/state, or paste your page’s URL (Radaris’s example looks like newyorkmaps.radaris.com/person/~Tom-Lee/1591681303).", "Select the record, enter your email, and click the verification link Radaris sends. A confirmation email follows."],
+   steps=["Open Radaris’s “Information Control & Removal” page and press Next.", "Tick “I confirm the information I would like to remove is my personal information.”", "Find your page by name and city/state, or paste your page’s URL (Radaris’s example looks like <span style=\"overflow-wrap:anywhere\">newyorkmaps.radaris.com/person/~Tom-Lee/1591681303</span>).", "Select the record, enter your email, and click the verification link Radaris sends. A confirmation email follows."],
    unseen="We saw steps 1 to 3. Step 4 comes from Radaris’s Data Privacy Center FAQ: its search returned a bot check for our automated browser, so we did not see the result or email screens.",
    says=["“Federal law does not require data brokers to delete publicly available information”; Radaris says it removes it “as a courtesy”.", "No account and no payment. If it can’t verify you on the site, it may ask for your name, email and phone number.", "“In most cases, this will take 24 hours” after the confirmation email.", "Only one record can be removed online; for more, email customer-service@radaris.com.", "The removal applies to Radaris only, and new records can bring a listing back.", "Note: radaris.com/radar is Radaris’s “Privacy Monitor” scan product, not the opt-out."],
    alts=["Email removals@radaris.com (authorized agents, Daniel’s Law, state appeals).", "Phone (855) 723-2747, Mon–Fri 9–5 and Sat 10–4 ET, per Radaris."]),
@@ -362,7 +362,7 @@ GUIDES.update({
    archive=("March 9, 2026", "https://web.archive.org/web/20260309172446/https://nuwber.com/removal/link"),
    dek="Steps from an archived copy of Nuwber’s opt-out page, dated March 9, 2026. The live page blocked our readers, so check these steps against what you see.",
    meta=["Archived page from March 9, 2026", "Live page couldn’t be rechecked on Dec 8"],
-   needs=["Your name and state, to find your listing on Nuwber", "Your listing’s URL (Nuwber’s example: nuwber.com/person/563a151aa219445d5225ff38)", "An email address for the opt-out link"],
+   needs=["Your name and state, to find your listing on Nuwber", "Your listing’s URL (Nuwber’s example: <span style=\"overflow-wrap:anywhere\">nuwber.com/person/563a151aa219445d5225ff38</span>)", "An email address for the opt-out link"],
    steps=["Search Nuwber for your name and state and open the listing you want removed.", "Copy the listing’s URL, paste it into the field on the opt-out page and press “Opt out”.", "Check the details under “Is this what you want to remove?”. If they’re yours, enter your email and submit. If not, choose “This is the wrong person”.", "Open Nuwber’s email and follow its removal link to confirm."],
    unseen="This guide comes from an archived copy (Wayback Machine) of Nuwber’s opt-out page dated March 9, 2026. On December 8, 2026 the live page blocked our readers, so we couldn’t recheck it and the steps may have changed. We haven’t seen the email or the screens after it.",
    says_h="What the archived page says",
@@ -415,7 +415,7 @@ def guide(g):
     path = f"/opt-out/{g}/"
     desc = (f"How to opt out of {title_name}, from an archived copy of its opt-out page dated {d['archive'][0]}; the live page couldn’t be rechecked." if d.get("archive") else f"How to opt out of {title_name}: what you need, the steps on the official page, and what it says about removal and re-listing. Page read {PRICES}.")
     ld = [ORG, {"@type": "HowTo", "name": f"How to opt out of {d['name']}", "url": SITE + path, "description": desc, "dateModified": MODIFIED,
-                "supply": [{"@type": "HowToSupply", "name": x} for x in d['needs']], "estimatedCost": {"@type": "MonetaryAmount", "currency": "USD", "value": "0"},
-                "step": [{"@type": "HowToStep", "position": i + 1, "text": x} for i, x in enumerate(d['steps'])]},
+                "supply": [{"@type": "HowToSupply", "name": re.sub(r"<[^>]+>", "", x)} for x in d['needs']], "estimatedCost": {"@type": "MonetaryAmount", "currency": "USD", "value": "0"},
+                "step": [{"@type": "HowToStep", "position": i + 1, "text": re.sub(r"<[^>]+>", "", x)} for i, x in enumerate(d['steps'])]},
           crumbs_ld([("Home", "/"), ("Opt-out guides", "/opt-out/"), (d['name'], path)])]
     return page(path, f"How to opt out of {title_name} (2026 steps) | Stealthy Apps", desc, main, og="optout", ld=ld, og_type="article")
