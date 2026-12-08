@@ -561,3 +561,7 @@ h1, h2, h3 { hyphens: manual; overflow-wrap: break-word; }
 .cycle-back { margin: var(--s3) 0 0; font-size: var(--t-sm); font-weight: 700; color: var(--red-text); }
 .unseen { font-family: var(--sans); font-size: var(--t-sm); border-left: 3px solid var(--ink); padding: .25rem 0 .25rem var(--s4); color: var(--ink-2); }
 .broker-list .bnote { display: block; font-size: var(--t-xs); color: var(--ink-2); max-width: 36ch; margin-top: .15rem; }
+
+/* v4 speed: skip rendering work for far-below-the-fold sections until they approach the viewport */
+main > header ~ section ~ section, article > header ~ section ~ section, .site-footer { content-visibility: auto; contain-intrinsic-size: auto 700px; }
+@media print { main > header ~ section ~ section, article > header ~ section ~ section, .site-footer { content-visibility: visible; } }

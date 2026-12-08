@@ -5,7 +5,7 @@ offer links, analytics hook stays empty, tools never send answers to a server.""
 import json, html, os, re
 
 SITE = "https://stealthyapps.com"
-CSS_V = "20261208d"
+CSS_V = "20261208e"
 CHECKED = "December 7, 2026"     # plan terms, countries, features
 PRICES = "December 8, 2026"      # all four pricing pages re-read (DeleteMe from its plans page)
 MODIFIED = "2026-12-08"
