@@ -2,7 +2,7 @@
 
 Stealthy Apps publishes free privacy tools and plain comparisons of data-removal services.
 Website: https://stealthyapps.com/
-Last updated: 2026-12-07
+Last updated: 2026-12-08
 
 ## What the site is
 
@@ -18,6 +18,12 @@ The Data Broker Exposure Checklist runs entirely in the browser. Answers are not
 - Data Broker Exposure Checklist: https://stealthyapps.com/tools/data-broker-exposure-checklist/
 - Incogni vs DeleteMe: https://stealthyapps.com/compare/incogni-vs-deleteme/
 - Optery vs Incogni: https://stealthyapps.com/compare/optery-vs-incogni/
+- DeleteMe vs Optery: https://stealthyapps.com/compare/deleteme-vs-optery/
+- Aura vs Incogni: https://stealthyapps.com/compare/aura-vs-incogni/
+- Data removal hub: https://stealthyapps.com/data-removal/
+- Data removal services compared by situation: https://stealthyapps.com/best-data-removal-services/
+- Service pages (documented terms, not tested): https://stealthyapps.com/services/optery/ , /services/incogni/ , /services/deleteme/ , /services/aura/
+- Opt-out guides: https://stealthyapps.com/opt-out/ (Spokeo, Whitepages, PeopleConnect sites, FastPeopleSearch). Guides describe each site's own opt-out page as read on 2026-12-08; Stealthy Apps did not submit requests.
 - How we work (methodology and disclosures): https://stealthyapps.com/about/
 - Privacy policy: https://stealthyapps.com/privacy/
 - Support: https://stealthyapps.com/support/
@@ -39,7 +45,7 @@ Older Skip Retyping, FillPro, FillAhead, and thin AI-tool directory pages may st
 
 ## Comparison research notes (not test results)
 
-Facts last checked December 7, 2026, America/New_York, from official pages.
+Facts checked December 7, 2026, and prices re-read December 8, 2026 (America/New_York), from official pages.
 
 Incogni (https://incogni.com/pricing):
 - Standard: $7.99/month billed annually ($95.88/year); month-to-month Standard $15.98/month.
@@ -47,18 +53,18 @@ Incogni (https://incogni.com/pricing):
 - 420+ data broker sites on every plan; 30-day money-back guarantee; 24/7 live chat; phone support on Unlimited plans.
 - Published countries: US, UK, EU, Canada, Isle of Man, Switzerland, Norway, Iceland, Liechtenstein.
 
-DeleteMe (https://joindeleteme.com/privacy-protection-plans/ and DeleteMe blog updated September 14, 2026):
-- Blog says standard coverage starts at $129/year.
-- Plans page lists 1-person, 2-person, and 4-person yearly plans and two-year options. US plans are described as U.S. residents only.
-- Personal expert and quarterly reports are listed on all plans. 100% satisfaction guarantee is claimed; read current terms.
-- Checkout prices for household plans were not reliably readable as static text; confirm on the live page.
+DeleteMe (https://joindeleteme.com/privacy-protection-plans/, prices read December 8, 2026 from the rendered plans page):
+- 1 year: 1 person $129 ($10.75/month), 2 people $229, 4 people $329. 2 years: $209, $349, $499.
+- US plans are described as U.S. residents only; plans renew automatically unless canceled.
+- Personal DeleteMe expert and quarterly privacy reports on all plans; 2- and 4-person plans add unlimited aliases, email and phone masking, custom removal requests and phone support. "100% Satisfaction Guarantee" is claimed.
+- Plans page says DeleteMe has operated since 2010 and is built and run by Abine, Inc.
 
 Optery (https://www.optery.com/pricing/ and https://www.optery.com/affiliate-program/):
-- Free Basic with self-service tools and exposure reports.
+- Free Basic with self-service tools and an exposure report with screenshots. Paid plans: 30-day money-back guarantee.
 - Core $3.99/month, or $3.25/month ($39 billed yearly), 375+ sites with Expanded Reach (150+ without), one name and city/state limit.
 - Extended $14.99/month or $12.42/month billed yearly, 550+ (or 325+), human Privacy Agent.
 - Ultimate $24.99/month or $20.70/month billed yearly, 615+ (or 390+), custom requests for 930+ after 30 days.
 - Affiliate FAQ describes current customer availability as USA only.
 
 Aura (https://www.aura.com/pricing and https://www.aura.com/data-removal-service):
-- Identity-protection bundle. Individual $12/month, Couple $22/month, Family $32/month, with a 14-day trial. Data removal from 525+ brokers is listed as included.
+- Identity-protection bundle. Individual $12/month, Couple $22/month, Family $32/month, with a 14-day trial. Data removal from 525+ brokers is listed as included. 60-day money-back guarantee on annual plans. Founded 2017 as iSubscribed, per its site.

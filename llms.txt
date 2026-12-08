@@ -2,7 +2,7 @@
 
 Stealthy Apps publishes free privacy tools and plain comparisons of data-removal services.
 Website: https://stealthyapps.com/
-Last updated: 2026-12-07
+Last updated: 2026-12-08
 
 ## What the site is
 
@@ -18,6 +18,12 @@ The Data Broker Exposure Checklist runs entirely in the browser. Answers are not
 - Data Broker Exposure Checklist: https://stealthyapps.com/tools/data-broker-exposure-checklist/
 - Incogni vs DeleteMe: https://stealthyapps.com/compare/incogni-vs-deleteme/
 - Optery vs Incogni: https://stealthyapps.com/compare/optery-vs-incogni/
+- DeleteMe vs Optery: https://stealthyapps.com/compare/deleteme-vs-optery/
+- Aura vs Incogni: https://stealthyapps.com/compare/aura-vs-incogni/
+- Data removal hub: https://stealthyapps.com/data-removal/
+- Data removal services compared by situation: https://stealthyapps.com/best-data-removal-services/
+- Service pages (documented terms, not tested): https://stealthyapps.com/services/optery/ , /services/incogni/ , /services/deleteme/ , /services/aura/
+- Opt-out guides: https://stealthyapps.com/opt-out/ (Spokeo, Whitepages, PeopleConnect sites, FastPeopleSearch). Guides describe each site's own opt-out page as read on 2026-12-08; Stealthy Apps did not submit requests.
 - How we work (methodology and disclosures): https://stealthyapps.com/about/
 - Privacy policy: https://stealthyapps.com/privacy/
 - Support: https://stealthyapps.com/support/
