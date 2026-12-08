@@ -1,6 +1,6 @@
 # Stealthy Apps
 
-Stealthy Apps publishes free private tools and honest privacy-app comparisons.
+Stealthy Apps publishes free privacy tools and plain comparisons of data-removal services.
 Website: https://stealthyapps.com/
 Last updated: 2026-12-07
 
@@ -18,15 +18,19 @@ The Data Broker Exposure Checklist runs entirely in the browser. Answers are not
 - Data Broker Exposure Checklist: https://stealthyapps.com/tools/data-broker-exposure-checklist/
 - Incogni vs DeleteMe: https://stealthyapps.com/compare/incogni-vs-deleteme/
 - Optery vs Incogni: https://stealthyapps.com/compare/optery-vs-incogni/
-- About and methodology: https://stealthyapps.com/about/
+- How we work (methodology and disclosures): https://stealthyapps.com/about/
 - Privacy policy: https://stealthyapps.com/privacy/
 - Support: https://stealthyapps.com/support/
 - Contact: https://stealthyapps.com/contact/
 - Full plain-text corpus: https://stealthyapps.com/llms-full.txt
 
+## Design and images
+
+The site was redesigned on 2026-12-07 as an editorial publication: Newsreader (serif), Libre Franklin (labels) and IBM Plex Mono (data). Illustrations are original two-color risograph-style images generated for this site; they contain no real brand logos, product screenshots or people. Each comparison page opens with a provisional quick answer based on published terms, followed by an at-a-glance table, product boxes, FAQ and dated sources.
+
 ## Affiliate disclosure
 
-Stealthy Apps may earn a commission if a reader buys through a link on the site. The reader never pays more. As of 2026-12-07, tracked affiliate links are not live; buttons go to official product pages and are labeled as placeholders.
+Stealthy Apps may earn a commission if a reader buys through a link on the site. The reader never pays more. As of 2026-12-07, tracked affiliate links are not live; buttons go to official product pages and are labeled as placeholders. Offer buttons carry data-offer and data-placement attributes for future click measurement; no analytics tag is installed.
 
 ## Legacy pages
 
