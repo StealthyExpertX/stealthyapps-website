@@ -412,3 +412,37 @@ body.has-sticky { padding-bottom: 0; }
   .article-head { padding-top: var(--s5); }
   .verdict { margin-top: var(--s4); }
 }
+
+/* v2 (2026-12-08): audit fixes */
+.nav a, .brand-name { white-space: nowrap; }
+@media (max-width: 64rem) {
+  .nav-toggle { display: inline-block; }
+  .nav { display: none; position: absolute; left: 0; right: 0; top: 100%; background: var(--paper); border-bottom: 2px solid var(--ink); flex-direction: column; align-items: stretch; gap: 0; padding: var(--s2) 1.25rem var(--s4); z-index: 20; }
+  .nav.is-open { display: flex; }
+  .nav a { padding: .8rem 0; border-bottom: 1px solid var(--rule); }
+  .nav .btn { margin-top: var(--s3); text-align: center; border-bottom: 0; }
+}
+.mt-3 { margin-top: var(--s3); }
+/* Honesty labels stay visible but neutral; vermilion is reserved for actions */
+.byline .pending, .verdict-top .meta { color: var(--ink-2); }
+/* Tap targets: 44px minimum for answer chips and inline actions */
+.choices label { min-height: 2.75rem; }
+.alt-list .textlink, .broker-list a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+/* Home hero: shorter headline gets the CTA and facts into the first screen */
+@media (min-width: 60rem) { .hero h1 { max-width: 13ch; } }
+/* Tool: questions start sooner */
+.tool-head h1 { font-size: var(--t-xl); }
+.tool-head .promise { grid-template-columns: 3rem 1fr; padding-block: var(--s3); margin-top: var(--s4); }
+.tool-head .promise img { width: 3rem; height: 3rem; }
+@media (min-width: 60rem) { .tool-head .plate { max-width: 24rem; justify-self: end; } }
+.form-error { font-family: var(--sans); font-size: var(--t-sm); font-weight: 600; color: var(--red-text); border-left: 3px solid var(--red-btn); padding: .5rem .75rem; margin: var(--s4) 0 0; }
+.tool-form fieldset.missing legend { color: var(--red-text); }
+.tool-form fieldset.missing .choices label { border-color: var(--red-btn); }
+/* Verdict: price and button sit right under each pick */
+.verdict .btn-block { margin-bottom: var(--s4); }
+@media (max-width: 40rem) {
+  .article-head .dek { font-size: var(--t-base); line-height: 1.5; margin-bottom: 0; }
+  .article-head .byline { margin-top: var(--s4); padding-block: .45rem; }
+  .article-head .byline span:nth-child(3) { display: none; }
+  .hero .dek { font-size: var(--t-base); line-height: 1.5; margin-bottom: var(--s5); }
+}

@@ -122,7 +122,7 @@
         facts: ["Free Basic plan", "Core: $3.99/mo, or $39/yr", "Automated removals from 375+ sites on Core (company figure)"],
         href: "https://www.optery.com/pricing/",
         cta: "See Optery’s plans",
-        note: "Opens Optery’s official pricing page. Affiliate link not live yet; you never pay more if one is added."
+        note: "Opens Optery’s official pricing page in a new tab."
       };
     }
     return {
@@ -134,7 +134,7 @@
       facts: ["Standard: $7.99/mo billed yearly ($95.88)", "30-day money-back guarantee", "24/7 live chat on all plans"],
       href: "https://incogni.com/pricing",
       cta: "See Incogni’s plans",
-      note: "Opens Incogni’s official pricing page. Affiliate link not live yet; you never pay more if one is added."
+      note: "Opens Incogni’s official pricing page in a new tab."
     };
   }
 
@@ -204,7 +204,7 @@
     if (!bits.length) {
       return "Based only on your answers, fewer of the usual public sources apply. People-search sites can still list almost anyone, so the starter opt-out list below is still worth a look. This is not a scan of the internet for your records.";
     }
-    return "Based only on your answers, " + bits.join("; ") + ". This is an estimate of the kinds of databases that often have records — not a scan of the internet for your information, and not proof that a specific site has your data.";
+    return "Based only on your answers, " + bits.join("; ") + ". This is an estimate from your answers, not a scan of the internet or proof that a site has your data.";
   }
 
   function downloadChecklist(s) {
@@ -241,7 +241,26 @@
 
   form.addEventListener("submit", function (e) {
     e.preventDefault();
-    if (!form.reportValidity()) return;
+    var err = document.getElementById("form-error");
+    var sets = form.querySelectorAll("fieldset"), missing = [];
+    for (var i = 0; i < sets.length; i++) {
+      var answered = !!sets[i].querySelector("input:checked");
+      sets[i].classList.toggle("missing", !answered);
+      if (!answered) missing.push(i + 1);
+    }
+    if (missing.length) {
+      if (err) {
+        err.textContent = missing.length === 1
+          ? "Answer question " + missing[0] + " to see your results."
+          : "Answer questions " + missing.join(", ") + " to see your results.";
+        err.hidden = false;
+      }
+      var first = form.querySelector("fieldset.missing");
+      first.scrollIntoView({ behavior: "auto", block: "center" });
+      var inp = first.querySelector("input"); if (inp) inp.focus({ preventScroll: true });
+      return;
+    }
+    if (err) err.hidden = true;
     var s = compute();
     document.getElementById("result-summary").textContent = summaryText(s);
     renderScores(s);
@@ -257,12 +276,50 @@
     resetBtn.addEventListener("click", function () {
       form.reset();
       results.hidden = true;
+      var fsm = form.querySelectorAll("fieldset.missing"); for (var j = 0; j < fsm.length; j++) fsm[j].classList.remove("missing");
+      var er = document.getElementById("form-error"); if (er) er.hidden = true;
       updateProgress();
       document.dispatchEvent(new Event("stealthy:results"));
       if (live) live.textContent = "Checklist cleared. Answers were only in this browser.";
       form.scrollIntoView({ behavior: "auto", block: "start" });
     });
   }
+
+  form.addEventListener("change", function (e) {
+    var fs = e.target.closest && e.target.closest("fieldset");
+    if (fs) fs.classList.remove("missing");
+    var err = document.getElementById("form-error");
+    if (err && !form.querySelector("fieldset.missing")) err.hidden = true;
+  });
+
+  // Return loop without collecting anything: a calendar file made on this device.
+  function reminderFile() {
+    var d = new Date(); d.setMonth(d.getMonth() + 3);
+    function pad(n) { return (n < 10 ? "0" : "") + n; }
+    var day = d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate());
+    var nd = new Date(d.getTime() + 86400000);
+    var next = nd.getFullYear() + pad(nd.getMonth() + 1) + pad(nd.getDate());
+    var now = new Date().toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+    var ics = [
+      "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Stealthy Apps//Exposure Checklist//EN", "BEGIN:VEVENT",
+      "UID:" + now + "-recheck@stealthyapps.com", "DTSTAMP:" + now,
+      "DTSTART;VALUE=DATE:" + day, "DTEND;VALUE=DATE:" + next,
+      "SUMMARY:Re-check people-search listings",
+      "DESCRIPTION:Listings often come back. Re-run the checklist and repeat any opt-outs: https://stealthyapps.com/tools/data-broker-exposure-checklist/",
+      "URL:https://stealthyapps.com/tools/data-broker-exposure-checklist/",
+      "END:VEVENT", "END:VCALENDAR"
+    ].map(function (l) {
+      var out = ""; while (l.length > 73) { out += l.slice(0, 73) + "\r\n "; l = l.slice(73); } return out + l;
+    }).join("\r\n");
+    var blob = new Blob([ics], { type: "text/calendar" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = "recheck-data-brokers.ics";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  }
+  var remindBtn = document.getElementById("remind-checklist");
+  if (remindBtn) remindBtn.addEventListener("click", reminderFile);
 
   var downloadBtn = document.getElementById("download-checklist");
   if (downloadBtn) {
