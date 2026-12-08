@@ -1,0 +1,175 @@
+"""Shared layout for the Stealthy Apps public pages.
+Run: python3 scripts/site-build/build.py  (from the repo root)
+Rules (see AGENTS.md): no invented metrics, AFFILIATE_PLACEHOLDER comments on
+offer links, analytics hook stays empty, tools never send answers to a server."""
+import json, html, os, re
+
+SITE = "https://stealthyapps.com"
+CSS_V = "20261207b"
+CHECKED = "December 7, 2026"
+
+IMG = {  # name: (intrinsic w, h, widths)
+ 'hero-home': (1280, 720, [640, 960, 1280]), 'compare-incogni-deleteme': (1280, 720, [640, 960, 1280]),
+ 'compare-optery-incogni': (1280, 720, [640, 960, 1280]), 'section-regrowth': (1280, 720, [640, 960, 1280]),
+ 'hero-tool': (1152, 864, [576, 864, 1152]), 'about-method': (1152, 864, [576, 864, 1152]),
+ 'spot-people-search': (480, 480, [160, 320, 480]), 'spot-property': (480, 480, [160, 320, 480]),
+ 'spot-public-records': (480, 480, [160, 320, 480]), 'spot-marketing': (480, 480, [160, 320, 480]),
+ 'spot-professional': (480, 480, [160, 320, 480]), 'spot-on-device': (480, 480, [160, 320, 480]),
+}
+
+BLANK = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+
+def css_inline():
+    p = os.path.join(os.path.dirname(__file__), "..", "..", "css", "site.css")
+    c = open(p).read()
+    c = re.sub(r"/\*.*?\*/", "", c, flags=re.S)
+    c = re.sub(r"\s+", " ", c)
+    c = re.sub(r"\s*([{};:,>])\s*", r"\1", c)
+    c = c.replace(";}", "}")
+    # keep spaces that matter inside values like "1px solid"
+    return c.strip()
+
+def pic(name, alt, sizes, eager=False, cls="", display_w=None, hide_sm=False):
+    w, h, widths = IMG[name]
+    base = f"/assets/img/{name}"
+    ss = lambda ext: ", ".join(f"{base}-{x}.{ext} {x}w" for x in widths)
+    mid = widths[1]
+    if display_w:
+        h = round(h * display_w / w); w = display_w
+    load = 'fetchpriority="high" decoding="async"' if eager else 'loading="lazy" decoding="async"'
+    c = f' class="{cls}"' if cls else ""
+    hs = f'<source media="(max-width: 40rem)" srcset="{BLANK}">' if hide_sm else ""
+    return (f'<picture>{hs}<source type="image/avif" srcset="{ss("avif")}" sizes="{sizes}">'
+            f''
+            f'<img{c} src="{base}-{mid}.webp" srcset="{ss("webp")}" sizes="{sizes}" width="{w}" height="{h}" alt="{html.escape(alt, quote=True)}" {load}></picture>')
+
+MARK = ('<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="5" fill="#17191E"/>'
+        '<rect x="7" y="8.5" width="18" height="3" fill="#F4F0E6"/><rect x="7" y="14.25" width="12.5" height="3.5" fill="#D23A17"/>'
+        '<rect x="7" y="20.5" width="15" height="3" fill="#F4F0E6"/></svg>')
+
+OFFERS = {
+  'optery':   ("Optery", "https://www.optery.com/pricing/"),
+  'incogni':  ("Incogni", "https://incogni.com/pricing"),
+  'deleteme': ("DeleteMe", "https://joindeleteme.com/privacy-protection-plans/"),
+  'aura':     ("Aura", "https://www.aura.com/pricing"),
+}
+
+def offer_link(key, placement, text, cls="btn btn-primary", arrow=True):
+    name, url = OFFERS[key]
+    a = ' <span class="arrow" aria-hidden="true">&rarr;</span>' if arrow and "btn" in cls else ""
+    return (f'<!-- AFFILIATE_PLACEHOLDER: {name} -->'
+            f'<a class="{cls}" href="{url}" target="_blank" rel="nofollow noopener noreferrer" '
+            f'data-offer="{key}" data-placement="{placement}" data-affiliate-placeholder="{name}">{text}{a}</a>')
+
+NAV = [("/tools/data-broker-exposure-checklist/", "Exposure checklist"),
+       ("/compare/incogni-vs-deleteme/", "Incogni vs DeleteMe"),
+       ("/compare/optery-vs-incogni/", "Optery vs Incogni"),
+       ("/about/", "How we work")]
+
+def header(path):
+    links = "".join(f'<a href="{h}"{" aria-current=\"page\"" if h == path else ""}>{t}</a>' for h, t in NAV)
+    return f'''<a class="skip-link" href="#content">Skip to content</a>
+<div class="topline"><div class="wrap"><p>Reader-supported. Some links may earn us a commission; you never pay more. <span class="hide-sm">Tracked links are not live yet, so buttons go to official sites.</span></p><p class="hide-sm"><a href="/about/#money">How we make money</a></p></div></div>
+<header class="masthead"><div class="wrap">
+<a class="brand" href="/">{MARK}<span class="brand-name">Stealthy Apps<span>Privacy tools &amp; plain comparisons</span></span></a>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav class="nav" id="site-nav" aria-label="Primary">{links}<a class="btn btn-ink btn-sm" href="/tools/data-broker-exposure-checklist/">Run the checklist</a></nav>
+</div></header>'''
+
+FOOTER = f'''<footer class="site-footer"><div class="wrap">
+<div class="footer-grid">
+<div><p class="footer-brand">{MARK}Stealthy Apps</p>
+<p>Free privacy tools that run in your browser, and comparisons of data-removal services built from what each company publishes. We date every fact and say when we have not tested something.</p>
+<p><a href="mailto:support@stealthyapps.com">support@stealthyapps.com</a></p></div>
+<div><h2>Read</h2><ul>
+<li><a href="/tools/data-broker-exposure-checklist/">Data Broker Exposure Checklist</a></li>
+<li><a href="/compare/incogni-vs-deleteme/">Incogni vs DeleteMe</a></li>
+<li><a href="/compare/optery-vs-incogni/">Optery vs Incogni</a></li>
+<li><a href="/sitemap.html">All pages</a></li></ul></div>
+<div><h2>About</h2><ul>
+<li><a href="/about/">How we work</a></li>
+<li><a href="/about/#money">How we make money</a></li>
+<li><a href="/privacy/">Privacy policy</a></li>
+<li><a href="/support/">Support</a></li>
+<li><a href="/contact/">Contact and corrections</a></li></ul></div>
+</div>
+<div class="colophon"><p class="mb-0">&copy; <span data-year>2026</span> Stealthy Apps. Illustrations made for this site.</p><p class="mb-0">Set in Newsreader, Libre Franklin and IBM Plex Mono.</p></div>
+</div></footer>'''
+
+def page(path, title, desc, main, og="default", robots="index, follow, max-image-preview:large, max-snippet:-1",
+         ld=None, preload_img=None, scripts=(), og_type="website", sticky="", preload_media=""):
+    canon = SITE + path
+    og_url = f"{SITE}/assets/og/{og}.jpg"
+    pre = ""
+    if preload_img:
+        name, sizes = preload_img
+        w, h, widths = IMG[name]
+        ss = ", ".join(f"/assets/img/{name}-{x}.avif {x}w" for x in widths)
+        pre = f'\n<link rel="preload" as="image" type="image/avif" imagesrcset="{ss}" imagesizes="{sizes}" fetchpriority="high"{f' media="{preload_media}"' if preload_media else ''}>'
+    ldj = ""
+    if ld:
+        ldj = '\n<script type="application/ld+json">\n' + json.dumps({"@context": "https://schema.org", "@graph": ld}, indent=1, ensure_ascii=False) + '\n</script>'
+    sc = "".join(f'\n<script src="{s}" defer></script>' for s in scripts)
+    t = html.escape(title, quote=True); d = html.escape(desc, quote=True)
+    return f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{t}</title>
+<meta name="description" content="{d}">
+<link rel="canonical" href="{canon}">
+<meta name="robots" content="{robots}">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#F4F0E6">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/brand/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/newsreader-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/librefranklin-var.woff2" as="font" type="font/woff2" crossorigin>{pre}
+<style>{CSS}</style>
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<link rel="alternate" type="text/plain" title="Plain-text index for language models" href="/llms.txt">
+<meta property="og:site_name" content="Stealthy Apps">
+<meta property="og:type" content="{og_type}">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="{t}">
+<meta property="og:description" content="{d}">
+<meta property="og:url" content="{canon}">
+<meta property="og:image" content="{og_url}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{t}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{t}">
+<meta name="twitter:description" content="{d}">
+<meta name="twitter:image" content="{og_url}">
+<!--
+  Analytics hook: empty on purpose. Do not invent a measurement ID.
+  After Karl connects GA4 or Plausible, paste the official snippet here on every page.
+  Offer links carry data-offer and data-placement attributes for click tracking.
+-->{ldj}
+</head>
+<body>
+{header(path)}
+<main id="content" tabindex="-1">
+{main}
+</main>
+{sticky}
+{FOOTER}
+<script src="/js/site.js?v={CSS_V}" defer></script>{sc}
+</body>
+</html>
+'''
+
+CSS = css_inline()
+
+ORG = {"@type": "Organization", "@id": SITE + "/#org", "name": "Stealthy Apps", "url": SITE + "/",
+       "logo": SITE + "/assets/brand/mark-512.png", "email": "support@stealthyapps.com"}
+WEBSITE = {"@type": "WebSite", "@id": SITE + "/#website", "url": SITE + "/", "name": "Stealthy Apps",
+           "publisher": {"@id": SITE + "/#org"}}
+
+def crumbs_ld(items):
+    return {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + u} for i, (n, u) in enumerate(items)]}
