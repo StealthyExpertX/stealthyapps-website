@@ -19,7 +19,7 @@ def home():
 <tr><th scope="row"><span class="svc">DeleteMe</span><span class="bestfor">Closer fit: a named human expert</span></th><td data-label="Lowest published price" class="num">$129/yr<br>(1 person)</td><td data-label="Free option">Not listed on the plans page we read</td><td data-label="Where it works">US plans are for US residents</td><td class="go">{offer_link("deleteme", "home-glance", "See plans", "btn btn-primary btn-sm")}</td></tr>
 <tr><th scope="row"><span class="svc">Aura</span><span class="bestfor">Closer fit: identity-theft bundle</span></th><td data-label="Lowest published price" class="num">$12/mo<br>Individual</td><td data-label="Free option">14-day trial</td><td data-label="Where it works">See Aura’s pricing page</td><td class="go">{offer_link("aura", "home-glance", "See plans", "btn btn-line btn-sm")}</td></tr>
 </tbody></table></div>
-<p class="table-foot">Prices and terms come from each company’s own pages, read {PRICES}. They change; the button shows the current price. “Closer fit” follows from published features, not from a hands-on test.</p>'''
+<p class="table-foot">Prices come from each company’s own pages, read {PRICES}; other terms checked {CHECKED}. Both change, so each company’s site has the current price. “Closer fit” follows from published features, not from a hands-on test.</p>'''
     main = f'''
 <section class="hero"><div class="wrap hero-grid">
 <div>
