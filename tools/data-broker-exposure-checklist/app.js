@@ -33,7 +33,22 @@
     { name: "RocketReach", url: "https://rocketreach.co/privacy", kind: "Professional directory" }
   ];
 
-  var regionQuestion = form.querySelector("#q-region");
+  var QUESTIONS = ["region","property","voter","phone","social","records","marketing","already","family","professional"];
+  var progressText = document.getElementById("progress-text");
+  var progressFill = document.getElementById("progress-fill");
+  function updateProgress() {
+    var n = QUESTIONS.filter(function (q) { return !!form.querySelector('input[name="' + q + '"]:checked'); }).length;
+    if (progressText) progressText.textContent = n + " of " + QUESTIONS.length + " answered";
+    if (progressFill) progressFill.style.width = (n / QUESTIONS.length * 100) + "%";
+  }
+  form.addEventListener("change", updateProgress);
+  var SPOT = {
+    "People-search sites": "spot-people-search",
+    "Property records": "spot-property",
+    "Public records": "spot-public-records",
+    "Marketing lists": "spot-marketing",
+    "Professional directories": "spot-professional"
+  };
 
   function val(name) {
     var field = form.elements[name];
@@ -100,20 +115,26 @@
     if (region === "us" || region === "") {
       return {
         id: "Optery",
-        title: "A removal service can repeat the requests for you",
-        body: "Optery publishes a free Basic plan with self-service opt-out tools, plus paid plans that send automated removal requests. That is a close match if you want help after this checklist. We have not yet run a hands-on test of Optery.",
+        key: "optery",
+        pick: "Closer fit for US residents",
+        title: "Start with Optery’s free plan, upgrade if you want it automated",
+        body: "Optery’s free Basic plan gives you self-service opt-out tools and an exposure report. Paid plans send the removal requests for you and repeat them. We picked it for you because it has the lowest published paid price we found and serves US customers. We have not run a hands-on test yet.",
+        facts: ["Free Basic plan", "Core: $3.99/mo, or $39/yr", "Automated removals from 375+ sites on Core (company figure)"],
         href: "https://www.optery.com/pricing/",
-        cta: "See Optery’s official plans",
-        note: "Affiliate link pending — this currently goes to Optery’s official pricing page. You never pay more if a tracked link is added later."
+        cta: "See Optery’s plans",
+        note: "Opens Optery’s official pricing page. Affiliate link not live yet; you never pay more if one is added."
       };
     }
     return {
       id: "Incogni",
-      title: "A removal service that lists your region may be a closer match",
-      body: "Optery’s published customer availability is the United States. Incogni’s pricing page lists support in the US, UK, EU, Canada, and several nearby countries. We have not yet run a hands-on test of either service.",
+      key: "incogni",
+      pick: "Closer fit outside the US",
+      title: "Incogni sells in your region and repeats the requests for you",
+      body: "Optery says it only serves US customers. Incogni’s pricing page lists the UK, EU, Canada, Switzerland, Norway and other countries, with 420+ brokers on every plan. We have not run a hands-on test yet.",
+      facts: ["Standard: $7.99/mo billed yearly ($95.88)", "30-day money-back guarantee", "24/7 live chat on all plans"],
       href: "https://incogni.com/pricing",
-      cta: "See Incogni’s official plans",
-      note: "Affiliate link pending — this currently goes to Incogni’s official pricing page. You never pay more if a tracked link is added later."
+      cta: "See Incogni’s plans",
+      note: "Opens Incogni’s official pricing page. Affiliate link not live yet; you never pay more if one is added."
     };
   }
 
@@ -121,8 +142,8 @@
     var list = document.getElementById("broker-list");
     if (!list) return;
     list.innerHTML = BROKERS.map(function (b) {
-      return '<li><span><strong>' + b.name + '</strong> · ' + b.kind + '</span>' +
-        '<a href="' + b.url + '" rel="noopener noreferrer" target="_blank">Official opt-out or privacy page</a></li>';
+      return '<li><span><strong>' + b.name + '</strong><span class="kind">' + b.kind + '</span></span>' +
+        '<a href="' + b.url + '" rel="noopener noreferrer" target="_blank">Opt-out page<span class="visually-hidden"> for ' + b.name + ' (opens in a new tab)</span></a></li>';
     }).join("");
   }
 
@@ -136,7 +157,13 @@
       ["Professional directories", s.professional]
     ];
     box.innerHTML = items.map(function (item) {
-      return '<div class="score"><b>' + labelFor(item[1]) + '</b><span>' + item[0] + '</span></div>';
+      var lvl = item[1], on = Math.max(1, Math.min(5, lvl)), cells = "";
+      for (var i = 1; i <= 5; i++) cells += '<i' + (i <= on ? ' class="on"' : '') + '></i>';
+      var img = SPOT[item[0]];
+      return '<div class="meter"><picture><source type="image/avif" srcset="/assets/img/' + img + '-160.avif 1x, /assets/img/' + img + '-320.avif 2x">' +
+        '<img src="/assets/img/' + img + '-160.webp" width="160" height="160" alt="" loading="lazy" decoding="async"></picture>' +
+        '<div><h3>' + item[0] + '</h3><div class="bar' + (lvl >= 4 ? ' hi' : '') + '" aria-hidden="true">' + cells + '</div>' +
+        '<span class="lvl">' + labelFor(lvl) + '</span></div></div>';
     }).join("");
   }
 
@@ -144,24 +171,26 @@
     var offer = primaryOffer(s.region);
     var root = document.getElementById("primary-offer");
     var commentId = offer.id;
+    var facts = offer.facts.map(function (f) { return "<li>" + f + "</li>"; }).join("");
     root.innerHTML =
       '<!-- AFFILIATE_PLACEHOLDER: ' + commentId + ' -->' +
-      '<h2>' + offer.title + '</h2>' +
-      '<p>' + offer.body + '</p>' +
-      '<p class="actions"><a class="btn primary" rel="noopener noreferrer nofollow" href="' + offer.href + '" data-affiliate-placeholder="' + commentId + '">' + offer.cta + '</a></p>' +
-      '<p class="affiliate-note">' + offer.note + '</p>';
+      '<div><p class="pick">Suggested next step &middot; ' + offer.pick + '</p><h3>' + offer.title + '</h3><p>' + offer.body + '</p></div>' +
+      '<div class="offer-cta"><ul class="facts-mini">' + facts + '</ul>' +
+      '<a class="btn btn-primary btn-block" target="_blank" rel="nofollow noopener noreferrer" href="' + offer.href + '" data-offer="' + offer.key + '" data-placement="tool-result" data-affiliate-placeholder="' + commentId + '">' + offer.cta + ' <span class="arrow" aria-hidden="true">&rarr;</span></a>' +
+      '<p class="cta-note">' + offer.note + '</p></div>';
 
     var stickyLink = document.getElementById("sticky-offer-link");
     var stickyLabel = document.getElementById("sticky-offer-label");
     if (stickyLink) {
       stickyLink.href = offer.href;
       stickyLink.setAttribute("data-affiliate-placeholder", commentId);
+      stickyLink.setAttribute("data-offer", offer.key);
       stickyLink.textContent = offer.cta;
     }
     if (stickyLabel) {
       stickyLabel.textContent = commentId === "Optery"
-        ? "Primary offer: Optery (official site until the affiliate link is added)."
-        : "Primary offer: Incogni (official site until the affiliate link is added).";
+        ? "Optery: free plan, paid from $3.99/mo"
+        : "Incogni: sells in your region";
     }
   }
 
@@ -217,10 +246,9 @@
     document.getElementById("result-summary").textContent = summaryText(s);
     renderScores(s);
     renderOffer(s);
-    results.classList.add("is-open");
-    if (sticky) sticky.classList.add("is-open");
-    if (live) live.textContent = "Your checklist results are ready.";
     results.hidden = false;
+    if (live) live.textContent = "Your checklist results are ready.";
+    document.dispatchEvent(new Event("stealthy:results"));
     results.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
   });
 
@@ -228,9 +256,9 @@
   if (resetBtn) {
     resetBtn.addEventListener("click", function () {
       form.reset();
-      results.classList.remove("is-open");
       results.hidden = true;
-      if (sticky) sticky.classList.remove("is-open");
+      updateProgress();
+      document.dispatchEvent(new Event("stealthy:results"));
       if (live) live.textContent = "Checklist cleared. Answers were only in this browser.";
       form.scrollIntoView({ behavior: "auto", block: "start" });
     });
