@@ -13,7 +13,7 @@ def compare(c):
     rows = "".join(f'<tr><th scope="row">{r[0]}</th><td>{r[1]}</td><td>{r[2]}</td></tr>' for r in c['rows'])
     def vcol(x, side):
         lis = "".join(f"<li>{t}</li>" for t in x['choose_if'])
-        return f'''<div><p class="pick">{x['bestfor']}</p><h3>Choose {x['name']} if</h3><ul>{lis}</ul><p class="price">{x['price_short']}</p>{offer_link(x['key'], "verdict", f"See {x['name']} plans", "btn btn-primary btn-block")}</div>'''
+        return f'''<div><p class="pick">{x['bestfor']}</p><h3>Choose {x['name']} if</h3><p class="price">{x['price_short']}</p>{offer_link(x['key'], "verdict", f"See {x['name']} plans", "btn btn-primary btn-block")}<ul>{lis}</ul></div>'''
     def pbox(x):
         pros = "".join(f"<li>{t}</li>" for t in x['pros']); cons = "".join(f"<li>{t}</li>" for t in x['cons'])
         return f'''<article class="product" id="{x['key']}"><h3>{x['name']}</h3><p class="pick">{x['bestfor']}</p>
@@ -37,7 +37,7 @@ def compare(c):
 
 <div class="wrap">
 <section class="verdict" id="verdict" aria-labelledby="verdict-h" data-sticky-trigger>
-<div class="verdict-top"><h2 id="verdict-h">Quick answer</h2><span class="meta">Provisional: based on published terms, not a test</span></div>
+<div class="verdict-top"><h2 id="verdict-h">Quick answer</h2><span class="meta">From published terms, not a hands-on test</span></div>
 <div class="verdict-cols">{vcol(a, "a")}{vcol(b, "b")}</div>
 <p class="verdict-foot">{c['verdict_foot']}</p>
 </section>

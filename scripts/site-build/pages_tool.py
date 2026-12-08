@@ -23,15 +23,15 @@ def tool():
         fs.append(f'<fieldset id="q-{name}"><legend><span class="qn">Question {i} of {len(Q)}</span>{legend}</legend>{f}<div class="choices{stack}">{o}</div></fieldset>')
     form = "\n".join(fs)
     sticky = f'''<div class="sticky-cta" id="sticky-cta" role="region" aria-label="Recommended next step"><div class="wrap">
-<p><b id="sticky-offer-label">Want the requests sent for you?</b><span>Official site. Affiliate link not live yet.</span></p>
+<p><b id="sticky-offer-label">Want the requests sent for you?</b><span>Opens the official pricing page.</span></p>
 <div class="btns">{offer_link("optery", "tool-sticky", "See plans", "btn btn-primary btn-sm", arrow=False).replace('<a ', '<a id="sticky-offer-link" ', 1)}</div></div></div>'''
     main = f'''
 <header class="tool-head"><div class="wrap tool-grid">
 <div>
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Exposure checklist</span></nav>
 <h1>Data Broker Exposure Checklist</h1>
-<p class="dek">Ten questions about your situation. You get an estimate of which kinds of brokers usually list people like you, the official opt-out pages to start with, and one service that fits if you would rather not do it yourself.</p>
-<div class="promise">{pic("spot-on-device", "", "72px", display_w=160)}<p><strong>Nothing you pick leaves this browser.</strong>No name, email or address fields. No server calls. Close the tab and your answers are gone.</p></div>
+<p class="dek">Ten quick questions. You get the kinds of brokers that usually list people like you, 20 official opt-out pages, and one service that fits if you would rather not do it yourself.</p>
+<div class="promise">{pic("spot-on-device", "", "72px", display_w=160)}<p><strong>Nothing you pick leaves this browser.</strong>No name or email fields, no server calls.</p></div>
 </div>
 <figure class="plate hide-img-sm">{pic("hero-tool", "Illustration: a checklist on a clipboard with a magnifying glass showing a house, a phone and an envelope.", "(min-width: 60rem) 38vw, 100vw", eager=True, hide_sm=True)}</figure>
 </div></header>
@@ -43,6 +43,7 @@ def tool():
 <div class="panel">
 <form id="checklist-form" class="tool-form" novalidate>
 {form}
+<p id="form-error" class="form-error" role="alert" hidden></p>
 <div class="form-actions"><button class="btn btn-primary" type="submit">See my results <span class="arrow" aria-hidden="true">&rarr;</span></button><button class="btn-reset" type="button" id="reset-checklist">Clear answers</button></div>
 </form>
 </div>
@@ -65,7 +66,8 @@ def tool():
 <h3>Do it yourself: official opt-out pages</h3>
 <p class="small">These go to each company’s own page and can move. This is a starter list, not a full catalog, and a link here does not mean the site has a record about you.</p>
 <ul id="broker-list" class="broker-list"></ul>
-<div class="form-actions"><button class="btn btn-line" type="button" id="download-checklist">Download this list (.txt)</button><span class="fine">The file is made in your browser, not uploaded.</span></div>
+<div class="form-actions"><button class="btn btn-line" type="button" id="download-checklist">Download this list (.txt)</button><button class="btn btn-line" type="button" id="remind-checklist">Remind me in 3 months (calendar file)</button></div>
+<p class="fine mt-3">Both files are made in your browser, not uploaded. Listings often come back, so a re-check every few months is worth it.</p>
 </div>
 </div></section>
 

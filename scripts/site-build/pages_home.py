@@ -24,8 +24,8 @@ def home():
 <section class="hero"><div class="wrap hero-grid">
 <div>
 <p class="meta">Updated {CHECKED} &middot; No sign-up</p>
-<h1>People-search sites sell addresses like yours. Here is how to take yours back.</h1>
-<p class="dek">Run a two-minute checklist that never leaves your browser, see which kinds of brokers likely list you, then pick a removal service by what it actually publishes.</p>
+<h1>Get your address off people-search sites.</h1>
+<p class="dek">A two-minute checklist shows which kinds of brokers likely list you and links their official opt-out pages. Your answers never leave this browser.</p>
 <div class="hero-actions">
 <a class="btn btn-primary" href="/tools/data-broker-exposure-checklist/">Start the free checklist <span class="arrow" aria-hidden="true">&rarr;</span></a>
 <a class="textlink" href="#services">Compare removal services</a>

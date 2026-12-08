@@ -5,7 +5,7 @@ offer links, analytics hook stays empty, tools never send answers to a server.""
 import json, html, os, re
 
 SITE = "https://stealthyapps.com"
-CSS_V = "20261207b"
+CSS_V = "20261208a"
 CHECKED = "December 7, 2026"
 
 IMG = {  # name: (intrinsic w, h, widths)
@@ -69,7 +69,7 @@ NAV = [("/tools/data-broker-exposure-checklist/", "Exposure checklist"),
 def header(path):
     links = "".join(f'<a href="{h}"{" aria-current=\"page\"" if h == path else ""}>{t}</a>' for h, t in NAV)
     return f'''<a class="skip-link" href="#content">Skip to content</a>
-<div class="topline"><div class="wrap"><p>Reader-supported. Some links may earn us a commission; you never pay more. <span class="hide-sm">Tracked links are not live yet, so buttons go to official sites.</span></p><p class="hide-sm"><a href="/about/#money">How we make money</a></p></div></div>
+<div class="topline"><div class="wrap"><p>Reader-supported. Some links may earn us a commission; you never pay more.</p><p class="hide-sm"><a href="/about/#money">How we make money</a></p></div></div>
 <header class="masthead"><div class="wrap">
 <a class="brand" href="/">{MARK}<span class="brand-name">Stealthy Apps<span>Privacy tools &amp; plain comparisons</span></span></a>
 <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
