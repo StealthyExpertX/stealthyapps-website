@@ -1,6 +1,6 @@
 from layout import *
 
-def faq_html(faqs):
+def faq_html(faqs):  # v6: kept for legacy callers; pages now use layout.qa_list inside one disclosure
     return '<div class="faq">' + "".join(f'<details{" open" if i == 0 else ""}><summary>{q}</summary><div><p>{a}</p></div></details>' for i, (q, a) in enumerate(faqs)) + '</div>'
 
 def faq_ld(faqs):
@@ -13,73 +13,61 @@ RELATED = [("All services compared", "/best-data-removal-services/"), ("Incogni 
            ("Aura vs Incogni", "/compare/aura-vs-incogni/"), ("Opt-out guides", "/opt-out/")]
 
 def compare(c):
+    from facts import svc_matrix, svc_prices, PRICE_ITEMS, PRICE_NOTE, ENTRY, ENTRY_SUB
     a, b = c['a'], c['b']
     rows = "".join(f'<tr><th scope="row">{r[0]}</th><td>{r[1]}</td><td>{r[2]}</td></tr>' for r in c['rows'])
-    def vcol(x, side):
-        lis = "".join(f"<li>{t}</li>" for t in x['choose_if'])
-        return f'''<div><p class="pick">{x['bestfor']}</p><h3>Choose {x['name']} if</h3><p class="price">{x['price_short']}</p>{offer_link(x['key'], "verdict", f"See {x['name']} plans", "btn btn-primary btn-block")}<ul>{lis}</ul></div>'''
-    def pbox(x):
+    def vcol(x):
+        lis = "".join(f"<li>{ico('yes', 'i-yes')}<span>{t}</span></li>" for t in x['choose_if'])
+        return f'''<div><h3>Choose {x['name']} if</h3><p class="big">{ENTRY[x['key']]}</p><p class="fine mb-0">{ENTRY_SUB[x['key']]}</p><ul class="ticks">{lis}</ul>{offer_link(x['key'], "verdict", f"See {x['name']} plans", "btn btn-primary btn-block")}</div>'''
+    def notes(x):
         pros = "".join(f"<li>{t}</li>" for t in x['pros']); cons = "".join(f"<li>{t}</li>" for t in x['cons'])
-        return f'''<article class="product" id="{x['key']}"><h3>{x['name']}</h3><p class="pick">{x['bestfor']}</p>
-<p class="price">{x['price_long']}</p><p>{x['summary']}</p>
-<div class="pc"><div class="pros"><h4>What it publishes</h4><ul>{pros}</ul></div><div class="cons"><h4>Watch for</h4><ul>{cons}</ul></div></div>
-{offer_link(x['key'], "product-box", f"Check {x['name']}’s current price", "btn btn-primary btn-block")}<p class="cta-note">Opens {x['name']}’s official pricing page in a new tab.</p></article>'''
+        return f"<h3>{x['name']}</h3><p>{x['price_long']}</p><p>{x['summary']}</p><p><b>What it publishes:</b></p><ul>{pros}</ul><p><b>Watch for:</b></p><ul>{cons}</ul>"
     srcs = "".join((f'<li><a href="{u}" rel="nofollow noopener noreferrer">{t}</a>{n}</li>' if u else f'<li>{t}{n}</li>') for t, u, n in c['sources'])
     sticky = f'''<div class="sticky-cta" id="sticky-cta" role="region" aria-label="Official plans"><div class="wrap">
 <p><b>{a['name']} or {b['name']}?</b><span>Prices change. Check the current plans.</span></p>
-<div class="btns">{offer_link(a['key'], "sticky", a['name'], "btn btn-primary btn-sm", arrow=False)}{offer_link(b['key'], "sticky", b['name'], "btn btn-line btn-sm", arrow=False)}</div></div></div>'''
+<div class="btns">{offer_link(a['key'], "sticky", a['name'], "btn btn-primary btn-sm")}{offer_link(b['key'], "sticky", b['name'], "btn btn-line btn-sm")}</div></div></div>'''
     rel = "".join(f'<li><a href="{u}">{t}</a></li>' for t, u in RELATED if u != c['path'])
+    pkeys = [k for k in ("optery-free", "optery", "incogni", "deleteme", "aura") if PRICE_ITEMS[k][5] in (a['key'], b['key'])]
+    body = c['body'].replace("<h2", "<h3").replace("</h2>", "</h3>")
+    detail = f'''<div class="table-scroll"><table class="versus">
+<caption class="visually-hidden">{a['name']} and {b['name']}, published features as of {CHECKED}</caption>
+<thead><tr><th scope="col">Published detail</th><th scope="col">{a['name']}</th><th scope="col">{b['name']}</th></tr></thead>
+<tbody>{rows}</tbody></table></div><p class="fine">Counts are each company’s own figures. Prices read {PRICES}; other terms checked {CHECKED}.</p>'''
     main = f'''
 <article>
-<header class="article-head"><div class="wrap">
+<header class="page-head"><div class="wrap">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/best-data-removal-services/">Compare</a><span aria-hidden="true">/</span><span aria-current="page">{c['h1']}</span></nav>
-<div class="tool-grid">
-<div><h1>{c['h1']}</h1><p class="dek">{c['dek']}</p></div>
-<figure class="plate article-hero hide-img-sm">{pic(c['img'], c['img_alt'], "(min-width: 60rem) 40vw, 100vw", eager=True, hide_sm=True)}</figure>
+<div class="head-grid">
+<div><h1>{c['h1']}</h1><p class="dek">{c['dek']}</p>{tested_box()}</div>
+<figure class="plate hide-img-sm">{pic(c['img'], c['img_alt'], "(min-width: 60rem) 34vw, 100vw", hide_sm=True)}</figure>
 </div>
-<div class="byline"><span>Prices read {PRICES}</span><span><a href="#tested">What we have and haven’t tested</a></span><span><a href="#sources">Sources</a></span></div>
 </div></header>
 
 <div class="wrap">
-<section class="verdict" id="verdict" aria-labelledby="verdict-h" data-sticky-trigger>
-<div class="verdict-top"><h2 id="verdict-h">Quick answer</h2></div>
-<div class="verdict-cols">{vcol(a, "a")}{vcol(b, "b")}</div>
-</section>
-{tested_box(TESTED_STD_HAVE, TESTED_STD_NOT)}
-
-<section aria-labelledby="glance-h">
-<div class="section-head"><h2 id="glance-h">At a glance</h2><p>Every cell comes from the company’s own page. Where we could not read a figure, we say so instead of guessing.</p></div>
-<div class="table-scroll"><table class="versus">
-<caption class="visually-hidden">{a['name']} and {b['name']}, published features as of {CHECKED}</caption>
-<thead><tr><th scope="col">Published detail</th><th scope="col">{a['name']}</th><th scope="col">{b['name']}</th></tr></thead>
-<tbody>{rows}
-<tr class="cta-row"><th scope="row">Current price</th><td>{offer_link(a['key'], "table", f"See {a['name']} plans", "btn btn-primary btn-sm")}</td><td>{offer_link(b['key'], "table", f"See {b['name']} plans", "btn btn-primary btn-sm")}</td></tr>
-</tbody></table></div>
-<p class="table-foot">Broker and site counts are each company’s own figures. Prices read {PRICES}; other terms checked {CHECKED}.</p>
+<section aria-labelledby="verdict-h" data-sticky-trigger>
+<h2 id="verdict-h" class="visually-hidden">Quick answer</h2>
+<div class="verdict">{vcol(a)}{vcol(b)}</div>
 </section>
 
-<section class="section-tight" aria-labelledby="boxes-h">
-<h2 id="boxes-h" class="visually-hidden">Each service in detail</h2>
-<div class="products">{pbox(a)}{pbox(b)}</div>
-</section>
-
-<div class="layout-article">
-<div class="prose">
-{c['body']}
-<h2 id="faq">Questions</h2>
-{faq_html(c['faqs'])}
-<h2 id="sources">Sources</h2>
-<ol class="sources">{srcs}</ol>
+<section class="blk-tight" aria-labelledby="glance-h">
+<div class="two">
+<div><h2 id="glance-h">Price, side by side</h2></div>
+<div>{svc_prices(pkeys)}{PRICE_NOTE}</div>
 </div>
-<aside><div class="aside-sticky">
-<div class="note"><strong>Not sure you need a service?</strong> The free checklist estimates which kinds of brokers likely list you and gives you 20 official opt-out pages. Nothing leaves your browser.</div>
-<p class="mt-5"><a class="btn btn-ink btn-block" href="/tools/data-broker-exposure-checklist/">Run the checklist</a></p>
-<p class="small mt-6"><strong>Also compared</strong></p><ul class="related">{rel}</ul>
-</div></aside>
-</div>
+<div class="mt-6">{svc_matrix([a['key'], b['key']])}</div>
+</section>
+
+<section class="blk-tight" aria-labelledby="more-h">
+<h2 id="more-h" class="visually-hidden">More detail</h2>
+{more("Every published detail", detail)}
+{more("The longer read", body + notes(a) + notes(b))}
+{more(f"Questions ({len(c['faqs'])})", qa_list(c['faqs']), id_="faq")}
+{more("Sources", f'<ol class="sources">{srcs}</ol>', id_="sources")}
+</section>
+
+<section class="blk-tight" aria-labelledby="rel-h"><h2 id="rel-h">Also compared</h2><ul class="related">{rel}<li><a href="/tools/data-broker-exposure-checklist/">Not sure you need a service? Run the checklist</a></li></ul></section>
 </div>
 </article>
-<div class="section-tight"></div>
 '''
     ld = [ORG,
           {"@type": "Article", "headline": c['h1'] + ": published pricing and features compared", "url": SITE + c['path'],
@@ -92,7 +80,7 @@ def compare(c):
               {"@type": "ListItem", "position": 2, "name": b['name'], "url": OFFERS[b['key']][1]}]},
           faq_ld(c['faqs'])]
     return page(c['path'], c['title'], c['desc'], main, og=c['og'], ld=ld, og_type="article",
-                preload_img=(c['img'], "(min-width: 60rem) 40vw, 100vw"), sticky=sticky, preload_media="(min-width: 40.01rem)")
+                sticky=sticky)
 
 INCOGNI = dict(key="incogni", name="Incogni", bestfor="Closer fit: lower entry price, more countries")
 DELETEME = dict(key="deleteme", name="DeleteMe", bestfor="Closer fit: a named human expert")

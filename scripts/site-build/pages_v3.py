@@ -5,13 +5,13 @@ from pages_compare import compare, faq_html, faq_ld, INCOGNI, DELETEME, OPTERY
 
 AURA = dict(key="aura", name="Aura", bestfor="Closer fit: identity-theft protection bundle")
 
-def head(crumbs, h1, dek, img=None, alt="", meta=None):
+def head(crumbs, h1, dek, img=None, alt="", meta=None, extra=""):
     cr = "".join((f'<a href="{u}">{n}</a><span aria-hidden="true">/</span>' if u else f'<span aria-current="page">{n}</span>') for n, u in crumbs)
-    fig = f'<figure class="plate article-hero hide-img-sm">{pic(img, alt, "(min-width: 60rem) 40vw, 100vw", eager=True, hide_sm=True)}</figure>' if img else ""
-    by = f'<div class="byline">{"".join(f"<span>{m}</span>" for m in meta)}</div>' if meta else ""
-    return f'''<header class="article-head"><div class="wrap">
+    fig = f'<figure class="plate hide-img-sm">{pic(img, alt, "(min-width: 60rem) 34vw, 100vw", hide_sm=True)}</figure>' if img else ""
+    by = f'<p class="honest">{"".join(f"<span>{m}</span>" for m in meta)}</p>' if meta else ""
+    return f'''<header class="page-head"><div class="wrap">
 <nav class="crumbs" aria-label="Breadcrumb">{cr}</nav>
-<div class="tool-grid"><div><h1>{h1}</h1><p class="dek">{dek}</p></div>{fig}</div>{by}
+<div class="head-grid"><div><h1>{h1}</h1><p class="dek">{dek}</p>{by}{extra}</div>{fig}</div>
 </div></header>'''
 
 def src_list(sources):
@@ -97,123 +97,129 @@ def svc_table(placement):
 
 # ---------------------------------------------------------------- service page
 def service(k):
+    from facts import ROWS, ENTRY, ENTRY_SUB
     s = S[k]; n = s['name']
-    plans = "".join(f'<tr><th scope="row">{p}</th><td class="num">{pr}</td><td>{d}</td></tr>' for p, pr, d in s['plans'])
-    good = "".join(f"<li>{x}</li>" for x in s['good']); watch = "".join(f"<li>{x}</li>" for x in s['watch'])
+    ladder = "".join(f'<li><b>{p}</b><span class="p">{pr}</span><span class="d">{d}</span></li>' for p, pr, d in s['plans'])
+    good = "".join(f"<li>{ico('yes', 'i-yes')}<span>{x}</span></li>" for x in s['good'])
+    watch = "".join(f"<li>{ico('warn')}<span>{x}</span></li>" for x in s['watch'])
     comps = "".join(f'<li><a href="{u}">{t}</a></li>' for t, u in s['compares'])
     others = "".join(f'<li><a href="/services/{o}/">{S[o]["name"]}</a></li>' for o in ORDER if o != k)
+    icons = {"Free plan": "free", "Sells outside the US": "globe", "A person on your case": "person", "Money-back terms": "refund"}
+    full = {"Free plan": s['free'], "Sells outside the US": s['countries'], "A person on your case": s['human'], "Money-back terms": s['guarantee']}
+    sc = "".join(f'<li>{ico(STATE[v[k][0]][0], STATE[v[k][0]][1], STATE[v[k][0]][2])}<b>{r}</b><span>{full[r]}</span></li>' for r, v in ROWS)
+    sc += f'<li>{ico("list")}<b>Sites covered (their count)</b><span>{s["coverage"]}</span></li>'
     faqs = [(f"Is {n} legit?", f"{s['who']} We haven’t tested its removal results."),
-            (f"How much does {n} cost?", f"{s['entry']}, per its pricing page read {PRICES}. Every plan and price is in the table above."),
+            (f"How much does {n} cost?", f"{s['entry']}, per its pricing page read {PRICES}."),
             (f"Does {n} have a free plan?", s['free'] + "."),
             (f"Where does {n} work?", s['countries'] + "."),
-            (f"Have you tested {n}?", "Not yet. When we do, we will publish the dates, what we measured and what we could not verify, and update this page.")]
+            (f"Have you tested {n}?", "Not yet. When we do, we will publish the dates, what we measured and what we could not verify.")]
+    worth = f'''<h3>Who runs it</h3><p>{s['who']}</p><h3>Is it worth it?</h3><p>Doing it yourself is free: the <a href="/opt-out/">opt-out guides</a> and the <a href="/tools/data-broker-exposure-checklist/">checklist</a> cover the biggest sites. A service is the trade if you don’t want to repeat requests every few months.</p>'''
     main = f'''<article>
-{head([("Home", "/"), ("Removal services", "/data-removal/"), (n, None)], f"{n}: plans, prices and fine print", s['one'], s['img'], s['alt'], [f"Prices read {PRICES}", '<a href="#tested">What we have and haven’t tested</a>', '<a href="#sources">Sources</a>'])}
+{head([("Home", "/"), ("Removal services", "/data-removal/"), (n, None)], f"{n}: plans, prices and fine print", s['one'], s['img'], s['alt'], extra=tested_box())}
 <div class="wrap">
-<section class="verdict" id="verdict" aria-labelledby="v-h" data-sticky-trigger>
-<div class="verdict-top"><h2 id="v-h">In short</h2></div>
-<div class="verdict-cols"><div><p class="pick">Entry price</p><h3>{s["entry"]}</h3><p class="small">{s["guarantee"]}</p>{offer_link(k, "verdict", f"See {n} plans", "btn btn-primary btn-block")}</div>
-<div><dl class="facts-dl"><dt>Coverage (their number)</dt><dd>{s['coverage']}</dd><dt>Human help</dt><dd>{s['human']}</dd><dt>Where it sells</dt><dd>{s['countries']}</dd><dt>Free option</dt><dd>{s['free']}</dd></dl></div></div>
+<section class="verdict" aria-labelledby="v-h" data-sticky-trigger>
+<div><h2 id="v-h">Lowest price</h2><p class="big">{ENTRY[k]}</p><p class="fine mb-0">{ENTRY_SUB[k]}</p>{offer_link(k, "verdict", f"See {n} plans", "btn btn-primary btn-block")}</div>
+<div><h3 class="visually-hidden">Key terms</h3><ul class="score">{sc}</ul></div>
 </section>
-{tested_box(TESTED_STD_HAVE, TESTED_STD_NOT)}
-<section aria-labelledby="plans-h"><div class="section-head"><h2 id="plans-h">Every published plan</h2><p>From {n}’s pricing page, read {PRICES}. Prices change; the button opens the live page.</p></div>
-<div class="table-scroll"><table class="versus plans"><caption class="visually-hidden">{n} plans and prices</caption><thead><tr><th scope="col">Plan</th><th scope="col">Price</th><th scope="col">What it adds</th></tr></thead><tbody>{plans}</tbody></table></div></section>
-<div class="products section-tight"><article class="product"><h3>What it does well, on paper</h3><ul class="tick">{good}</ul></article><article class="product"><h3>Watch for</h3><ul class="dash">{watch}</ul></article></div>
-<div class="layout-article"><div class="prose">
-<h2 id="who">Who runs it</h2><p>{s['who']}</p>
-<h2>Is it worth it?</h2><p>That depends on whether you would rather send opt-outs yourself. Doing it by hand is free; the <a href="/opt-out/">opt-out guides</a> and the <a href="/tools/data-broker-exposure-checklist/">checklist</a> cover the biggest people-search sites. A service is the trade if you don’t want to repeat requests every few months as listings come back.</p>
-<p>{offer_link(k, "inline", f"Check {n}’s current price", "btn btn-primary")}</p>
-<h2 id="faq">Questions</h2>{faq_html(faqs)}
-<h2 id="sources">Sources</h2>{src_list(s['sources'])}
-</div>
-<aside><div class="aside-sticky"><div class="note"><strong>Compare {n}</strong><ul class="related">{comps}<li><a href="/best-data-removal-services/">All four side by side</a></li></ul></div>
-<p class="small mt-6"><strong>Other services</strong></p><ul class="related">{others}</ul></div></aside>
-</div></div></article>
-<div class="section-tight"></div>'''
-    sticky = f'''<div class="sticky-cta" id="sticky-cta" role="region" aria-label="Official plans"><div class="wrap"><p><b>{n}: {s['entry_short']}</b><span>Prices change. Check the live page.</span></p><div class="btns">{offer_link(k, "sticky", "See plans", "btn btn-primary btn-sm", arrow=False)}</div></div></div>'''
+<section class="blk-tight" aria-labelledby="plans-h"><div class="two">
+<div><h2 id="plans-h">Every plan</h2><p class="fine">From {n}’s pricing page, read {PRICES}.</p></div>
+<ul class="ladder">{ladder}</ul></div></section>
+<section class="blk-tight gw" aria-label="Strengths and limits, on paper"><div><h3>Good, on paper</h3><ul class="ticks">{good}</ul></div><div><h3>Watch for</h3><ul class="ticks">{watch}</ul></div></section>
+<section class="blk-tight" aria-labelledby="more-h"><h2 id="more-h" class="visually-hidden">More detail</h2>
+{more("Who runs it, and is it worth it", worth)}
+{more(f"Questions ({len(faqs)})", qa_list(faqs), id_="faq")}
+{more("Sources", src_list(s['sources']), id_="sources")}
+</section>
+<section class="blk-tight" aria-labelledby="rel-h"><h2 id="rel-h">Compare {n}</h2><ul class="related">{comps}<li><a href="/best-data-removal-services/">All four side by side</a></li>{others}</ul></section>
+</div></article>'''
+    sticky = f'''<div class="sticky-cta" id="sticky-cta" role="region" aria-label="Official plans"><div class="wrap"><p><b>{n}: {s['entry_short']}</b><span>Prices change. Check the live page.</span></p><div class="btns">{offer_link(k, "sticky", "See plans", "btn btn-primary btn-sm")}</div></div></div>'''
     path = f"/services/{k}/"; title = f"{n} review 2026: plans, prices and fine print (documented, not yet tested)"
     desc = f"{n}’s published plans, prices, coverage, countries and refund terms, with sources. {s['entry']}. Prices read {PRICES}. No hands-on test yet."
     ld = [ORG, art_ld(path, f"{n}: plans, prices and fine print", desc, s['img'], {"@type": "Organization", "name": n, "url": s['url']}),
           crumbs_ld([("Home", "/"), ("Removal services", "/data-removal/"), (n, path)]), faq_ld(faqs)]
-    return page(path, title, desc, main, og=f"svc-{k}", ld=ld, og_type="article", sticky=sticky,
-                preload_img=(s['img'], "(min-width: 60rem) 40vw, 100vw"), preload_media="(min-width: 40.01rem)")
+    return page(path, title, desc, main, og=f"svc-{k}", ld=ld, og_type="article", sticky=sticky)
 
 # ---------------------------------------------------------------- hub
 def hub():
-    guides = "".join(f'<li><a href="/opt-out/{g}/">{GUIDES[g]["name"]}</a><span>{GUIDES[g]["short"]}</span></li>' for g in GUIDES)
+    from facts import svc_matrix, svc_prices, svc_coverage, PRICE_NOTE, COVER_NOTE
+    guides = "".join(f'<li><a href="/opt-out/{g}/">{ico(guide_icon(GUIDES[g]))}<span><b>{GUIDES[g]["name"]}</b><span>{GUIDES[g]["short"]}</span></span></a></li>' for g in GUIDES)
+    why = "<p>People-search sites build profiles from public records (property, voter and court files), marketing lists and other brokers. Opting out hides one profile on one site. When a new record arrives, the site can build a new profile. Spokeo’s own opt-out page says your information “may reappear” and asks you to check regularly. That repeat work is what removal services charge for.</p>"
     main = f'''
-{head([("Home", "/"), ("Removal services", None)], "Data removal, explained", "How people-search listings get made, the three ways to get off them, and what each removal service publishes about price, coverage and countries.", "hub-removal", "Illustration: papers flying out of an open filing-cabinet drawer.", [f"Prices read {PRICES}", '<a href="#tested">What we have and haven’t tested</a>'])}
-<section class="section-tight"><div class="wrap">
-<div class="section-head"><h2>Three ways to get off people-search sites</h2><p>All three work. They trade your time against money.</p></div>
-<ol class="steps3">
-<li><h3>Do it yourself</h3><p>Free. Find your listing, submit the site’s opt-out form, confirm by email. Repeat every few months, because many sites re-list people from public records.</p><a href="/opt-out/">Opt-out guides &rarr;</a></li>
-<li><h3>Pay a service</h3><p>A company sends the requests for you on a schedule and reports back. Prices start at {S['optery']['entry_short']} (Optery Core, US only).</p><a href="/best-data-removal-services/">Compare services &rarr;</a></li>
-<li><h3>Both</h3><p>Opt out of the biggest sites yourself today, then decide whether the repeat work is worth paying for.</p><a href="/tools/data-broker-exposure-checklist/">Start with the checklist &rarr;</a></li>
-</ol></div></section>
-<section class="section ruled-top" id="services"><div class="wrap">
-<div class="section-head"><h2>The four services we cover</h2><p>Published terms only. Click a name for its full plan list and fine print.</p></div>
-{svc_table("hub-table")}
-<p class="table-foot">Prices read {PRICES}. Counts are each company’s own figures. <a href="/best-data-removal-services/">Which one fits which situation &rarr;</a></p>
+{head([("Home", "/"), ("Removal services", None)], "Data removal, explained", "How listings get made, three ways off them, and what each service publishes.", "hub-removal", "Illustration: papers flying out of an open filing-cabinet drawer.", extra=tested_box())}
+<section class="blk-tight" aria-labelledby="ways-h"><div class="wrap">
+<h2 id="ways-h">Three ways off</h2>
+<div class="scale"><div class="scale-axis" aria-hidden="true"><span>Costs your time</span><span>Costs money</span></div>
+<ol>
+<li><b><a href="/opt-out/">Do it yourself</a></b><span>Free. Repeat every few months.</span></li>
+<li><b><a href="/tools/data-broker-exposure-checklist/">Both</a></b><span>Big sites now, decide later.</span></li>
+<li><b><a href="/best-data-removal-services/">Pay a service</a></b><span>From {S['optery']['entry_short']} (Optery, US only).</span></li>
+</ol></div>
 </div></section>
-<section class="section-tight"><div class="wrap">
-<div class="split" style="align-items:start"><div><h2>Head-to-head comparisons</h2><ul class="related big"><li><a href="/compare/incogni-vs-deleteme/">Incogni vs DeleteMe</a></li><li><a href="/compare/optery-vs-incogni/">Optery vs Incogni</a></li><li><a href="/compare/deleteme-vs-optery/">DeleteMe vs Optery</a></li><li><a href="/compare/aura-vs-incogni/">Aura vs Incogni</a></li></ul></div>
-<div><h2>Opt-out guides</h2><ul class="guide-list">{guides}</ul><p class="small"><a href="/opt-out/">All 20 official opt-out links &rarr;</a></p></div></div>
+<section class="blk blk-wash" id="services" aria-labelledby="svc-h"><div class="wrap">
+<h2 id="svc-h">The four services we cover</h2>
+<div class="two mt-5">
+<div><h3>Lowest published price</h3>{svc_prices()}{PRICE_NOTE}</div>
+<div><h3>Sites covered, by their count</h3>{svc_coverage()}{COVER_NOTE}</div>
+</div>
+<div class="mt-6">{svc_matrix()}</div>
+<p class="mt-5"><a class="btn btn-ink" href="/best-data-removal-services/">Which one fits your situation</a></p>
 </div></section>
-<section class="section-tight"><div class="wrap measure-wide">{tested_box(TESTED_STD_HAVE, TESTED_STD_NOT)}</div></section>
-<section class="section-tight ruled-top"><div class="wrap">{FLOW}{CYCLE}</div></section>
-<section class="section-tight"><div class="wrap prose">
-<h2>Why listings come back</h2>
-<p>People-search sites build profiles from public records (property, voter and court files), marketing lists and other brokers. Opting out hides one profile on one site. When a new record arrives, the site can build a new profile. Spokeo’s own opt-out page says your information “may reappear” and asks you to check regularly. That repeat work is what removal services charge for.</p>
+<section class="blk blk-ink" aria-labelledby="flow-h"><div class="wrap">
+<h2 id="flow-h">How a listing gets made</h2>{FLOW}
+<h2 class="mt-6">And why it comes back</h2>{CYCLE}
 </div></section>
-<section class="band"><div class="wrap"><div><h2>Not sure where you are listed?</h2><p>Ten questions, nothing leaves your browser, 20 official opt-out links at the end.</p></div><a class="btn btn-primary" href="/tools/data-broker-exposure-checklist/">Run the checklist <span class="arrow" aria-hidden="true">&rarr;</span></a></div></section>'''
+<section class="blk-tight" aria-labelledby="go-h"><div class="wrap">
+<div class="two"><div><h2 id="go-h">Opt-out guides</h2><p><a href="/opt-out/">All 20 official opt-out links</a></p>
+<h3 class="mt-6">Head to head</h3><ul class="related"><li><a href="/compare/incogni-vs-deleteme/">Incogni vs DeleteMe</a></li><li><a href="/compare/optery-vs-incogni/">Optery vs Incogni</a></li><li><a href="/compare/deleteme-vs-optery/">DeleteMe vs Optery</a></li><li><a href="/compare/aura-vs-incogni/">Aura vs Incogni</a></li></ul></div>
+<ul class="guide-grid">{guides}</ul></div>
+<div class="mt-6">{more("Why listings come back", why)}</div>
+</div></section>'''
     desc = f"How data removal works, the three ways to get off people-search sites, and the published prices, coverage and countries of Optery, Incogni, DeleteMe and Aura. Prices read {PRICES}."
     ld = [ORG, {"@type": "CollectionPage", "name": "Data removal, explained", "url": SITE + "/data-removal/", "description": desc, "dateModified": MODIFIED},
           {"@type": "ItemList", "name": "Data-removal services covered", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": S[k]['name'], "url": SITE + f"/services/{k}/"} for i, k in enumerate(ORDER)]},
           crumbs_ld([("Home", "/"), ("Removal services", "/data-removal/")])]
-    return page("/data-removal/", "Data removal services and opt-out guides (2026) | Stealthy Apps", desc, main, og="hub", ld=ld,
-                preload_img=("hub-removal", "(min-width: 60rem) 40vw, 100vw"), preload_media="(min-width: 40.01rem)")
+    return page("/data-removal/", "Data removal services and opt-out guides (2026) | Stealthy Apps", desc, main, og="hub", ld=ld)
+
+def guide_icon(d):
+    t = d["short"].lower()
+    return "mail" if "email" in t else ("link" if "url" in t else ("phone" if "phone" in t else "form"))
 
 # ---------------------------------------------------------------- round-up
 PICKS = [
- ("free", "Free start, US", "optery", "Optery Free Basic", "The only one of the four with a free plan: an exposure report with screenshots and self-service removal tools.", "Free; Core $39/yr when you want removals automated."),
- ("cheap", "Lowest published paid price, US", "optery", "Optery Core", "$39 a year for automated removals from 375+ sites. Limits: one name and one city/state, and 150+ sites without Expanded Reach.", "$3.99/mo or $39/yr"),
- ("intl", "Outside the US", "incogni", "Incogni Standard", "Lists the UK, EU, Canada, Switzerland, Norway and more. Optery says it serves US customers only; DeleteMe’s US plans are for US residents.", "$7.99/mo billed yearly ($95.88)"),
- ("human", "A person assigned to you", "deleteme", "DeleteMe", "A personal privacy expert on every plan, plus quarterly reports. (Optery adds a Privacy Agent from its $14.99/mo Extended tier.)", "$129/yr for 1 person"),
- ("family", "Households", "incogni", "Incogni Family Unlimited", "Up to 5 members for $275.88 a year. DeleteMe covers 4 people for $329 a year; Aura Family covers 5 adults for $32 a month.", "$22.99/mo billed yearly"),
- ("bundle", "Identity-theft protection too", "aura", "Aura Individual", "Credit monitoring, $1M identity-theft insurance, VPN and antivirus, with data removal from 525+ sites included.", "$12/mo; 14-day free trial"),
+ ("free", "Start free, US", "optery", "Optery Free Basic", "The only free plan of the four: an exposure report and self-service tools.", "Free", "free"),
+ ("cheap", "Lowest price, US", "optery", "Optery Core", "375+ sites; one name and one city/state. 150+ sites without Expanded Reach.", "$39/yr or $3.99/mo", "tag"),
+ ("intl", "Outside the US", "incogni", "Incogni Standard", "Lists the UK, EU, Canada, Switzerland, Norway and more.", "$95.88/yr", "globe"),
+ ("human", "A person on your case", "deleteme", "DeleteMe", "A personal privacy expert on every plan, plus quarterly reports.", "$129/yr, 1 person", "person"),
+ ("family", "Households", "incogni", "Incogni Family Unlimited", "Up to 5 members. DeleteMe: 4 people for $329/yr. Aura Family: 5 adults, $32/mo.", "$275.88/yr", "house"),
+ ("bundle", "Identity-theft cover too", "aura", "Aura Individual", "Credit monitoring, $1M insurance, VPN and antivirus, plus removal from 525+ sites.", "$12/mo, 14-day trial", "shield"),
 ]
 def roundup():
-    picks = "".join(f'''<article class="pickcard" id="{pid}"><p class="pick">{label}</p><h3><a href="/services/{k}/">{title}</a></h3><p>{why}</p><p class="price">{price}</p>{offer_link(k, "roundup-" + pid, f"See {S[k]['name']} plans", "btn btn-primary btn-block")}</article>''' for pid, label, k, title, why, price in PICKS)
-    toc = "".join(f'<li><a href="#{pid}">{label}: <b>{title}</b></a></li>' for pid, label, k, title, why, price in PICKS)
+    from facts import svc_matrix, svc_prices, svc_coverage, PRICE_NOTE, COVER_NOTE
+    rows = "".join(f'''<li id="{pid}">{ico(icon)}<h3>{label}</h3><div><span class="pick-name"><a href="/services/{k}/">{title}</a></span><span class="why">{why}</span></div><div><span class="price">{price}</span>{offer_link(k, "roundup-" + pid, f"See {S[k]['name']} plans", "btn btn-primary btn-sm btn-block")}</div></li>''' for pid, label, k, title, why, price, icon in PICKS)
     faqs = [("What is the best data removal service?", "By published terms: Optery to start free or pay least (US only), Incogni outside the US, DeleteMe for a named person, Aura if you also want identity-theft insurance. We haven’t ranked removal results; we haven’t tested them."),
             ("Are data removal services worth it?", "They save repeat work. Opting out yourself is free, but sites re-list people, so it has to be repeated. Try the free opt-out guides first."),
             ("Why no star ratings?", "Stars would imply we measured something. We haven’t yet, so we compare what each company publishes and say so."),
             ("How often are prices checked?", f"Prices on this page were read on {PRICES}. Every service page links the pricing page it came from.")]
+    how = f"<p>Each pick rests on one published fact: a free plan, the lowest price, the country list, a named human, household pricing or bundled identity protection. Pricing pages were read {PRICES} and are linked. Commissions play no part; tracked links aren’t live, and won’t change these rules when they are.</p><p>A pick changes if a hands-on test, a price change or a new country list says it should.</p>"
     main = f'''
-{head([("Home", "/"), ("Compare", None)], "Data removal services compared: which one fits you", "Six common situations, the service whose published terms fit each one best, and the fine print that decides it. No stars, no invented scores.", "roundup-shelf", "Illustration: a locked mailbox, a shredder, a shield, a magnifier and an eraser on a shelf.", [f"Prices read {PRICES}", '<a href="#tested">What we have and haven’t tested</a>', '<a href="#how">How we picked</a>'])}
+{head([("Home", "/"), ("Compare", None)], "Data removal services compared", "Pick your situation. The service whose published terms fit it is on the right.", "roundup-shelf", "Illustration: a locked mailbox, a shredder, a shield, a magnifier and an eraser on a shelf.", extra=tested_box())}
 <div class="wrap">
-<nav class="toc" aria-label="Picks on this page"><p class="pick">Jump to a pick</p><ol>{toc}</ol></nav>
-<section aria-labelledby="picks-h"><h2 id="picks-h" class="visually-hidden">Picks by situation</h2><div class="pickgrid" data-sticky-trigger>{picks}</div></section>
-{tested_box(TESTED_STD_HAVE, TESTED_STD_NOT)}
-<section class="section-tight" aria-labelledby="all-h"><div class="section-head"><h2 id="all-h">All four side by side</h2><p>Click a name for every plan and the fine print.</p></div>{svc_table("roundup-table")}<p class="table-foot">Prices read {PRICES}. Counts are each company’s own figures.</p></section>
-<div class="layout-article"><div class="prose">
-<h2 id="how">How we picked</h2>
-<p>Each pick rests on one published fact: a free plan, the lowest price, the country list, a named human, household pricing or bundled identity protection. Pricing pages were read {PRICES} and are linked. Commissions play no part; tracked links aren’t live, and won’t change these rules when they are.</p>
-<p>A pick changes if a hands-on test, a price change or a new country list says it should.</p>
-<h2>Head-to-head comparisons</h2><ul class="related"><li><a href="/compare/incogni-vs-deleteme/">Incogni vs DeleteMe</a></li><li><a href="/compare/optery-vs-incogni/">Optery vs Incogni</a></li><li><a href="/compare/deleteme-vs-optery/">DeleteMe vs Optery</a></li><li><a href="/compare/aura-vs-incogni/">Aura vs Incogni</a></li></ul>
-<h2 id="faq">Questions</h2>{faq_html(faqs)}
-<h2 id="sources">Sources</h2>{src_list([x for k in ORDER for x in S[k]['sources'][:1]])}
-</div>
-<aside><div class="aside-sticky"><div class="note"><strong>Would rather do it yourself?</strong> The <a href="/opt-out/">opt-out guides</a> walk through the biggest people-search sites, free.</div>
-<p class="mt-5"><a class="btn btn-ink btn-block" href="/tools/data-broker-exposure-checklist/">Run the checklist</a></p></div></aside>
-</div></div>
-<div class="section-tight"></div>'''
+<section aria-labelledby="picks-h" data-sticky-trigger><h2 id="picks-h" class="visually-hidden">Picks by situation</h2><ul class="decide">{rows}</ul></section>
+<section class="blk" aria-labelledby="all-h"><h2 id="all-h">All four, side by side</h2>
+<div class="two mt-5"><div><h3>Lowest published price</h3>{svc_prices()}{PRICE_NOTE}</div><div><h3>Sites covered, by their count</h3>{svc_coverage()}{COVER_NOTE}</div></div>
+<div class="mt-6">{svc_matrix()}</div></section>
+<section class="blk-tight" aria-labelledby="more-h"><h2 id="more-h" class="visually-hidden">More detail</h2>
+{more("How we picked", how, id_="how")}
+{more(f"Questions ({len(faqs)})", qa_list(faqs), id_="faq")}
+{more("Sources", src_list([x for k in ORDER for x in S[k]['sources'][:1]]), id_="sources")}
+</section>
+<section class="blk-tight" aria-labelledby="rel-h"><h2 id="rel-h">Head to head</h2><ul class="related"><li><a href="/compare/incogni-vs-deleteme/">Incogni vs DeleteMe</a></li><li><a href="/compare/optery-vs-incogni/">Optery vs Incogni</a></li><li><a href="/compare/deleteme-vs-optery/">DeleteMe vs Optery</a></li><li><a href="/compare/aura-vs-incogni/">Aura vs Incogni</a></li><li><a href="/opt-out/">Or do it yourself: opt-out guides</a></li></ul></section>
+</div>'''
     desc = f"Data removal services compared by situation: free start, lowest price, outside the US, a human expert, households, identity-theft bundle. Optery, Incogni, DeleteMe, Aura. Prices read {PRICES}."
     ld = [ORG, art_ld("/best-data-removal-services/", "Data removal services compared: which one fits you", desc, "roundup-shelf"),
-          {"@type": "ItemList", "name": "Data removal picks by situation", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": f"{label}: {title}", "url": SITE + f"/services/{k}/"} for i, (pid, label, k, title, why, price) in enumerate(PICKS)]},
+          {"@type": "ItemList", "name": "Data removal picks by situation", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": f"{label}: {title}", "url": SITE + f"/services/{k}/"} for i, (pid, label, k, title, why, price, icon) in enumerate(PICKS)]},
           crumbs_ld([("Home", "/"), ("Compare", "/best-data-removal-services/")]), faq_ld(faqs)]
-    return page("/best-data-removal-services/", "Best data removal services (2026): picks by situation, from published terms", desc, main, og="roundup", ld=ld, og_type="article",
-                preload_img=("roundup-shelf", "(min-width: 60rem) 40vw, 100vw"), preload_media="(min-width: 40.01rem)")
+    return page("/best-data-removal-services/", "Best data removal services (2026): picks by situation, from published terms", desc, main, og="roundup", ld=ld, og_type="article")
 
 # ---------------------------------------------------------------- two more comparisons
 OPT2 = dict(OPTERY, price_short="Free Basic &middot; Core $39/yr", price_long="<b>Free</b> Basic &middot; Core <b>$39/yr</b> or $3.99/mo &middot; Extended $14.99/mo &middot; Ultimate $24.99/mo",
@@ -377,41 +383,51 @@ def optout_index():
     gmap = {"Spokeo": "spokeo", "Whitepages": "whitepages", "Intelius": "peopleconnect", "Instant Checkmate": "peopleconnect", "TruthFinder": "peopleconnect", "US Search": "peopleconnect", "FastPeopleSearch": "fastpeoplesearch",
             "BeenVerified": "beenverified", "Radaris": "radaris", "FamilyTreeNow": "familytreenow", "TruePeopleSearch": "truepeoplesearch", "PeopleFinders": "peoplefinders", "ZoomInfo": "zoominfo", "RocketReach": "rocketreach", "CyberBackgroundChecks": "cyberbackgroundchecks", "That's Them": "thatsthem", "Nuwber": "nuwber"}
     notes = {"Nuwber": "Guide from an archived copy (Mar 9, 2026); the live page blocked our readers.",
-             "ClustrMaps": "Its site closed our connection on Dec 8. An archived copy (May 9, 2026) shows a form asking for your email, then a “Next Step”; we couldn’t see what follows.",
-             "Addresses.com": "Its footer sends privacy requests to Intelius’s Data Privacy Center.", "411.com": "Run by Whitepages; personal-information requests go through Whitepages."}
+             "ClustrMaps": "Its site closed our connection on Dec 8. An archived copy (May 9, 2026) shows an email form, then a “Next Step” we couldn’t see.",
+             "Addresses.com": "Its footer sends privacy requests to Intelius’s Data Privacy Center.", "411.com": "Run by Whitepages; requests go through Whitepages."}
     rows = "".join(f'<li data-broker="{n}"><label class="done-box"><input type="checkbox"><span class="visually-hidden">Mark {n} done</span></label><span class="bname"><strong>{n}</strong><span class="kind">{k}</span>{f'<span class="bnote">{notes[n]}</span>' if n in notes else ''}<span class="when"></span></span><span class="links">{f"<a href=\"/opt-out/{gmap[n]}/\">Guide<span class=\"visually-hidden\"> to opting out of {n}</span></a>" if n in gmap else ""}<a href="{u}" rel="noopener noreferrer" target="_blank">Official page<span class="visually-hidden"> for {n} (opens in a new tab)</span></a></span></li>' for n, u, k in brokers)
-    cards = "".join(f'<li><a href="/opt-out/{g}/"><strong>{GUIDES[g]["name"]}</strong><span>{GUIDES[g]["short"]}</span></a></li>' for g in GUIDES)
+    cards = "".join(f'<li><a href="/opt-out/{g}/">{ico(guide_icon(GUIDES[g]))}<span><b>{GUIDES[g]["name"]}</b><span>{GUIDES[g]["short"]}</span></span></a></li>' for g in GUIDES)
+    before = '<ul><li>Use an email address you don’t mind sharing; most forms send a confirmation link.</li><li>Opt out of one profile at a time. Sites often hold several profiles for the same person.</li><li>Tick each site as you finish; the date is saved in this browser only. The <a href="/tools/data-broker-exposure-checklist/">checklist</a> can also set a calendar reminder to re-check in three months.</li><li>If you would rather not repeat this, <a href="/best-data-removal-services/">removal services</a> send requests for you.</li></ul>'
     main = f'''
-{head([("Home", "/"), ("Opt-out guides", None)], "Opt-out guides for <span class=\"nw\">people-search</span> sites", "Step-by-step guides for the biggest sites, built from each site’s own opt-out page, and official opt-out links for 20 sites. Free, nothing to sign up for.", "optout-guide", "Illustration: a form card with a ticked box, scissors and an envelope flying away.", [f"Pages read {PRICES}", "We read each page; we did not submit requests"])}
-<section class="section-tight"><div class="wrap"><h2>Step-by-step guides</h2><ul class="guide-cards">{cards}</ul></div></section>
-<section class="section-tight"><div class="wrap">{CYCLE}</div></section>
-<section class="section-tight ruled-top"><div class="wrap"><div class="section-head"><h2>All official opt-out links</h2><p>These go to each company’s own page and can move. A link here doesn’t mean the site has a record about you.</p></div><div class="tracker-bar"><p id="tracker-status" tabindex="-1" role="status">Tick each site as you finish it. Your ticks stay in this browser only.</p><button type="button" class="textlink" id="tracker-clear" hidden>Clear all ticks</button></div>
-<ul class="broker-list tracker" data-tracker>{rows}</ul></div></section>
-<section class="section-tight"><div class="wrap prose"><h2>Before you start</h2>
-<ul><li>Use an email address you don’t mind sharing; most forms send a confirmation link.</li><li>Opt out of one profile at a time. Sites often hold several profiles for the same person.</li><li>Tick each site above as you finish; the date is saved in this browser only, so you can come back and see what is left. The <a href="/tools/data-broker-exposure-checklist/">checklist</a> can also set a calendar reminder to re-check in three months.</li><li>If you would rather not repeat this, <a href="/best-data-removal-services/">removal services</a> send requests for you.</li></ul></div></section>'''
+{head([("Home", "/"), ("Opt-out guides", None)], "Opt-out guides for people-search sites", "Free steps from each site’s own opt-out page, and a tick-list of 20 official links.", "optout-guide", "Illustration: a form card with a ticked box, scissors and an envelope flying away.", [f"Pages read {PRICES}", "We read each page; we did not submit requests"])}
+<section class="blk-tight" aria-labelledby="g-h"><div class="wrap"><h2 id="g-h">Step-by-step guides</h2>
+<ul class="legend" aria-label="Key"><li>{ico("link")}Needs your profile URL</li><li>{ico("mail")}Email confirmation</li><li>{ico("form")}Form on the site</li></ul>
+<ul class="guide-grid mt-5">{cards}</ul></div></section>
+<section class="blk blk-ink" aria-labelledby="c-h"><div class="wrap"><h2 id="c-h">Every opt-out works the same way</h2>{CYCLE}</div></section>
+<section class="blk-tight" aria-labelledby="t-h"><div class="wrap"><h2 id="t-h">All 20 official links</h2><div class="tracker-bar"><p id="tracker-status" tabindex="-1" role="status">Tick each site as you finish. Ticks stay in this browser.</p><button type="button" class="textlink" id="tracker-clear" hidden>Clear all ticks</button></div>
+<ul class="broker-list tracker" data-tracker>{rows}</ul>
+<p class="fine mt-3">Links go to each company’s own page and can move. A link here doesn’t mean the site has a record about you.</p>
+<div class="mt-5">{more("Before you start", before)}</div></div></section>'''
     desc = "Free opt-out guides for Spokeo, Whitepages, BeenVerified, Radaris, TruePeopleSearch, FastPeopleSearch, PeopleConnect sites and more, from each site’s own page, plus 20 official opt-out links."
     ld = [ORG, {"@type": "CollectionPage", "name": "Opt-out guides for people-search sites", "url": SITE + "/opt-out/", "description": desc, "dateModified": MODIFIED},
           crumbs_ld([("Home", "/"), ("Opt-out guides", "/opt-out/")])]
-    return page("/opt-out/", "Opt-out guides: remove yourself from people-search sites (2026) | Stealthy Apps", desc, main, og="optout", ld=ld, scripts=("/js/optout-tracker.js?v=" + CSS_V,),
-                preload_img=("optout-guide", "(min-width: 60rem) 40vw, 100vw"), preload_media="(min-width: 40.01rem)")
+    return page("/opt-out/", "Opt-out guides: remove yourself from people-search sites (2026) | Stealthy Apps", desc, main, og="optout", ld=ld, scripts=("/js/optout-tracker.js?v=" + CSS_V,))
+
+def need_icon(t):
+    t = t.lower()
+    return "link" if "url" in t else ("mail" if "email" in t else ("phone" if "phone" in t else ("id" if any(w in t for w in ("name", "birth", "id", "address")) else "form")))
 
 def guide(g):
     d = GUIDES[g]
-    steps = "".join(f"<li>{x}</li>" for x in d['steps']); needs = "".join(f"<li>{x}</li>" for x in d['needs']); says = "".join(f"<li>{x}</li>" for x in d['says'])
+    steps = "".join(f"<li>{x}</li>" for x in d['steps'])
+    needs = "".join(f"<li>{ico(need_icon(x))}<span>{x}</span></li>" for x in d['needs'])
+    says = "".join(f"<li>{x}</li>" for x in d['says'])
     others = "".join(f'<li><a href="/opt-out/{o}/">{GUIDES[o]["name"]}</a></li>' for o in GUIDES if o != g)
     title_name = d['name'] if g != "peopleconnect" else "Intelius, TruthFinder and Instant Checkmate"
+    label = d['name'] if g != 'peopleconnect' else 'Suppression Center'
+    arch = f'<p class="fine">Steps are from the <a href="{d["archive"][1]}">archived copy from {d["archive"][0]}</a><span class="visually-hidden"> (Wayback Machine)</span>.</p>' if d.get("archive") else ""
+    alts = ('<h2>Other ways to ask</h2><ul>' + "".join(f"<li>{x}</li>" for x in d["alts"]) + '</ul>') if d.get("alts") else ""
     main = f'''<article>
-{head([("Home", "/"), ("Opt-out guides", "/opt-out/"), (d['name'] if g != "peopleconnect" else "PeopleConnect sites", None)], d.get('h1', f"How to opt out of {d['name']}"), d.get('dek', f"Steps from {d['name']}’s own opt-out page, what you need, and what it says about removal."), None, "", d.get('meta', [f"Page read {PRICES}", "We read the page; we did not submit a request"]))}
+{head([("Home", "/"), ("Opt-out guides", "/opt-out/"), (d['name'] if g != "peopleconnect" else "PeopleConnect sites", None)], d.get('h1', f"How to opt out of {d['name']}"), d.get('dek', f"Steps from {d['name']}’s own opt-out page."), None, "", d.get('meta', [f"Page read {PRICES}", "We read the page; we did not submit a request"]))}
 <div class="wrap"><div class="layout-article"><div class="prose">
-<div class="howto-start"><p class="pick">Official page</p><p><a class="btn btn-primary" href="{d['url']}" target="_blank" rel="noopener noreferrer">Open the {d['name'] if g != 'peopleconnect' else 'Suppression Center'} opt-out page <span class="arrow" aria-hidden="true">&rarr;</span><span class="visually-hidden"> (opens in a new tab)</span></a></p><p class="fine">Opens {d['url'].split('/')[2]} in a new tab. Free.</p>{f'<p class="fine">Steps below are from the <a href="{d["archive"][1]}">archived copy from {d["archive"][0]}</a><span class="visually-hidden"> (Wayback Machine)</span>.</p>' if d.get("archive") else ""}</div>
-<h2>What you need</h2><ul class="tick">{needs}</ul>
-<h2>Steps</h2><ol class="howto">{steps}</ol>{f'<p class="unseen"><strong>What we saw:</strong> {d["unseen"]}</p>' if d.get("unseen") else ""}
-<h2>{d.get('says_h', 'What the page itself says')}</h2><ul>{says}</ul>{('<h2>Other ways to ask</h2><ul>' + "".join(f"<li>{x}</li>" for x in d["alts"]) + '</ul>') if d.get("alts") else ""}
-<h2>After you submit</h2><p>Search your name again after any wait the site gives; if it gives none, check back later. Listings can come back when the site receives new records, so check every few months. The <a href="/tools/data-broker-exposure-checklist/">checklist</a> can add a re-check reminder to your calendar without sending us anything.</p>
-<p>If you don’t want to repeat this for every site, <a href="/best-data-removal-services/">removal services</a> do it on a schedule; we compare their published prices and coverage.</p>
+<div class="start-box"><a class="btn btn-primary" href="{d['url']}" target="_blank" rel="noopener noreferrer">Open the {label} opt-out page<span class="visually-hidden"> (opens in a new tab)</span></a><p class="fine">Free. Opens {d['url'].split('/')[2]} in a new tab.</p>{arch}</div>
+<h2>You need</h2><ul class="needs">{needs}</ul>
+<h2>Steps</h2><ol class="timeline">{steps}</ol>{f'<p class="unseen"><strong>What we saw:</strong> {d["unseen"]}</p>' if d.get("unseen") else ""}
+<h2>{d.get('says_h', 'What the page says')}</h2><ul>{says}</ul>{alts}
+<h2>Then</h2><p>Search again after the wait the site gives, and every few months after that. The <a href="/tools/data-broker-exposure-checklist/">checklist</a> can add a re-check reminder to your calendar. Rather not repeat this? <a href="/best-data-removal-services/">Removal services</a> do it on a schedule.</p>
 </div>
 <aside><div class="aside-sticky"><div class="note"><strong>More guides</strong><ul class="related">{others}<li><a href="/opt-out/">All 20 opt-out links</a></li></ul></div></div></aside>
-</div></div></article><div class="section-tight"></div>'''
+</div></div></article>'''
     path = f"/opt-out/{g}/"
     desc = (f"How to opt out of {title_name}, from an archived copy of its opt-out page dated {d['archive'][0]}; the live page couldn’t be rechecked." if d.get("archive") else f"How to opt out of {title_name}: what you need, the steps on the official page, and what it says about removal and re-listing. Page read {PRICES}.")
     ld = [ORG, {"@type": "HowTo", "name": f"How to opt out of {d['name']}", "url": SITE + path, "description": desc, "dateModified": MODIFIED,

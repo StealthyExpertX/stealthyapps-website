@@ -24,62 +24,59 @@ def tool():
     form = "\n".join(fs)
     sticky = f'''<div class="sticky-cta" id="sticky-cta" role="region" aria-label="Recommended next step"><div class="wrap">
 <p><b id="sticky-offer-label">Want the requests sent for you?</b><span>Opens the official pricing page.</span></p>
-<div class="btns">{offer_link("optery", "tool-sticky", "See plans", "btn btn-primary btn-sm", arrow=False).replace('<a ', '<a id="sticky-offer-link" ', 1)}</div></div></div>'''
+<div class="btns">{offer_link("optery", "tool-sticky", "See plans", "btn btn-primary btn-sm").replace('<a ', '<a id="sticky-offer-link" ', 1)}</div></div></div>'''
     main = f'''
-<header class="tool-head"><div class="wrap tool-grid">
+<header class="tool-head"><div class="wrap head-grid">
 <div>
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Exposure checklist</span></nav>
 <h1>Data Broker Exposure Checklist</h1>
-<p class="dek">Ten quick questions. You get the kinds of brokers that usually list people like you, 20 official opt-out pages, and one service that fits if you would rather not do it yourself.</p>
-<div class="promise">{pic("spot-on-device", "", "72px", display_w=160)}<p><strong>Nothing you pick leaves this browser.</strong>No name or email fields, no server calls.</p></div>
+<p class="dek">Ten questions. See which kinds of brokers usually list people like you, and get 20 official opt-out pages.</p>
+<div class="promise">{pic("spot-on-device", "", "56px", display_w=160)}<p><strong>Nothing you pick leaves this browser.</strong> No name, no email, no server calls.</p></div>
 </div>
-<figure class="plate hide-img-sm">{pic("hero-tool", "Illustration: a checklist on a clipboard with a magnifying glass showing a house, a phone and an envelope.", "(min-width: 60rem) 38vw, 100vw", eager=True, hide_sm=True)}</figure>
+<figure class="plate hide-img-sm">{pic("hero-tool", "Illustration: a checklist on a clipboard with a magnifying glass showing a house, a phone and an envelope.", "(min-width: 60rem) 34vw, 100vw", hide_sm=True)}</figure>
 </div></header>
 
-<div class="progress" aria-hidden="true"><div class="wrap"><span id="progress-text">0 of {len(Q)} answered</span><span class="progress-bar"><i id="progress-fill"></i></span><span>About 2 minutes</span></div></div>
+<div class="progress" aria-hidden="true"><div class="wrap"><span id="progress-text">0 of {len(Q)} answered</span><span class="progress-bar"><i id="progress-fill"></i></span><span class="hide-sm">About 2 minutes</span></div></div>
 
-<section class="section-tight"><div class="wrap">
+<section class="blk-tight"><div class="wrap">
 <noscript><p class="note"><strong>JavaScript is required</strong> so the checklist can run on your device without sending answers anywhere.</p></noscript>
-<div class="panel">
 <form id="checklist-form" class="tool-form" novalidate>
 {form}
 <p id="form-error" class="form-error" role="alert" hidden></p>
-<div class="form-actions"><button class="btn btn-primary" type="submit">See my results <span class="arrow" aria-hidden="true">&rarr;</span></button><button class="btn-reset" type="button" id="reset-checklist">Clear answers</button></div>
+<div class="form-actions"><button class="btn btn-primary" type="submit">See my results</button><button class="btn-reset" type="button" id="reset-checklist">Clear answers</button></div>
 </form>
-</div>
 
 <div id="results-live" class="visually-hidden" aria-live="polite"></div>
 
 <div id="results" class="results" hidden tabindex="-1">
-<div class="results-head"><p class="meta">Your estimate &middot; made in this browser</p><h2>Where people like you usually show up</h2><p id="result-summary" class="dek"></p></div>
+<h2>Where people like you usually show up</h2>
+<div class="result-top"><p class="tally" id="result-tally"></p><p id="result-summary"></p></div>
 <div id="score-row" class="meters"></div>
 
 <div id="primary-offer" class="offer" data-sticky-trigger><!-- AFFILIATE_PLACEHOLDER: Optery --></div>
 
-<h3>Other services, if that one doesn’t fit</h3>
+<h3>If that one doesn’t fit</h3>
 <ul class="alt-list">
-<li><span class="svc">Incogni</span><p>Standard from $7.99/mo billed yearly ($95.88). Sells in the US, UK, EU, Canada and more. <a href="/compare/incogni-vs-deleteme/">Compare with DeleteMe</a></p>{offer_link("incogni", "tool-secondary", "See Incogni plans", "textlink")}</li>
-<li><span class="svc">DeleteMe</span><p>$129/yr for 1 person. A personal privacy expert on every plan. US plans for US residents.</p>{offer_link("deleteme", "tool-secondary", "See DeleteMe plans", "textlink")}</li>
-<li><span class="svc">Aura</span><p>Identity-protection bundle that includes removal from 525+ brokers (per its pricing page). Individual from $12/mo, 14-day trial.</p>{offer_link("aura", "tool-secondary", "See Aura plans", "textlink")}</li>
+<li><span class="svc">Incogni</span><p>$95.88/yr. US, UK, EU, Canada and more.</p>{offer_link("incogni", "tool-secondary", "See Incogni plans", "textlink")}</li>
+<li><span class="svc">DeleteMe</span><p>$129/yr. A personal expert on every plan. US residents.</p>{offer_link("deleteme", "tool-secondary", "See DeleteMe plans", "textlink")}</li>
+<li><span class="svc">Aura</span><p>$12/mo. Identity-theft bundle with removal from 525+ sites (its count).</p>{offer_link("aura", "tool-secondary", "See Aura plans", "textlink")}</li>
 </ul>
 
 <h3>Do it yourself: official opt-out pages</h3>
-<p class="small">These go to each company’s own page and can move. This is a starter list, not a full catalog, and a link here does not mean the site has a record about you.</p>
 <ul id="broker-list" class="broker-list"></ul>
-<div class="form-actions"><button class="btn btn-line" type="button" id="download-checklist">Download this list (.txt)</button><button class="btn btn-line" type="button" id="remind-checklist">Remind me in 3 months (calendar file)</button></div>
-<p class="fine mt-3">Both files are made in your browser, not uploaded. Listings often come back, so a re-check every few months is worth it.</p>
+<p class="fine mt-3">A starter list. Links can move, and a link doesn’t mean the site has your record.</p>
+<div class="form-actions"><button class="btn btn-line" type="button" id="download-checklist">Download this list (.txt)</button><button class="btn btn-line" type="button" id="remind-checklist">Remind me in 3 months (.ics)</button></div>
+<p class="fine mt-3">Both files are made in your browser, not uploaded.</p>
 </div>
 </div></section>
 
-<section class="section ruled-top"><div class="wrap layout-article"><div class="prose">
-<h2 class="mt-0">Questions</h2>
-<div class="faq">
-<details open><summary>Does any of this leave my device?</summary><div><p>No. The script on this page makes no network requests, and you are never asked for your name or contact details. GitHub Pages, our host, still sees that your browser loaded the page, as described in the <a href="/privacy/">privacy policy</a>.</p></div></details>
-<details><summary>Why not just search for my name for me?</summary><div><p>That would mean sending your name to us or to someone else. This tool is built so that never happens. If you want a company to search for you, use a removal service and read its privacy policy first.</p></div></details>
-<details><summary>How should I read “often listed”?</summary><div><p>It describes common public sources for people who answered like you did. It is not a measurement of your actual records; we have not looked you up.</p></div></details>
-<details><summary>Why is one service recommended over the others?</summary><div><p>It is picked by your region: Optery for US residents because it has a free plan and the lowest published paid price we found; Incogni elsewhere because Optery says it only serves US customers. It is not a test result.</p></div></details>
-</div></div>
-<aside><div class="note"><strong>Comparing services?</strong> See <a href="/best-data-removal-services/">all four services compared by situation</a>, or <a href="/compare/incogni-vs-deleteme/">Incogni vs DeleteMe</a>. Both start with a quick answer.</div></aside>
+<section class="blk-tight"><div class="wrap">
+{more("Questions (4)", qa_list([
+ ("Does any of this leave my device?", "No. The script on this page makes no network requests, and you are never asked for your name or contact details. GitHub Pages, our host, still sees that your browser loaded the page, as described in the <a href=\"/privacy/\">privacy policy</a>."),
+ ("Why not just search for my name for me?", "That would mean sending your name to us or to someone else. This tool is built so that never happens. If you want a company to search for you, use a removal service and read its privacy policy first."),
+ ("How should I read “often listed”?", "It describes common public sources for people who answered like you did. It is not a measurement of your actual records; we have not looked you up."),
+ ("Why is one service suggested over the others?", "It is picked by your region: Optery for US residents because it has a free plan and the lowest published paid price we found; Incogni elsewhere because Optery says it only serves US customers. It is not a test result.")]), id_="faq")}
+<p class="mt-5"><a href="/best-data-removal-services/">All four services compared by situation</a></p>
 </div></section>
 '''
     ld = [ORG,
@@ -91,5 +88,5 @@ def tool():
           crumbs_ld([("Home", "/"), ("Data Broker Exposure Checklist", "/tools/data-broker-exposure-checklist/")])]
     return page("/tools/data-broker-exposure-checklist/", "Data Broker Exposure Checklist: free, private, 2 minutes | Stealthy Apps",
                 "Ten questions that estimate which kinds of data brokers and people-search sites likely list you, with 20 official opt-out links. Runs in your browser; nothing is sent to a server.",
-                main, og="checklist", ld=ld, preload_img=("hero-tool", "(min-width: 60rem) 38vw, 100vw"),
-                scripts=("/tools/data-broker-exposure-checklist/app.js?v=" + CSS_V,), sticky=sticky, preload_media="(min-width: 40.01rem)")
+                main, og="checklist", ld=ld,
+                scripts=("/tools/data-broker-exposure-checklist/app.js?v=" + CSS_V,), sticky=sticky)
