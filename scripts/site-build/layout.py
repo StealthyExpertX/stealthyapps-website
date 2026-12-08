@@ -5,8 +5,10 @@ offer links, analytics hook stays empty, tools never send answers to a server.""
 import json, html, os, re
 
 SITE = "https://stealthyapps.com"
-CSS_V = "20261208b"
-CHECKED = "December 7, 2026"
+CSS_V = "20261208c"
+CHECKED = "December 7, 2026"     # plan terms, countries, features
+PRICES = "December 8, 2026"      # all four pricing pages re-read (DeleteMe from its plans page)
+MODIFIED = "2026-12-08"
 
 IMG = {  # name: (intrinsic w, h, widths)
  'hero-home': (1280, 720, [640, 960, 1280]), 'compare-incogni-deleteme': (1280, 720, [640, 960, 1280]),
@@ -15,6 +17,7 @@ IMG = {  # name: (intrinsic w, h, widths)
  'spot-people-search': (480, 480, [160, 320, 480]), 'spot-property': (480, 480, [160, 320, 480]),
  'spot-public-records': (480, 480, [160, 320, 480]), 'spot-marketing': (480, 480, [160, 320, 480]),
  'spot-professional': (480, 480, [160, 320, 480]), 'spot-on-device': (480, 480, [160, 320, 480]),
+ 'hub-removal': (1280, 720, [640, 960, 1280]), 'optout-guide': (1280, 720, [640, 960, 1280]), 'roundup-shelf': (1280, 720, [640, 960, 1280]),
 }
 
 BLANK = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
@@ -61,13 +64,30 @@ def offer_link(key, placement, text, cls="btn btn-primary", arrow=True):
             f'<a class="{cls}" href="{url}" target="_blank" rel="nofollow noopener noreferrer" '
             f'data-offer="{key}" data-placement="{placement}" data-affiliate-placeholder="{name}">{text}{a}</a>')
 
-NAV = [("/tools/data-broker-exposure-checklist/", "Exposure checklist"),
-       ("/compare/incogni-vs-deleteme/", "Incogni vs DeleteMe"),
-       ("/compare/optery-vs-incogni/", "Optery vs Incogni"),
+NAV = [("/tools/data-broker-exposure-checklist/", "Checklist"),
+       ("/data-removal/", "Removal services"),
+       ("/best-data-removal-services/", "Compare"),
+       ("/opt-out/", "Opt-out guides"),
        ("/about/", "How we work")]
+NAV_SECTIONS = {"/data-removal/": ("/services/", "/data-removal/"), "/best-data-removal-services/": ("/compare/", "/best-data-removal-services/"),
+                "/opt-out/": ("/opt-out/",), "/tools/data-broker-exposure-checklist/": ("/tools/",), "/about/": ("/about/",)}
+
+def nav_current(h, path):
+    if h == path: return ' aria-current="page"'
+    return ' aria-current="true"' if any(path.startswith(p) for p in NAV_SECTIONS.get(h, ())) else ""
+
+def tested_box(have, havent, id_="tested"):
+    """One place for the testing disclosure, instead of repeating it in every block."""
+    h = "".join(f"<li>{x}</li>" for x in have); n = "".join(f"<li>{x}</li>" for x in havent)
+    return (f'<section class="tested" id="{id_}" aria-labelledby="{id_}-h"><h2 id="{id_}-h">What we have and haven’t tested</h2>'
+            f'<div class="tested-cols"><div><h3>Done</h3><ul class="tick">{h}</ul></div><div><h3>Not done yet</h3><ul class="dash">{n}</ul></div></div>'
+            f'<p class="tested-foot">Until a hands-on test is published, “closer fit” means fit by published terms, not by removal results. <a href="/about/#method">How we research</a></p></section>')
+
+TESTED_STD_HAVE = [f"Read each company’s pricing page on {PRICES} and linked it", "Labeled broker counts and similar figures as the company’s own claims", "Checked country limits and refund terms where the company publishes them"]
+TESTED_STD_NOT = ["Signed up and paid for a plan", "Measured how many listings were removed, or how fast", "Contacted support or tested cancellation"]
 
 def header(path):
-    links = "".join(f'<a href="{h}"{" aria-current=\"page\"" if h == path else ""}>{t}</a>' for h, t in NAV)
+    links = "".join(f'<a href="{h}"{nav_current(h, path)}>{t}</a>' for h, t in NAV)
     return f'''<a class="skip-link" href="#content">Skip to content</a>
 <div class="topline"><div class="wrap"><p>Reader-supported. Some links may earn us a commission; you never pay more.</p><p class="hide-sm"><a href="/about/#money">How we make money</a></p></div></div>
 <header class="masthead"><div class="wrap">
@@ -81,17 +101,28 @@ FOOTER = f'''<footer class="site-footer"><div class="wrap">
 <div><p class="footer-brand">{MARK}Stealthy Apps</p>
 <p>Free privacy tools that run in your browser, and comparisons of data-removal services built from what each company publishes. We date every fact and say when we have not tested something.</p>
 <p><a href="mailto:support@stealthyapps.com">support@stealthyapps.com</a></p></div>
-<div><h2>Read</h2><ul>
-<li><a href="/tools/data-broker-exposure-checklist/">Data Broker Exposure Checklist</a></li>
+<div><h2>Start here</h2><ul>
+<li><a href="/tools/data-broker-exposure-checklist/">Exposure checklist</a></li>
+<li><a href="/data-removal/">Data removal, explained</a></li>
+<li><a href="/best-data-removal-services/">Removal services compared</a></li>
+<li><a href="/opt-out/">Opt-out guides</a></li></ul></div>
+<div><h2>Services</h2><ul>
+<li><a href="/services/optery/">Optery</a></li>
+<li><a href="/services/incogni/">Incogni</a></li>
+<li><a href="/services/deleteme/">DeleteMe</a></li>
+<li><a href="/services/aura/">Aura</a></li></ul></div>
+<div><h2>Head to head</h2><ul>
 <li><a href="/compare/incogni-vs-deleteme/">Incogni vs DeleteMe</a></li>
 <li><a href="/compare/optery-vs-incogni/">Optery vs Incogni</a></li>
-<li><a href="/sitemap.html">All pages</a></li></ul></div>
+<li><a href="/compare/deleteme-vs-optery/">DeleteMe vs Optery</a></li>
+<li><a href="/compare/aura-vs-incogni/">Aura vs Incogni</a></li></ul></div>
 <div><h2>About</h2><ul>
 <li><a href="/about/">How we work</a></li>
 <li><a href="/about/#money">How we make money</a></li>
 <li><a href="/privacy/">Privacy policy</a></li>
 <li><a href="/support/">Support</a></li>
-<li><a href="/contact/">Contact and corrections</a></li></ul></div>
+<li><a href="/contact/">Contact and corrections</a></li>
+<li><a href="/sitemap.html">All pages</a></li></ul></div>
 </div>
 <div class="colophon"><p class="mb-0">&copy; <span data-year>2026</span> Stealthy Apps. Illustrations made for this site.</p><p class="mb-0">Set in Newsreader, Libre Franklin and IBM Plex Mono.</p></div>
 </div></footer>'''
