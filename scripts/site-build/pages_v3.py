@@ -346,6 +346,28 @@ GUIDES.update({
    unseen="We saw the form only; the next steps arrive by email.",
    says=["“You are not creating an account.” The data you enter is used only to confirm you own the profile.", "Depending on where you live, the same form works as an opt-out of the “sale” of your data.", "Sharing for targeted ads is handled separately, through Global Privacy Control or cookie preferences."],
    alts=["Email privacy@rocketreach.co, listed in its privacy policy."]),
+ "cyberbackgroundchecks": dict(name="CyberBackgroundChecks", short="Request an emailed link to its removal form", url="https://www.cyberbackgroundchecks.com/removal",
+   needs=["Your name (the form has first, middle and last name fields)", "An email address. The removal link goes there, and you have to use it within 24 hours.", "The details on the record you want removed, for the form behind the email link"],
+   steps=["Open the “CyberBackgroundChecks Opt-Out Form” page. It may show a short security check first.", "Enter your name and email, tick the box confirming you are the person tied to that email, complete the “I’m not a robot” check and press Send Request.", "Click the link CyberBackgroundChecks emails you. The page says it may take some time to arrive, and if you wait more than 24 hours to click it you need to request a new one.", "Fill in the removal form the link opens. The page says your details “should match the info on the record you want opted out.”", "The page says you then see a confirmation page and get a confirmation email."],
+   unseen="We saw the first form only. Steps 3 to 5 come from the site’s own instructions. The removal form arrives by email, so we haven’t seen its fields.",
+   says=["“Please allow 3 days for your request to be fully processed.”", "Leaving out information or giving inaccurate information “will only hinder the opt-out process.”", "It says it won’t use information from this process for anything except processing your request.", "Its privacy notice says opt-outs of public-records data are applied as a courtesy, don’t remove the data from the original sources, and new records can appear, so refresh your opt-out from time to time."],
+   alts=["Its “Privacy Rights Form” (cyberbackgroundchecks.com/privacy-rights) to access, delete or correct your information, or to appeal a decision.", "Phone (773) 666-4759, listed in its Notice of Right to Opt-Out.", "Global Privacy Control or its cookie settings, for sharing through cookies."]),
+ "thatsthem": dict(name="That’s Them", short="One form: name, address, email and phone", url="https://thatsthem.com/optout",
+   needs=["Your full name", "Your street address, city, state and ZIP code", "An email address", "A phone number (the form requires one)"],
+   steps=["Open That’s Them’s “Opt Out” page. It may run a short “Checking your browser” step first.", "Under “Submit opt-out request”, fill in your full name, street address, city, state, ZIP code, email and phone. Every field is required.", "Wait for the Cloudflare check under the form to show “Success!”, then press Submit Opt-Out Request.", "That’s Them says you’ll get a confirmation email once the request is complete."],
+   unseen="We saw the form but didn’t submit it. The page doesn’t mention a verification email, so we can’t say whether one comes before the confirmation.",
+   says=["“Requests are typically processed within 72 hours.”", "Opting out removes your data from That’s Them’s public search results; it “does not affect data held by other services or public records.”", "The form has no account, ID or record-search step."],
+   alts=["Its Contact page has a contact form and a “Go to Opt-Out” button.", "A “Do Not Sell My Personal Information” link in the site footer."]),
+ "nuwber": dict(name="Nuwber", short="Paste your listing’s URL, then confirm by email (archived page)", url="https://nuwber.com/removal/link",
+   archive=("March 9, 2026", "https://web.archive.org/web/20260309172446/https://nuwber.com/removal/link"),
+   dek="Steps from an archived copy of Nuwber’s opt-out page, dated March 9, 2026. The live page blocked our readers, so check these steps against what you see.",
+   meta=["Archived page from March 9, 2026", "Live page couldn’t be rechecked on Dec 8"],
+   needs=["Your name and state, to find your listing on Nuwber", "Your listing’s URL (Nuwber’s example: nuwber.com/person/563a151aa219445d5225ff38)", "An email address for the opt-out link"],
+   steps=["Search Nuwber for your name and state and open the listing you want removed.", "Copy the listing’s URL, paste it into the field on the opt-out page and press “Opt out”.", "Check the details under “Is this what you want to remove?”. If they’re yours, enter your email and submit. If not, choose “This is the wrong person”.", "Open Nuwber’s email and follow its removal link to confirm."],
+   unseen="This guide comes from an archived copy (Wayback Machine) of Nuwber’s opt-out page dated March 9, 2026. On December 8, 2026 the live page blocked our readers, so we couldn’t recheck it and the steps may have changed. We haven’t seen the email or the screens after it.",
+   says_h="What the archived page says",
+   says=["You don’t need a membership, and opting out is free.", "Removal “may take up to 48 hours” after you confirm through the emailed link.", "Each listing has its own URL and has to be removed separately.", "To check, open your listing’s URL. Nuwber says a 410 response code means the page has been removed.", "The database is updated often, so a listing can come back. Nuwber asks you to email support@nuwber.com if it does.", "It removes data only from its own site; public records stay available from government offices and other sites."],
+   alts=["Email support@nuwber.com (listed on the archived page)."]),
 })
 
 def optout_index():
@@ -353,9 +375,9 @@ def optout_index():
     js = open(os.path.join(os.path.dirname(__file__), "..", "..", "tools", "data-broker-exposure-checklist", "app.js")).read()
     brokers = re.findall(r'\{ name: "([^"]+)", url: "([^"]+)", kind: "([^"]+)"', js)
     gmap = {"Spokeo": "spokeo", "Whitepages": "whitepages", "Intelius": "peopleconnect", "Instant Checkmate": "peopleconnect", "TruthFinder": "peopleconnect", "US Search": "peopleconnect", "FastPeopleSearch": "fastpeoplesearch",
-            "BeenVerified": "beenverified", "Radaris": "radaris", "FamilyTreeNow": "familytreenow", "TruePeopleSearch": "truepeoplesearch", "PeopleFinders": "peoplefinders", "ZoomInfo": "zoominfo", "RocketReach": "rocketreach"}
-    notes = {"Nuwber": "Its site blocked our reader on Dec 8, so we have no verified steps yet.", "ClustrMaps": "Its site refused our connection on Dec 8; no verified steps yet.",
-             "That's Them": "Its site blocked our reader on Dec 8; no verified steps yet.", "CyberBackgroundChecks": "A bot check stopped our reader on Dec 8; no verified steps yet.",
+            "BeenVerified": "beenverified", "Radaris": "radaris", "FamilyTreeNow": "familytreenow", "TruePeopleSearch": "truepeoplesearch", "PeopleFinders": "peoplefinders", "ZoomInfo": "zoominfo", "RocketReach": "rocketreach", "CyberBackgroundChecks": "cyberbackgroundchecks", "That's Them": "thatsthem", "Nuwber": "nuwber"}
+    notes = {"Nuwber": "Guide from an archived copy (Mar 9, 2026); the live page blocked our readers.",
+             "ClustrMaps": "Its site closed our connection on Dec 8. An archived copy (May 9, 2026) shows a form asking for your email, then a “Next Step”; we couldn’t see what follows.",
              "Addresses.com": "Its footer sends privacy requests to Intelius’s Data Privacy Center.", "411.com": "Run by Whitepages; personal-information requests go through Whitepages."}
     rows = "".join(f'<li data-broker="{n}"><label class="done-box"><input type="checkbox"><span class="visually-hidden">Mark {n} done</span></label><span class="bname"><strong>{n}</strong><span class="kind">{k}</span>{f'<span class="bnote">{notes[n]}</span>' if n in notes else ''}<span class="when"></span></span><span class="links">{f"<a href=\"/opt-out/{gmap[n]}/\">Guide<span class=\"visually-hidden\"> to opting out of {n}</span></a>" if n in gmap else ""}<a href="{u}" rel="noopener noreferrer" target="_blank">Official page<span class="visually-hidden"> for {n} (opens in a new tab)</span></a></span></li>' for n, u, k in brokers)
     cards = "".join(f'<li><a href="/opt-out/{g}/"><strong>{GUIDES[g]["name"]}</strong><span>{GUIDES[g]["short"]}</span></a></li>' for g in GUIDES)
@@ -379,19 +401,19 @@ def guide(g):
     others = "".join(f'<li><a href="/opt-out/{o}/">{GUIDES[o]["name"]}</a></li>' for o in GUIDES if o != g)
     title_name = d['name'] if g != "peopleconnect" else "Intelius, TruthFinder and Instant Checkmate"
     main = f'''<article>
-{head([("Home", "/"), ("Opt-out guides", "/opt-out/"), (d['name'] if g != "peopleconnect" else "PeopleConnect sites", None)], d.get('h1', f"How to opt out of {d['name']}"), d.get('dek', f"Steps from {d['name']}’s own opt-out page, what you need, and what it says about removal."), None, "", [f"Page read {PRICES}", "We read the page; we did not submit a request"])}
+{head([("Home", "/"), ("Opt-out guides", "/opt-out/"), (d['name'] if g != "peopleconnect" else "PeopleConnect sites", None)], d.get('h1', f"How to opt out of {d['name']}"), d.get('dek', f"Steps from {d['name']}’s own opt-out page, what you need, and what it says about removal."), None, "", d.get('meta', [f"Page read {PRICES}", "We read the page; we did not submit a request"]))}
 <div class="wrap"><div class="layout-article"><div class="prose">
-<div class="howto-start"><p class="pick">Official page</p><p><a class="btn btn-primary" href="{d['url']}" target="_blank" rel="noopener noreferrer">Open the {d['name'] if g != 'peopleconnect' else 'Suppression Center'} opt-out page <span class="arrow" aria-hidden="true">&rarr;</span><span class="visually-hidden"> (opens in a new tab)</span></a></p><p class="fine">Opens {d['url'].split('/')[2]} in a new tab. Free.</p></div>
+<div class="howto-start"><p class="pick">Official page</p><p><a class="btn btn-primary" href="{d['url']}" target="_blank" rel="noopener noreferrer">Open the {d['name'] if g != 'peopleconnect' else 'Suppression Center'} opt-out page <span class="arrow" aria-hidden="true">&rarr;</span><span class="visually-hidden"> (opens in a new tab)</span></a></p><p class="fine">Opens {d['url'].split('/')[2]} in a new tab. Free.</p>{f'<p class="fine">Steps below are from the <a href="{d["archive"][1]}">archived copy from {d["archive"][0]}</a><span class="visually-hidden"> (Wayback Machine)</span>.</p>' if d.get("archive") else ""}</div>
 <h2>What you need</h2><ul class="tick">{needs}</ul>
 <h2>Steps</h2><ol class="howto">{steps}</ol>{f'<p class="unseen"><strong>What we saw:</strong> {d["unseen"]}</p>' if d.get("unseen") else ""}
-<h2>What the page itself says</h2><ul>{says}</ul>{('<h2>Other ways to ask</h2><ul>' + "".join(f"<li>{x}</li>" for x in d["alts"]) + '</ul>') if d.get("alts") else ""}
+<h2>{d.get('says_h', 'What the page itself says')}</h2><ul>{says}</ul>{('<h2>Other ways to ask</h2><ul>' + "".join(f"<li>{x}</li>" for x in d["alts"]) + '</ul>') if d.get("alts") else ""}
 <h2>After you submit</h2><p>Search your name again after any wait the site gives; if it gives none, check back later. Listings can come back when the site receives new records, so check every few months. The <a href="/tools/data-broker-exposure-checklist/">checklist</a> can add a re-check reminder to your calendar without sending us anything.</p>
 <p>If you don’t want to repeat this for every site, <a href="/best-data-removal-services/">removal services</a> do it on a schedule; we compare their published prices and coverage.</p>
 </div>
 <aside><div class="aside-sticky"><div class="note"><strong>More guides</strong><ul class="related">{others}<li><a href="/opt-out/">All 20 opt-out links</a></li></ul></div></div></aside>
 </div></div></article><div class="section-tight"></div>'''
     path = f"/opt-out/{g}/"
-    desc = f"How to opt out of {title_name}: what you need, the steps on the official page, and what it says about removal and re-listing. Page read {PRICES}."
+    desc = (f"How to opt out of {title_name}, from an archived copy of its opt-out page dated {d['archive'][0]}; the live page couldn’t be rechecked." if d.get("archive") else f"How to opt out of {title_name}: what you need, the steps on the official page, and what it says about removal and re-listing. Page read {PRICES}.")
     ld = [ORG, {"@type": "HowTo", "name": f"How to opt out of {d['name']}", "url": SITE + path, "description": desc, "dateModified": MODIFIED,
                 "supply": [{"@type": "HowToSupply", "name": x} for x in d['needs']], "estimatedCost": {"@type": "MonetaryAmount", "currency": "USD", "value": "0"},
                 "step": [{"@type": "HowToStep", "position": i + 1, "text": x} for i, x in enumerate(d['steps'])]},
