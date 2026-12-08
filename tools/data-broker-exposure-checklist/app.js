@@ -138,12 +138,16 @@
     };
   }
 
+  var GUIDES = { "Spokeo": "spokeo", "Whitepages": "whitepages", "Intelius": "peopleconnect", "Instant Checkmate": "peopleconnect",
+    "TruthFinder": "peopleconnect", "US Search": "peopleconnect", "FastPeopleSearch": "fastpeoplesearch" };
+
   function renderBrokers() {
     var list = document.getElementById("broker-list");
     if (!list) return;
     list.innerHTML = BROKERS.map(function (b) {
       return '<li><span><strong>' + b.name + '</strong><span class="kind">' + b.kind + '</span></span>' +
-        '<a href="' + b.url + '" rel="noopener noreferrer" target="_blank">Opt-out page<span class="visually-hidden"> for ' + b.name + ' (opens in a new tab)</span></a></li>';
+        '<span class="links">' + (GUIDES[b.name] ? '<a href="/opt-out/' + GUIDES[b.name] + '/">Guide<span class="visually-hidden"> to opting out of ' + b.name + '</span></a>' : '') +
+        '<a href="' + b.url + '" rel="noopener noreferrer" target="_blank">Opt-out page<span class="visually-hidden"> for ' + b.name + ' (opens in a new tab)</span></a></span></li>';
     }).join("");
   }
 
