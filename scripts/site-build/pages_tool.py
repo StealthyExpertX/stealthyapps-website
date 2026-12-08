@@ -58,9 +58,9 @@ def tool():
 
 <h3>Other services, if that one doesn’t fit</h3>
 <ul class="alt-list">
-<li><span class="svc">Incogni</span><p>Standard from $7.99/mo billed yearly ($95.88). Sells in the US, UK, EU, Canada and more. <a href="/compare/incogni-vs-deleteme/">Compare with DeleteMe</a></p>{offer_link("incogni", "tool-secondary", "Official plans", "textlink")}</li>
-<li><span class="svc">DeleteMe</span><p>$129/yr for 1 person. A personal privacy expert on every plan. US plans for US residents.</p>{offer_link("deleteme", "tool-secondary", "Official plans", "textlink")}</li>
-<li><span class="svc">Aura</span><p>Identity-protection bundle that includes removal from 525+ brokers (per its pricing page). Individual from $12/mo, 14-day trial.</p>{offer_link("aura", "tool-secondary", "Official plans", "textlink")}</li>
+<li><span class="svc">Incogni</span><p>Standard from $7.99/mo billed yearly ($95.88). Sells in the US, UK, EU, Canada and more. <a href="/compare/incogni-vs-deleteme/">Compare with DeleteMe</a></p>{offer_link("incogni", "tool-secondary", "See Incogni plans", "textlink")}</li>
+<li><span class="svc">DeleteMe</span><p>$129/yr for 1 person. A personal privacy expert on every plan. US plans for US residents.</p>{offer_link("deleteme", "tool-secondary", "See DeleteMe plans", "textlink")}</li>
+<li><span class="svc">Aura</span><p>Identity-protection bundle that includes removal from 525+ brokers (per its pricing page). Individual from $12/mo, 14-day trial.</p>{offer_link("aura", "tool-secondary", "See Aura plans", "textlink")}</li>
 </ul>
 
 <h3>Do it yourself: official opt-out pages</h3>

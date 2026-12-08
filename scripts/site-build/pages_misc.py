@@ -30,8 +30,8 @@ def about():
 <h2>Corrections</h2>
 <p>If a price or plan has changed, <a href="/contact/">send us the link</a> and we will update the page and its date. You can also write to <a href="mailto:support@stealthyapps.com">support@stealthyapps.com</a>.</p>
 </div></section>
-'''
-    ld = [ORG, {"@type": "AboutPage", "name": "How Stealthy Apps works", "url": SITE + "/about/", "dateModified": "2026-12-07", "about": {"@id": SITE + "/#org"}},
+{NEXT_BAND}'''
+    ld = [ORG, {"@type": "AboutPage", "name": "How Stealthy Apps works", "url": SITE + "/about/", "dateModified": MODIFIED, "about": {"@id": SITE + "/#org"}},
           crumbs_ld([("Home", "/"), ("How we work", "/about/")])]
     return page("/about/", "How we work: methodology and disclosures | Stealthy Apps",
                 "How Stealthy Apps researches data-removal comparisons, labels company claims, keeps the checklist private, and plans to make money from affiliate links.",
@@ -61,7 +61,7 @@ def rewrap(path, src_html, title, desc, crumbs_name, extra_ld=None):
 <section class="section-tight ruled-top"><div class="wrap prose">
 {body}
 </div></section>
-'''
+{NEXT_BAND}'''
     return main
 
 def contact():
