@@ -385,7 +385,7 @@ def guide(g):
 <h2>What you need</h2><ul class="tick">{needs}</ul>
 <h2>Steps</h2><ol class="howto">{steps}</ol>{f'<p class="unseen"><strong>What we saw:</strong> {d["unseen"]}</p>' if d.get("unseen") else ""}
 <h2>What the page itself says</h2><ul>{says}</ul>{('<h2>Other ways to ask</h2><ul>' + "".join(f"<li>{x}</li>" for x in d["alts"]) + '</ul>') if d.get("alts") else ""}
-<h2>After you submit</h2><p>Search your name again after the stated wait. Listings can come back when the site receives new records, so check every few months. The <a href="/tools/data-broker-exposure-checklist/">checklist</a> can add a re-check reminder to your calendar without sending us anything.</p>
+<h2>After you submit</h2><p>Search your name again after any wait the site gives; if it gives none, check back later. Listings can come back when the site receives new records, so check every few months. The <a href="/tools/data-broker-exposure-checklist/">checklist</a> can add a re-check reminder to your calendar without sending us anything.</p>
 <p>If you don’t want to repeat this for every site, <a href="/best-data-removal-services/">removal services</a> do it on a schedule; we compare their published prices and coverage.</p>
 </div>
 <aside><div class="aside-sticky"><div class="note"><strong>More guides</strong><ul class="related">{others}<li><a href="/opt-out/">All 20 opt-out links</a></li></ul></div></div></aside>
