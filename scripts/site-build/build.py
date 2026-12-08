@@ -62,23 +62,24 @@ PAGES = [  # path, label, kind, priority, image, lastmod
 ]
 
 w("404.html", page("/404.html", "Page not found | Stealthy Apps", "That page is not here. Start with the data-broker checklist, the opt-out guides or the removal-service comparisons.",
-  '''<section class="section"><div class="wrap"><div class="tool-grid"><div><p class="eyebrow">Error 404</p><h1>That page isn’t here.</h1>
-<p class="dek">It may have moved when we rebuilt the site. Most people are looking for one of these:</p>
-<ul class="guide-cards mt-5">
-<li><a href="/tools/data-broker-exposure-checklist/"><strong>Exposure checklist</strong><span>10 questions, 2 minutes, nothing leaves your browser</span></a></li>
-<li><a href="/opt-out/"><strong>Opt-out guides</strong><span>Free steps for Spokeo, Whitepages and more</span></a></li>
-<li><a href="/best-data-removal-services/"><strong>Removal services compared</strong><span>Optery, Incogni, DeleteMe, Aura</span></a></li>
-<li><a href="/sitemap.html"><strong>All pages</strong><span>The full list</span></a></li></ul></div>
-<figure class="plate hide-img-sm">''' + pic("optout-guide", "", "(min-width: 60rem) 40vw, 100vw", hide_sm=True) + '''</figure></div></div></section>''',
+  '''<section class="blk"><div class="wrap head-grid"><div><h1>That page isn’t here.</h1>
+<p class="dek">It may have moved when we rebuilt the site. Try one of these:</p>
+<ul class="guide-grid mt-5">
+<li><a href="/tools/data-broker-exposure-checklist/"><span><b>Exposure checklist</b><span>10 questions, nothing leaves your browser</span></span></a></li>
+<li><a href="/opt-out/"><span><b>Opt-out guides</b><span>Free steps for Spokeo, Whitepages and more</span></span></a></li>
+<li><a href="/best-data-removal-services/"><span><b>Removal services compared</b><span>Optery, Incogni, DeleteMe, Aura</span></span></a></li>
+<li><a href="/sitemap.html"><span><b>All pages</b><span>The full list</span></span></a></li></ul></div>
+<figure class="plate hide-img-sm">''' + pic("optout-guide", "", "(min-width: 60rem) 34vw, 100vw", hide_sm=True) + '''</figure></div></section>''',
   robots="noindex, follow"))
-items = "".join(f'<li><div><strong><a href="{p}">{l}</a></strong><span>{k}</span></div></li>' for p, l, k, *_ in PAGES if p != "/")
+items = "".join(f'<li><strong><a href="{p}">{l}</a></strong><span>{k}</span></li>' for p, l, k, *_ in PAGES if p != "/")
 w("sitemap.html", page("/sitemap.html", "All pages | Stealthy Apps", "Every current public page on Stealthy Apps: the exposure checklist, opt-out guides, service pages, comparisons, methodology and policies.",
-  f'''<header class="article-head"><div class="wrap"><h1>All pages</h1><p class="dek">The current public pages on Stealthy Apps.</p></div></header>
-<section class="section-tight ruled-top"><div class="wrap"><ol class="principles measure">{items}
-<li><div><strong><a href="/llms.txt">llms.txt</a></strong><span>Plain-text index for language models</span></div></li>
-</ol></div></section>''', ld=[ORG]))
+  f'''<header class="page-head"><div class="wrap"><h1>All pages</h1><p class="dek">The current public pages on Stealthy Apps.</p></div></header>
+<section class="blk-tight"><div class="wrap"><ul class="plain-list measure">{items}
+<li><strong><a href="/llms.txt">llms.txt</a></strong><span>Plain-text index for language models</span></li>
+</ul></div></section>''', ld=[ORG]))
 
 FEED = [  # (date, title, path, summary) — newest first; mirrors the About change log
+ ("2026-12-08T05:30:00-05:00", "A more visual, less wordy site", "/", "Price bars, check/cross tables and step timelines replace long paragraphs; details stay one click away. No facts changed."),
  ("2026-12-08T04:00:00-05:00", "Guides for CyberBackgroundChecks, That’s Them and Nuwber", "/opt-out/",
   "CyberBackgroundChecks and That’s Them from their live pages; Nuwber from an archived copy dated March 9, 2026, because the live page blocks our readers. ClustrMaps still has only its link and a note."),
  ("2026-12-08T03:15:00-05:00", "Seven new opt-out guides and six corrected opt-out links", "/opt-out/",

@@ -5,7 +5,7 @@
   <link href="https://stealthyapps.com/feed.xml" rel="self"/>
   <link href="https://stealthyapps.com/"/>
   <id>https://stealthyapps.com/feed.xml</id>
-  <updated>2026-12-08T04:00:00-05:00</updated>
+  <updated>2026-12-08T05:30:00-05:00</updated>
   <author><name>Stealthy Apps</name></author>
   <entry>
     <title>Site relaunched</title>
@@ -48,5 +48,12 @@
     <id>tag:stealthyapps.com,2026-12-08:5</id>
     <updated>2026-12-08T04:00:00-05:00</updated>
     <summary>CyberBackgroundChecks and That’s Them from their live pages; Nuwber from an archived copy dated March 9, 2026, because the live page blocks our readers. ClustrMaps still has only its link and a note.</summary>
+  </entry>
+  <entry>
+    <title>A more visual, less wordy site</title>
+    <link href="https://stealthyapps.com/"/>
+    <id>tag:stealthyapps.com,2026-12-08:6</id>
+    <updated>2026-12-08T05:30:00-05:00</updated>
+    <summary>Price bars, check/cross tables and step timelines replace long paragraphs; details stay one click away. No facts changed.</summary>
   </entry>
 </feed>
