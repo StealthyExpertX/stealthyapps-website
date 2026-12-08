@@ -116,9 +116,9 @@
       return {
         id: "Optery",
         key: "optery",
-        pick: "Closer fit for US residents",
+        pick: "Suggested for US residents",
         title: "Start with Optery’s free plan, upgrade if you want it automated",
-        body: "Optery’s free Basic plan gives you self-service opt-out tools and an exposure report. Paid plans send the removal requests for you and repeat them. We picked it for you because it has the lowest published paid price we found and serves US customers. We have not run a hands-on test yet.",
+        body: "The free plan shows where you’re listed. Paid plans send and repeat the requests for you. Picked because it has the lowest published paid price and serves the US. Not tested by us yet.",
         facts: ["Free Basic plan", "Core: $3.99/mo, or $39/yr", "Automated removals from 375+ sites on Core (company figure)"],
         href: "https://www.optery.com/pricing/",
         cta: "See Optery’s plans",
@@ -128,9 +128,9 @@
     return {
       id: "Incogni",
       key: "incogni",
-      pick: "Closer fit outside the US",
+      pick: "Suggested outside the US",
       title: "Incogni sells in your region and repeats the requests for you",
-      body: "Optery says it only serves US customers. Incogni’s pricing page lists the UK, EU, Canada, Switzerland, Norway and other countries, with 420+ brokers on every plan. We have not run a hands-on test yet.",
+      body: "Optery serves the US only. Incogni lists the UK, EU, Canada, Switzerland, Norway and more, with 420+ brokers on every plan. Not tested by us yet.",
       facts: ["Standard: $7.99/mo billed yearly ($95.88)", "30-day money-back guarantee", "24/7 live chat on all plans"],
       href: "https://incogni.com/pricing",
       cta: "See Incogni’s plans",
@@ -168,9 +168,20 @@
       var img = SPOT[item[0]];
       return '<div class="meter"><picture><source type="image/avif" srcset="/assets/img/' + img + '-160.avif 1x, /assets/img/' + img + '-320.avif 2x">' +
         '<img src="/assets/img/' + img + '-160.webp" width="160" height="160" alt="" loading="lazy" decoding="async"></picture>' +
-        '<div><h3>' + item[0] + '</h3><div class="bar' + (lvl >= 4 ? ' hi' : '') + '" aria-hidden="true">' + cells + '</div>' +
-        '<span class="lvl">' + labelFor(lvl) + '</span></div></div>';
+        '<h3>' + item[0] + '</h3><div class="bar' + (lvl >= 4 ? ' hi' : '') + '" aria-hidden="true">' + cells + '</div>' +
+        '<span class="lvl">' + labelFor(lvl) + '</span></div>';
     }).join("");
+  }
+
+  // Visual headline for the results: how many of the five source types scored "often listed".
+  // Counted from the answers on this page only; nothing is looked up.
+  function renderTally(s) {
+    var t = document.getElementById("result-tally");
+    if (!t) return;
+    var lv = [s.people, s.property, s.publicRecords, s.marketing, s.professional];
+    var often = lv.filter(function (x) { return x >= 4; }).length;
+    var some = lv.filter(function (x) { return x >= 2 && x < 4; }).length;
+    t.innerHTML = often + ' of 5<small>source types often list people who answered like you' + (some ? '; ' + some + ' more sometimes do' : '') + '.</small>';
   }
 
   function renderOffer(s) {
@@ -180,9 +191,9 @@
     var facts = offer.facts.map(function (f) { return "<li>" + f + "</li>"; }).join("");
     root.innerHTML =
       '<!-- AFFILIATE_PLACEHOLDER: ' + commentId + ' -->' +
-      '<div><p class="pick">Suggested next step &middot; ' + offer.pick + '</p><h3>' + offer.title + '</h3><p>' + offer.body + '</p></div>' +
+      '<div><p class="pick">' + offer.pick + '</p><h3>' + offer.title + '</h3><p>' + offer.body + '</p></div>' +
       '<div class="offer-cta"><ul class="facts-mini">' + facts + '</ul>' +
-      '<a class="btn btn-primary btn-block" target="_blank" rel="nofollow noopener noreferrer" href="' + offer.href + '" data-offer="' + offer.key + '" data-placement="tool-result" data-affiliate-placeholder="' + commentId + '">' + offer.cta + ' <span class="arrow" aria-hidden="true">&rarr;</span></a>' +
+      '<a class="btn btn-primary btn-block" target="_blank" rel="nofollow noopener noreferrer" href="' + offer.href + '" data-offer="' + offer.key + '" data-placement="tool-result" data-affiliate-placeholder="' + commentId + '">' + offer.cta + '<span class="visually-hidden"> (opens in a new tab)</span></a>' +
       '<p class="cta-note">' + offer.note + '</p></div>';
 
     var stickyLink = document.getElementById("sticky-offer-link");
@@ -269,6 +280,7 @@
     if (err) err.hidden = true;
     var s = compute();
     document.getElementById("result-summary").textContent = summaryText(s);
+    renderTally(s);
     renderScores(s);
     renderOffer(s);
     results.hidden = false;
