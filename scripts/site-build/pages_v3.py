@@ -291,7 +291,8 @@ GUIDES = {
    needs=["The URL of your Whitepages profile"],
    steps=["Search your name on whitepages.com and open the listing that is you.", "Copy the profile URL.", "Open the suppression-request page. It says opting out has your listing removed from the Whitepages website, and shows the process as five steps.", "Paste the URL in step 1 and follow the remaining steps on screen."],
    says=["The form is labeled “Step 1 of 5”; we did not go past step 1, so later steps (such as phone verification) are not described here.", "The Whitepages footer links to 411.com and PeopleSearch.com; search those sites separately."]),
- "peopleconnect": dict(name="Intelius, TruthFinder, Instant Checkmate and US Search", short="One free tool for four sites", url="https://www.intelius.com/opt-out",
+ "peopleconnect": dict(name="Intelius, TruthFinder, Instant Checkmate and US Search", short="One free tool for four sites",
+   h1="How to opt out of Intelius and three sister sites", dek="One free PeopleConnect form also covers TruthFinder, Instant Checkmate and US Search. Steps from its own page.", url="https://www.intelius.com/opt-out",
    needs=["An email address (you get a verification link)"],
    steps=["Open the PeopleConnect Suppression Center (the Intelius, TruthFinder and Instant Checkmate opt-out pages all lead to it).", "Enter your email address and agree to the terms; you will get a verification email.", "Follow the link in the email to find and suppress your Background Report."],
    says=["The tool is free and covers name searches on TruthFinder, Instant Checkmate, Intelius and US Search.", "It does not apply to Classmates.com, and your name may still appear in phone, address or email reports.", "It does not remove the data from the original sources.", "Judges, law-enforcement officers and other protected persons can email a separate request; the page lists the details required."]),
@@ -326,7 +327,7 @@ def guide(g):
     others = "".join(f'<li><a href="/opt-out/{o}/">{GUIDES[o]["name"]}</a></li>' for o in GUIDES if o != g)
     title_name = d['name'] if g != "peopleconnect" else "Intelius, TruthFinder and Instant Checkmate"
     main = f'''<article>
-{head([("Home", "/"), ("Opt-out guides", "/opt-out/"), (d['name'] if g != "peopleconnect" else "PeopleConnect sites", None)], f"How to opt out of {d['name']}", f"The steps on {d['name'] if g != 'peopleconnect' else 'PeopleConnect’s'} own opt-out page, what you need before you start, and what the page says about timing and re-listing.", None, "", [f"Page read {PRICES}", "We read the page; we did not submit a request"])}
+{head([("Home", "/"), ("Opt-out guides", "/opt-out/"), (d['name'] if g != "peopleconnect" else "PeopleConnect sites", None)], d.get('h1', f"How to opt out of {d['name']}"), d.get('dek', f"Steps from {d['name']}’s own opt-out page, what you need, and how long it says removal takes."), None, "", [f"Page read {PRICES}", "We read the page; we did not submit a request"])}
 <div class="wrap"><div class="layout-article"><div class="prose">
 <div class="howto-start"><p class="pick">Official page</p><p><a class="btn btn-primary" href="{d['url']}" target="_blank" rel="noopener noreferrer">Open the {d['name'] if g != 'peopleconnect' else 'Suppression Center'} opt-out page <span class="arrow" aria-hidden="true">&rarr;</span></a></p><p class="fine">Opens {d['url'].split('/')[2]} in a new tab. Free.</p></div>
 <h2>What you need</h2><ul class="tick">{needs}</ul>
