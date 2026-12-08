@@ -156,7 +156,7 @@ def hub():
 <p class="table-foot">Prices read {PRICES}. Counts are each company’s own figures. <a href="/best-data-removal-services/">Which one fits which situation &rarr;</a></p>
 </div></section>
 <section class="section-tight"><div class="wrap">
-<div class="split"><div><h2>Head-to-head comparisons</h2><ul class="related big"><li><a href="/compare/incogni-vs-deleteme/">Incogni vs DeleteMe</a></li><li><a href="/compare/optery-vs-incogni/">Optery vs Incogni</a></li><li><a href="/compare/deleteme-vs-optery/">DeleteMe vs Optery</a></li><li><a href="/compare/aura-vs-incogni/">Aura vs Incogni</a></li></ul></div>
+<div class="split" style="align-items:start"><div><h2>Head-to-head comparisons</h2><ul class="related big"><li><a href="/compare/incogni-vs-deleteme/">Incogni vs DeleteMe</a></li><li><a href="/compare/optery-vs-incogni/">Optery vs Incogni</a></li><li><a href="/compare/deleteme-vs-optery/">DeleteMe vs Optery</a></li><li><a href="/compare/aura-vs-incogni/">Aura vs Incogni</a></li></ul></div>
 <div><h2>Opt-out guides</h2><ul class="guide-list">{guides}</ul><p class="small"><a href="/opt-out/">All 20 official opt-out links &rarr;</a></p></div></div>
 </div></section>
 <section class="section-tight"><div class="wrap measure-wide">{tested_box(TESTED_STD_HAVE, TESTED_STD_NOT)}</div></section>
