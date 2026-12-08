@@ -1,34 +1,49 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://stealthyapps.com/</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://stealthyapps.com/assets/img/hero-home-1280.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://stealthyapps.com/tools/data-broker-exposure-checklist/</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://stealthyapps.com/assets/img/hero-tool-1152.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://stealthyapps.com/compare/incogni-vs-deleteme/</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://stealthyapps.com/assets/img/compare-incogni-deleteme-1280.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://stealthyapps.com/compare/optery-vs-incogni/</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://stealthyapps.com/assets/img/compare-optery-incogni-1280.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://stealthyapps.com/about/</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://stealthyapps.com/assets/img/about-method-1152.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://stealthyapps.com/privacy/</loc>
