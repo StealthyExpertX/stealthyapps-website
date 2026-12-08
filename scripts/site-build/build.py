@@ -8,6 +8,7 @@ from pages_home import home
 from pages_compare import compare, IVD, OVI
 from pages_tool import tool
 from pages_misc import about, rewrap, contact
+import pages_v3 as v3
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 SRC = os.path.join(os.path.dirname(__file__), "content")
@@ -21,6 +22,13 @@ w("compare/incogni-vs-deleteme/index.html", compare(IVD))
 w("compare/optery-vs-incogni/index.html", compare(OVI))
 w("tools/data-broker-exposure-checklist/index.html", tool())
 w("about/index.html", about())
+w("compare/deleteme-vs-optery/index.html", compare(v3.DVO))
+w("compare/aura-vs-incogni/index.html", compare(v3.AVI))
+w("data-removal/index.html", v3.hub())
+w("best-data-removal-services/index.html", v3.roundup())
+for k in v3.ORDER: w(f"services/{k}/index.html", v3.service(k))
+w("opt-out/index.html", v3.optout_index())
+for g in v3.GUIDES: w(f"opt-out/{g}/index.html", v3.guide(g))
 
 def src(name): return open(os.path.join(SRC, name)).read()
 w("privacy/index.html", page("/privacy/", "Privacy policy | Stealthy Apps",
@@ -34,20 +42,44 @@ w("support/index.html", page("/support/", "Support | Stealthy Apps",
 w("contact/index.html", page("/contact/", "Contact and corrections | Stealthy Apps",
   "Contact Stealthy Apps about the data-broker checklist, comparison pages, privacy, price corrections, or the older Skip Retyping extension.",
   contact(), og="default", ld=[ORG, crumbs_ld([("Home", "/"), ("Contact", "/contact/")])]))
-w("404.html", page("/404.html", "Page not found | Stealthy Apps", "That page is not here. Start with the data-broker checklist or the removal-service comparisons.",
-  '''<section class="section"><div class="wrap measure"><p class="meta">Error 404</p><h1>That page isn’t here.</h1>
-<p class="dek">It may have moved when we rebuilt the site. These are the pages most people come for:</p>
-<div class="hero-actions mt-5"><a class="btn btn-primary" href="/tools/data-broker-exposure-checklist/">Run the checklist <span class="arrow" aria-hidden="true">&rarr;</span></a><a class="textlink" href="/compare/incogni-vs-deleteme/">Incogni vs DeleteMe</a><a class="textlink" href="/compare/optery-vs-incogni/">Optery vs Incogni</a><a class="textlink" href="/">Home</a></div></div></section>''',
+# ---- one list drives sitemap.html and sitemap.xml
+PAGES = [  # path, label, kind, priority, image, lastmod
+ ("/", "Home", "Start here", "1.0", "hero-home-1280.webp", MODIFIED),
+ ("/tools/data-broker-exposure-checklist/", "Data Broker Exposure Checklist", "Free tool, runs in your browser", "0.9", "hero-tool-1152.webp", MODIFIED),
+ ("/data-removal/", "Data removal, explained", "Hub", "0.9", "hub-removal-1280.webp", MODIFIED),
+ ("/best-data-removal-services/", "Data removal services compared", "Picks by situation", "0.9", "roundup-shelf-1280.webp", MODIFIED),
+ ("/compare/incogni-vs-deleteme/", "Incogni vs DeleteMe", "Comparison", "0.85", "compare-incogni-deleteme-1280.webp", MODIFIED),
+ ("/compare/optery-vs-incogni/", "Optery vs Incogni", "Comparison", "0.85", "compare-optery-incogni-1280.webp", MODIFIED),
+ ("/compare/deleteme-vs-optery/", "DeleteMe vs Optery", "Comparison", "0.8", "compare-optery-incogni-1280.webp", MODIFIED),
+ ("/compare/aura-vs-incogni/", "Aura vs Incogni", "Comparison", "0.8", "compare-incogni-deleteme-1280.webp", MODIFIED),
+] + [(f"/services/{k}/", f"{v3.S[k]['name']}: plans, prices and fine print", "Service page", "0.8", v3.S[k]['img'] + "-1280.webp", MODIFIED) for k in v3.ORDER] + [
+ ("/opt-out/", "Opt-out guides", "Guides and 20 official links", "0.85", "optout-guide-1280.webp", MODIFIED),
+] + [(f"/opt-out/{g}/", f"How to opt out of {v3.GUIDES[g]['name']}", "Opt-out guide", "0.7", None, MODIFIED) for g in v3.GUIDES] + [
+ ("/about/", "How we work", "Methodology and disclosures", "0.6", None, MODIFIED),
+ ("/privacy/", "Privacy policy", "Policy", "0.3", None, "2026-12-07"),
+ ("/support/", "Support", "Help", "0.3", None, "2026-12-07"),
+ ("/contact/", "Contact and corrections", "Help", "0.4", None, "2026-12-07"),
+]
+
+w("404.html", page("/404.html", "Page not found | Stealthy Apps", "That page is not here. Start with the data-broker checklist, the opt-out guides or the removal-service comparisons.",
+  '''<section class="section"><div class="wrap"><div class="tool-grid"><div><p class="eyebrow">Error 404</p><h1>That page isn’t here.</h1>
+<p class="dek">It may have moved when we rebuilt the site. Most people are looking for one of these:</p>
+<ul class="guide-cards mt-5">
+<li><a href="/tools/data-broker-exposure-checklist/"><strong>Exposure checklist</strong><span>10 questions, 2 minutes, nothing leaves your browser</span></a></li>
+<li><a href="/opt-out/"><strong>Opt-out guides</strong><span>Free steps for Spokeo, Whitepages and more</span></a></li>
+<li><a href="/best-data-removal-services/"><strong>Removal services compared</strong><span>Optery, Incogni, DeleteMe, Aura</span></a></li>
+<li><a href="/sitemap.html"><strong>All pages</strong><span>The full list</span></a></li></ul></div>
+<figure class="plate hide-img-sm">''' + pic("optout-guide", "", "(min-width: 60rem) 40vw, 100vw", hide_sm=True) + '''</figure></div></div></section>''',
   robots="noindex, follow"))
-w("sitemap.html", page("/sitemap.html", "All pages | Stealthy Apps", "Every current public page on Stealthy Apps: the exposure checklist, comparisons, methodology and policies.",
-  '''<header class="article-head"><div class="wrap"><h1>All pages</h1><p class="dek">The current public pages on Stealthy Apps.</p></div></header>
-<section class="section-tight ruled-top"><div class="wrap"><ol class="principles measure">
-<li><div><strong><a href="/tools/data-broker-exposure-checklist/">Data Broker Exposure Checklist</a></strong><span>Free tool, runs in your browser</span></div></li>
-<li><div><strong><a href="/compare/incogni-vs-deleteme/">Incogni vs DeleteMe</a></strong><span>Comparison</span></div></li>
-<li><div><strong><a href="/compare/optery-vs-incogni/">Optery vs Incogni</a></strong><span>Comparison</span></div></li>
-<li><div><strong><a href="/about/">How we work</a></strong><span>Methodology and disclosures</span></div></li>
-<li><div><strong><a href="/privacy/">Privacy policy</a></strong><span>Policy</span></div></li>
-<li><div><strong><a href="/support/">Support</a></strong><span>Help</span></div></li>
-<li><div><strong><a href="/contact/">Contact and corrections</a></strong><span>Help</span></div></li>
+items = "".join(f'<li><div><strong><a href="{p}">{l}</a></strong><span>{k}</span></div></li>' for p, l, k, *_ in PAGES if p != "/")
+w("sitemap.html", page("/sitemap.html", "All pages | Stealthy Apps", "Every current public page on Stealthy Apps: the exposure checklist, opt-out guides, service pages, comparisons, methodology and policies.",
+  f'''<header class="article-head"><div class="wrap"><h1>All pages</h1><p class="dek">The current public pages on Stealthy Apps.</p></div></header>
+<section class="section-tight ruled-top"><div class="wrap"><ol class="principles measure">{items}
 <li><div><strong><a href="/llms.txt">llms.txt</a></strong><span>Plain-text index for language models</span></div></li>
 </ol></div></section>''', ld=[ORG]))
+
+def xml_url(p, pr, img, lm):
+    im = f"\n    <image:image>\n      <image:loc>{SITE}/assets/img/{img}</image:loc>\n    </image:image>" if img else ""
+    return f"  <url>\n    <loc>{SITE}{p}</loc>\n    <lastmod>{lm}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>{pr}</priority>{im}\n  </url>\n"
+w("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
+  + "".join(xml_url(p, pr, img, lm) for p, l, k, pr, img, lm in PAGES) + xml_url("/sitemap.html", "0.2", None, MODIFIED) + "</urlset>\n")

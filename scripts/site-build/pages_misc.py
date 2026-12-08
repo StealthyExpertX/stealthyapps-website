@@ -12,7 +12,7 @@ def about():
 <div class="wrap"><div class="byline"><span>Last reviewed {CHECKED}</span><span>Contact: support@stealthyapps.com</span></div></div></header>
 <section class="section-tight"><div class="wrap prose">
 <h2>What we publish</h2>
-<p>Right now: one tool, the <a href="/tools/data-broker-exposure-checklist/">Data Broker Exposure Checklist</a>, and two comparisons of data-removal services, <a href="/compare/incogni-vs-deleteme/">Incogni vs DeleteMe</a> and <a href="/compare/optery-vs-incogni/">Optery vs Incogni</a>. Older pages about our Skip Retyping extension and a short-lived AI-tools directory still exist so bookmarks keep working, but they are hidden from search.</p>
+<p>Right now: one tool, the <a href="/tools/data-broker-exposure-checklist/">Data Broker Exposure Checklist</a>; free <a href="/opt-out/">opt-out guides</a> built from each people-search site’s own page; pages on four removal services (<a href="/services/optery/">Optery</a>, <a href="/services/incogni/">Incogni</a>, <a href="/services/deleteme/">DeleteMe</a>, <a href="/services/aura/">Aura</a>); four head-to-head comparisons; and <a href="/best-data-removal-services/">a round-up by situation</a>. None of it is a hands-on test yet, and every page says so in one box titled “What we have and haven’t tested”. Older pages about our Skip Retyping extension and a short-lived AI-tools directory still exist so bookmarks keep working, but they are hidden from search.</p>
 <h2 id="method">How a comparison is researched</h2>
 <ol class="principles">
 <li><div><strong>Published facts only, with a date.</strong><span>Prices, plan contents, broker counts and country lists come from each company’s own pages. Every comparison says when we read them and links the source.</span></div></li>

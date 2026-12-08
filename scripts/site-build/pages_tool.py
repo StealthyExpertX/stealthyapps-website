@@ -59,7 +59,7 @@ def tool():
 <h3>Other services, if that one doesn’t fit</h3>
 <ul class="alt-list">
 <li><span class="svc">Incogni</span><p>Standard from $7.99/mo billed yearly ($95.88). Sells in the US, UK, EU, Canada and more. <a href="/compare/incogni-vs-deleteme/">Compare with DeleteMe</a></p>{offer_link("incogni", "tool-secondary", "Official plans", "textlink")}</li>
-<li><span class="svc">DeleteMe</span><p>From $129/yr per its blog (Sep 14, 2026). A personal privacy expert on every plan. US plans for US residents.</p>{offer_link("deleteme", "tool-secondary", "Official plans", "textlink")}</li>
+<li><span class="svc">DeleteMe</span><p>$129/yr for 1 person. A personal privacy expert on every plan. US plans for US residents.</p>{offer_link("deleteme", "tool-secondary", "Official plans", "textlink")}</li>
 <li><span class="svc">Aura</span><p>Identity-protection bundle that includes removal from 525+ brokers (per its pricing page). Individual from $12/mo, 14-day trial.</p>{offer_link("aura", "tool-secondary", "Official plans", "textlink")}</li>
 </ul>
 
@@ -79,7 +79,7 @@ def tool():
 <details><summary>How should I read “often listed”?</summary><div><p>It describes common public sources for people who answered like you did. It is not a measurement of your actual records; we have not looked you up.</p></div></details>
 <details><summary>Why is one service recommended over the others?</summary><div><p>It is picked by your region: Optery for US residents because it has a free plan and the lowest published paid price we found; Incogni elsewhere because Optery says it only serves US customers. It is not a test result.</p></div></details>
 </div></div>
-<aside><div class="note"><strong>Comparing services?</strong> Read <a href="/compare/incogni-vs-deleteme/">Incogni vs DeleteMe</a> or <a href="/compare/optery-vs-incogni/">Optery vs Incogni</a>. Both start with a quick answer.</div></aside>
+<aside><div class="note"><strong>Comparing services?</strong> See <a href="/best-data-removal-services/">all four services compared by situation</a>, or <a href="/compare/incogni-vs-deleteme/">Incogni vs DeleteMe</a>. Both start with a quick answer.</div></aside>
 </div></section>
 '''
     ld = [ORG,
